@@ -8,8 +8,8 @@ return [
         'alt' => 'Container trucks queued at a border yard under a cloudy sky',
     ],
     'heroAir' => [
-        'local' => 'crane-container-warehouse',
-        'alt' => 'A mobile crane and a Maersk container truck inside a cargo warehouse',
+        'unsplashId' => 'wCSCTTZqHbI',
+        'alt' => 'A crane lifting a shipping container into the sky',
     ],
     'heroDock' => [
         'local' => 'forklift-unloading-container',
@@ -40,8 +40,8 @@ return [
         'alt' => 'Warehouse team checking machinery next to an arriving container',
     ],
     'docsReview' => [
-        'local' => 'container-inspection-warehouse',
-        'alt' => 'Staff checking a Maersk container on a trailer inside a warehouse',
+        'unsplashId' => 'c_4eaGRDSVU',
+        'alt' => 'Workers walking down a racked warehouse aisle',
     ],
     'team1' => [
         'unsplashId' => 'lrBU-bSbAdw',

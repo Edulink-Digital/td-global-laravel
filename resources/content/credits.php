@@ -31,4 +31,18 @@ return [
         'photoUrl' => 'https://unsplash.com/photos/two-colleagues-reviewing-documents-at-an-office-desk-zQXdDfmkevA',
         'license' => 'Unsplash License',
     ],
+    'heroAir' => [
+        'unsplashId' => 'wCSCTTZqHbI',
+        'photographer' => 'Rook of Arts',
+        'photographerUrl' => 'https://unsplash.com/@rookofartsphotography',
+        'photoUrl' => 'https://unsplash.com/photos/crane-lifting-a-large-shipping-container-against-the-sky-wCSCTTZqHbI',
+        'license' => 'Unsplash License',
+    ],
+    'docsReview' => [
+        'unsplashId' => 'c_4eaGRDSVU',
+        'photographer' => 'Adrian Sulyok',
+        'photographerUrl' => 'https://unsplash.com/@sulyok_imaging',
+        'photoUrl' => 'https://unsplash.com/photos/workers-walking-through-warehouse-aisle-c_4eaGRDSVU',
+        'license' => 'Unsplash License',
+    ],
 ];

@@ -1,14 +1,4 @@
 {
-  "container-inspection-warehouse": {
-    "width": 1200,
-    "height": 1600,
-    "widths": [
-      480,
-      768,
-      1080,
-      1200
-    ]
-  },
   "container-trucks-queue": {
     "width": 1600,
     "height": 1200,
@@ -38,16 +28,6 @@
       1080,
       1440,
       1600
-    ]
-  },
-  "crane-container-warehouse": {
-    "width": 1200,
-    "height": 1600,
-    "widths": [
-      480,
-      768,
-      1080,
-      1200
     ]
   },
   "crane-heavy-lift-warehouse": {
