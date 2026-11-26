@@ -18,7 +18,7 @@ class Seo
     /** Home page title: leads with the search term, then the brand. */
     public static function defaultTitle(): string
     {
-        return 'Clearing Agent in Gelephu, GMC | '.site('shortName').' Clearing & Logistics';
+        return 'Clearing Agent in Gelephu Mindfulness City | '.site('shortName').' Clearing & Logistics';
     }
 
     private static function planPriceRange(): ?string

@@ -70,7 +70,7 @@ class PhotosPage extends ContentPage
         $labels = [
             'heroRoad' => 'Home banner: photo 1', 'heroAir' => 'Home banner: photo 2', 'heroDock' => 'Home banner: photo 3',
             'aboutTruck' => 'About us: first photo', 'aboutMountainRoad' => 'About us: second photo',
-            'svcImport' => 'Import clearance', 'svcExport' => 'Export clearance', 'svcDocs' => 'Documents', 'svcTariff' => 'Tariff',
+            'svcImport' => 'Import clearance', 'svcExport' => 'Export clearance', 'svcDocs' => 'Documents', 'svcTariff' => 'Tariff', 'svcLogistics' => 'Logistics services',
             'docsReview' => 'Document tips', 'team1' => 'Team member 1', 'team2' => 'Team member 2', 'team3' => 'Team member 3', 'team4' => 'Team member 4',
         ];
 

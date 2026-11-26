@@ -14,7 +14,7 @@ return [
         'call' => 'Call {phone}',
         'allArticles' => 'All articles',
         'moreAboutUs' => 'More about us',
-        'agentLink' => 'Clearing agent in Gelephu & GMC',
+        'agentLink' => 'Clearing agent in Gelephu Mindfulness City',
         'estimateCost' => 'Estimate the cost',
         'calculateCost' => 'Calculate clearance cost',
         'whatsapp' => 'Chat on WhatsApp',

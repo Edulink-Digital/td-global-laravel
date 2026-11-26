@@ -1,6 +1,6 @@
 @extends('layouts.app', [
     'title' => 'Track Your Clearance Shipment',
-    'description' => 'Check the customs clearance status of your shipment with TD Global Clearing & Logistics in Gelephu, GMC.',
+    'description' => 'Check the customs clearance status of your shipment with TD Global Clearing & Logistics in Gelephu Mindfulness City.',
     'canonical' => '/track',
 ])
 

@@ -8,8 +8,8 @@ return [
         'answer' => 'A clearing agent, also called a customs broker or custom clearing agent, prepares and lodges your customs declaration, works out the duties and taxes, checks your documents and deals with customs until your goods are released, so you don\'t have to.',
     ],
     [
-        'question' => 'Do you provide custom clearing in Gelephu and GMC?',
-        'answer' => 'Yes. Our office is in Rabdeyling, Gelephu Mindfulness City (GMC), and we clear imports and exports for importers and exporters in Gelephu and GMC.',
+        'question' => 'Do you provide custom clearing in Gelephu Mindfulness City?',
+        'answer' => 'Yes. Our office is in Rabdeyling, Gelephu Mindfulness City, and we clear imports and exports for importers and exporters here.',
     ],
     [
         'question' => 'Can you handle logistics as well as clearing?',

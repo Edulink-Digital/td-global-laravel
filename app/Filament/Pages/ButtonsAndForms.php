@@ -60,7 +60,7 @@ class ButtonsAndForms extends ContentPage
                         'readMore' => 'Read more (article cards)',
                         'allArticles' => 'All articles',
                         'moreAboutUs' => 'More about us',
-                        'agentLink' => 'Link to the Gelephu clearing-agent page',
+                        'agentLink' => 'Link to the Gelephu Mindfulness City clearing-agent page',
                         'estimateCost' => 'Estimate the cost',
                         'calculateCost' => 'Calculate cost (home page)',
                         'whatsapp' => 'WhatsApp link',

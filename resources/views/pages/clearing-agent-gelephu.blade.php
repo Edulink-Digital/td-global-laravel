@@ -14,7 +14,7 @@
 
 @section('content')
     <x-json-ld :data="\App\Support\Seo::faq(content('faq'))" />
-    <x-page-header :title="page_text('agent.title')" path="/clearing-agent-gelephu" :crumbs="[['label' => 'Clearing agent in Gelephu']]">
+    <x-page-header :title="page_text('agent.title')" path="/clearing-agent-gelephu" :crumbs="[['label' => 'Clearing agent in Gelephu Mindfulness City']]">
         <x-slot:intro><p>{{ page_text('agent.intro') }}</p></x-slot:intro>
     </x-page-header>
 

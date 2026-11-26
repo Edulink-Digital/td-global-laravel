@@ -1,15 +1,4 @@
 {
-  "container-trucks-queue": {
-    "width": 1600,
-    "height": 1200,
-    "widths": [
-      480,
-      768,
-      1080,
-      1440,
-      1600
-    ]
-  },
   "container-unloading-crew": {
     "width": 900,
     "height": 1600,
@@ -17,17 +6,6 @@
       480,
       768,
       900
-    ]
-  },
-  "containers-on-trailers": {
-    "width": 1600,
-    "height": 1200,
-    "widths": [
-      480,
-      768,
-      1080,
-      1440,
-      1600
     ]
   },
   "crane-heavy-lift-warehouse": {
@@ -58,17 +36,6 @@
       768,
       1080,
       1200
-    ]
-  },
-  "crane-warehouse-interior": {
-    "width": 1600,
-    "height": 1200,
-    "widths": [
-      480,
-      768,
-      1080,
-      1440,
-      1600
     ]
   },
   "crew-securing-machinery": {

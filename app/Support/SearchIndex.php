@@ -8,7 +8,7 @@ class SearchIndex
     private static function entries(): array
     {
         $pages = [
-            ['title' => 'Clearing agent in Gelephu & GMC', 'href' => '/clearing-agent-gelephu', 'description' => 'Custom clearing and logistics from our office in Rabdeyling, GMC.', 'text' => 'clearing agent gelephu gmc custom clearing logistics partner faq'],
+            ['title' => 'Clearing agent in Gelephu Mindfulness City', 'href' => '/clearing-agent-gelephu', 'description' => 'Custom clearing and logistics from our office in Rabdeyling, Gelephu Mindfulness City.', 'text' => 'clearing agent gelephu gmc custom clearing logistics partner faq'],
             ['title' => 'Services', 'href' => '/services', 'description' => 'Import and export clearance, documentation and tariff classification.', 'text' => ''],
             ['title' => 'Track shipment', 'href' => '/track', 'description' => 'Check the status of your clearance.', 'text' => 'tracking status reference'],
             ['title' => 'Pricing', 'href' => '/pricing', 'description' => 'Clearance pricing plans.', 'text' => 'price cost plans packs'],

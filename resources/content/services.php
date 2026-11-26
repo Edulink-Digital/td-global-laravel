@@ -1,6 +1,6 @@
 <?php
 
-// The nine services (ported from src/content/site.ts).
+// The ten services (ported from src/content/site.ts).
 
 return [
     [
@@ -17,9 +17,9 @@ return [
             'Liaison with customs, the dry port and your transporter',
             'Release and delivery coordination',
         ],
-        'metaTitle' => 'Import Clearance in Gelephu, Bhutan',
-        'metaDescription' => 'Import customs clearance in Gelephu and GMC: declaration, duty and tax calculation, document checks and release, handled by a local clearing agent.',
-        'pageTitle' => 'Import clearance in Gelephu, GMC',
+        'metaTitle' => 'Import Clearance in Gelephu Mindfulness City',
+        'metaDescription' => 'Import customs clearance in Gelephu Mindfulness City: declaration, duty and tax calculation, document checks and release, handled by a local clearing agent.',
+        'pageTitle' => 'Import clearance in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Documents that don’t match',
@@ -54,9 +54,9 @@ return [
             'Cut-off monitoring',
             'Proof of export for your records',
         ],
-        'metaTitle' => 'Export Clearance in Gelephu, Bhutan',
-        'metaDescription' => 'Export customs clearance in Gelephu and GMC: export declarations, permits and certificates of origin, filed ahead of the carrier’s cut-off.',
-        'pageTitle' => 'Export clearance in Gelephu, GMC',
+        'metaTitle' => 'Export Clearance in Gelephu Mindfulness City',
+        'metaDescription' => 'Export customs clearance in Gelephu Mindfulness City: export declarations, permits and certificates of origin, filed ahead of the carrier’s cut-off.',
+        'pageTitle' => 'Export clearance in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Missing the carrier’s cut-off',
@@ -89,9 +89,9 @@ return [
             'Coordination with your transporter and the dry port',
             'Status updates until delivery',
         ],
-        'metaTitle' => 'Clearing & Forwarding Agent (CFA) in Gelephu',
-        'metaDescription' => 'Clearing and forwarding agent (CFA) in Gelephu and GMC: customs clearance and onward delivery handled together by one team.',
-        'pageTitle' => 'Clearing & forwarding agent (CFA) in Gelephu',
+        'metaTitle' => 'Clearing & Forwarding Agent (CFA) in Gelephu Mindfulness City',
+        'metaDescription' => 'Clearing and forwarding agent (CFA) in Gelephu Mindfulness City: customs clearance and onward delivery handled together by one team.',
+        'pageTitle' => 'Clearing & forwarding agent (CFA) in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Several parties and no single owner',
@@ -110,6 +110,46 @@ return [
         'icon' => 'forwarding',
     ],
     [
+        'slug' => 'logistics-services',
+        'title' => 'Logistics services',
+        'summary' => 'Freight, handling and storage planned together, from pick-up to delivery.',
+        'body' => [
+            'Moving goods is more than a truck and a customs entry. We plan the whole journey with you: pick-up, loading and handling, transport, storage where it is needed, and delivery to your door, with the customs clearance handled by the same team.',
+            'Tell us what you are moving, where from and where to, and we will put together a plan, confirm the steps and costs with you, and keep you updated until the goods arrive.',
+        ],
+        'includes' => [
+            'Shipment planning from pick-up to delivery',
+            'Loading, unloading and cargo handling',
+            'Road transport and onward delivery',
+            'Storage before or after clearance',
+            'Customs clearance handled by the same team',
+            'Status updates until delivery',
+        ],
+        'metaTitle' => 'Logistics Services in Gelephu Mindfulness City',
+        'metaDescription' => 'Logistics services in Gelephu Mindfulness City: shipment planning, cargo handling, transport, storage and customs clearance, managed by one team.',
+        'pageTitle' => 'Logistics services in Gelephu Mindfulness City',
+        'problems' => [
+            [
+                'problem' => 'Separate providers for each step',
+                'fix' => 'One team plans the pick-up, handling, transport, storage and clearance, so you deal with one contact.',
+            ],
+            [
+                'problem' => 'Cargo handled roughly or loaded badly',
+                'fix' => 'We coordinate loading and unloading so your goods are handled with care and secured for the journey.',
+            ],
+            [
+                'problem' => 'Gaps between arrival, clearance and delivery',
+                'fix' => 'We line up each step in advance, so goods do not sit waiting between one stage and the next.',
+            ],
+            [
+                'problem' => 'Not knowing where your goods are',
+                'fix' => 'We keep you updated from pick-up to delivery.',
+            ],
+        ],
+        'image' => 'svcLogistics',
+        'icon' => 'transport',
+    ],
+    [
         'slug' => 'transport-arrangement',
         'title' => 'Transport arrangement',
         'summary' => 'Transport arranged for your goods, before and after clearance.',
@@ -123,9 +163,9 @@ return [
             'Coordination with the dry port and customs',
             'Delivery updates until the goods arrive',
         ],
-        'metaTitle' => 'Transport Arrangement in Gelephu, Bhutan',
-        'metaDescription' => 'Transport for imports and exports arranged from Gelephu and GMC: pick-up, delivery and coordination with customs and the dry port.',
-        'pageTitle' => 'Transport arrangement in Gelephu',
+        'metaTitle' => 'Transport Arrangement in Gelephu Mindfulness City',
+        'metaDescription' => 'Transport for imports and exports arranged from Gelephu Mindfulness City: pick-up, delivery and coordination with customs and the dry port.',
+        'pageTitle' => 'Transport arrangement in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Goods cleared but no transport ready',
@@ -156,9 +196,9 @@ return [
             'Coordination with clearance and delivery',
             'Advice on space, duration and charges',
         ],
-        'metaTitle' => 'Warehousing & Storage in Gelephu, Bhutan',
-        'metaDescription' => 'Storage for your goods before or after customs clearance in Gelephu and GMC, coordinated with clearance and delivery by one team.',
-        'pageTitle' => 'Warehousing & storage in Gelephu',
+        'metaTitle' => 'Warehousing & Storage in Gelephu Mindfulness City',
+        'metaDescription' => 'Storage for your goods before or after customs clearance in Gelephu Mindfulness City, coordinated with clearance and delivery by one team.',
+        'pageTitle' => 'Warehousing & storage in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Nowhere to hold goods between clearance and delivery',
@@ -185,9 +225,9 @@ return [
             'Record keeping for audits',
             'Regulatory change updates',
         ],
-        'metaTitle' => 'Customs Documentation in Gelephu, Bhutan',
-        'metaDescription' => 'Customs documentation and compliance in Gelephu and GMC: invoice and packing list checks, permit and licence applications, and record keeping.',
-        'pageTitle' => 'Customs documentation & compliance in Gelephu',
+        'metaTitle' => 'Customs Documentation in Gelephu Mindfulness City',
+        'metaDescription' => 'Customs documentation and compliance in Gelephu Mindfulness City: invoice and packing list checks, permit and licence applications, and record keeping.',
+        'pageTitle' => 'Customs documentation & compliance in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Figures that disagree between documents',
@@ -222,9 +262,9 @@ return [
             'Trade-agreement preference checks',
             'Classification rulings support',
         ],
-        'metaTitle' => 'HS Code Classification in Gelephu, Bhutan',
-        'metaDescription' => 'HS code classification and duty advice in Gelephu and GMC: the right tariff code and a duty estimate before you commit to a shipment.',
-        'pageTitle' => 'HS code classification & duty advice in Gelephu',
+        'metaTitle' => 'HS Code Classification in Gelephu Mindfulness City',
+        'metaDescription' => 'HS code classification and duty advice in Gelephu Mindfulness City: the right tariff code and a duty estimate before you commit to a shipment.',
+        'pageTitle' => 'HS code classification & duty advice in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'The wrong HS code',
@@ -257,9 +297,9 @@ return [
             'Coordination of inspections',
             'Release and delivery coordination',
         ],
-        'metaTitle' => 'BAFRA & Food Import Clearance in Gelephu',
-        'metaDescription' => 'BAFRA clearance for food, plant and animal imports in Gelephu and GMC: permit applications, documents and coordination with BAFRA and customs.',
-        'pageTitle' => 'Food & agriculture (BAFRA) clearance in Gelephu',
+        'metaTitle' => 'BAFRA & Food Import Clearance in Gelephu Mindfulness City',
+        'metaDescription' => 'BAFRA clearance for food, plant and animal imports in Gelephu Mindfulness City: permit applications, documents and coordination with BAFRA and customs.',
+        'pageTitle' => 'Food & agriculture (BAFRA) clearance in Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'Not knowing what a product needs',
@@ -297,8 +337,8 @@ return [
             'Release and delivery coordination',
         ],
         'metaTitle' => 'Third-Country Transit via India, Bhutan',
-        'metaDescription' => 'Clearance and documents for third-country transit cargo moving through India to or from Bhutan, handled from our office in Gelephu, GMC.',
-        'pageTitle' => 'Third-country transit via India, from Gelephu',
+        'metaDescription' => 'Clearance and documents for third-country transit cargo moving through India to or from Bhutan, handled from our office in Gelephu Mindfulness City.',
+        'pageTitle' => 'Third-country transit via India, from Gelephu Mindfulness City',
         'problems' => [
             [
                 'problem' => 'An unclear route or paperwork for the transit leg',

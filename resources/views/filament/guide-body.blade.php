@@ -83,7 +83,7 @@
                 <tr><td>Calculator fees and discount</td><td>Pricing &amp; calculator</td><td>Cost calculator box</td></tr>
                 <tr><td>Each service and its page</td><td>Services</td><td></td></tr>
                 <tr><td>Blog articles</td><td>Blog articles</td><td></td></tr>
-                <tr><td>Questions and answers on the Gelephu page</td><td>Questions &amp; answers</td><td></td></tr>
+                <tr><td>Questions and answers on the clearing agent page</td><td>Questions &amp; answers</td><td></td></tr>
                 <tr><td>The four "how it works" steps</td><td>How it works (steps)</td><td></td></tr>
                 <tr><td>Button text such as "Request a free quote" or "Learn more"</td><td>Buttons &amp; forms</td><td>Buttons &amp; links tab</td></tr>
                 <tr><td>Labels and messages on the contact form, quote form and calculator</td><td>Buttons &amp; forms</td><td>Contact form, Quote form, Calculator, Messages tabs</td></tr>
@@ -167,7 +167,7 @@
         <ol class="steps">
             <li>Open <strong>Questions &amp; answers</strong> and press <strong>Add a question</strong>.</li>
             <li>Write the question as a visitor would ask it, then a short, direct answer.</li>
-            <li>Save. The question appears on the "Clearing agent in Gelephu" page and is also given to Google as a rich answer.</li>
+            <li>Save. The question appears on the "Clearing agent in Gelephu Mindfulness City" page and is also given to Google as a rich answer.</li>
         </ol>
     </article>
 

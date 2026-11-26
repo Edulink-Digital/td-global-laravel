@@ -4,8 +4,8 @@
 
 return [
     'heroRoad' => [
-        'local' => 'container-trucks-queue',
-        'alt' => 'Container trucks queued at a border yard under a cloudy sky',
+        'unsplashId' => '6uQIlR9vnDI',
+        'alt' => 'Cargo trucks climbing a winding hill road lined with forest',
     ],
     'heroAir' => [
         'unsplashId' => 'wCSCTTZqHbI',
@@ -38,6 +38,10 @@ return [
     'svcTariff' => [
         'local' => 'machinery-handling-warehouse',
         'alt' => 'Warehouse team checking machinery next to an arriving container',
+    ],
+    'svcLogistics' => [
+        'unsplashId' => 'F2C_mSrb6iM',
+        'alt' => 'A forklift moving pallets between tall racks in a warehouse',
     ],
     'docsReview' => [
         'unsplashId' => 'c_4eaGRDSVU',

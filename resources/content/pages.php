@@ -6,10 +6,10 @@
 
 return [
     'about' => [
-        'metaTitle' => 'About Us — Clearing Agent in Gelephu',
-        'metaDescription' => '{name} is a clearing agent and logistics partner registered in {jurisdiction} (GMC), UEN {uen}.',
+        'metaTitle' => 'About Us — Clearing Agent in Gelephu Mindfulness City',
+        'metaDescription' => '{name} is a clearing agent and logistics partner registered in {jurisdiction}, UEN {uen}.',
         'title' => 'About us',
-        'intro' => 'A clearing agent and logistics partner registered in Gelephu Mindfulness City (GMC).',
+        'intro' => 'A clearing agent and logistics partner registered in Gelephu Mindfulness City.',
     ],
     'certificates' => [
         'eyebrow' => 'Registered & incorporated',
@@ -18,32 +18,32 @@ return [
         'footnote' => 'Issued by the Gelephu Corporate Registration Office on {date}.',
     ],
     'services' => [
-        'metaTitle' => 'Clearing & Logistics Services in Gelephu',
-        'metaDescription' => 'Import and export customs clearance, forwarding, transport, warehousing and documentation from a clearing agent in Gelephu, GMC.',
+        'metaTitle' => 'Clearing & Logistics Services in Gelephu Mindfulness City',
+        'metaDescription' => 'Import and export customs clearance, forwarding, transport, warehousing and documentation from a clearing agent in Gelephu Mindfulness City.',
         'title' => 'Customs clearance & logistics services',
-        'intro' => 'Everything you need to get goods across the border, handled by our clearing agents in Gelephu, GMC.',
+        'intro' => 'Everything you need to get goods across the border, handled by our clearing agents in Gelephu Mindfulness City.',
     ],
     'pricing' => [
-        'metaTitle' => 'Clearing Agent Pricing in Gelephu (Nu.)',
-        'metaDescription' => 'Simple customs clearing packs from {price} for one-off shipments and regular importers in Gelephu and GMC.',
+        'metaTitle' => 'Clearing Agent Pricing in Gelephu Mindfulness City (Nu.)',
+        'metaDescription' => 'Simple customs clearing packs from {price} for one-off shipments and regular importers in Gelephu Mindfulness City.',
         'title' => 'Clearing agent pricing',
-        'intro' => 'Simple packs for one-off shipments and regular importers in Gelephu and GMC.',
+        'intro' => 'Simple packs for one-off shipments and regular importers in Gelephu Mindfulness City.',
     ],
     'calculator' => [
         'metaTitle' => 'Customs Clearing Cost Calculator',
-        'metaDescription' => 'Estimate your customs clearing fee for an import or export in under a minute. Indicative fees from a clearing agent in Gelephu, GMC.',
+        'metaDescription' => 'Estimate your customs clearing fee for an import or export in under a minute. Indicative fees from a clearing agent in Gelephu Mindfulness City.',
         'title' => 'Clearance cost calculator',
         'intro' => 'Answer four questions for an indicative clearance fee. Your estimate updates as you go.',
     ],
     'contact' => [
-        'metaTitle' => 'Contact a Clearing Agent in Gelephu, GMC',
+        'metaTitle' => 'Contact a Clearing Agent in Gelephu Mindfulness City',
         'metaDescription' => 'Call {phone} or email {email}. {shortName} Clearing & Logistics, {address}.',
-        'title' => 'Contact a clearing agent in Gelephu, GMC',
+        'title' => 'Contact a clearing agent in Gelephu Mindfulness City',
         'intro' => 'Send us a message and we’ll get back to you, usually within one business day.',
     ],
     'quote' => [
-        'metaTitle' => 'Get a Clearing Quote in Gelephu, GMC',
-        'metaDescription' => 'Tell us about your import or export and get a free customs clearing quote from a clearing agent in Gelephu, GMC.',
+        'metaTitle' => 'Get a Clearing Quote in Gelephu Mindfulness City',
+        'metaDescription' => 'Tell us about your import or export and get a free customs clearing quote from a clearing agent in Gelephu Mindfulness City.',
         'title' => 'Request a free quote',
         'intro' => 'Tell us about your shipment. A broker will reply with a quote by email.',
         'nextTitle' => 'What happens next',
@@ -57,7 +57,7 @@ return [
     ],
     'blog' => [
         'metaTitle' => 'Customs Clearing Guides & Articles',
-        'metaDescription' => 'Practical guides on customs documentation, HS codes and avoiding storage charges, from a clearing agent in Gelephu, GMC.',
+        'metaDescription' => 'Practical guides on customs documentation, HS codes and avoiding storage charges, from a clearing agent in Gelephu Mindfulness City.',
         'title' => 'Blog & articles',
         'intro' => 'Practical guidance on documentation, classification and keeping your cargo moving.',
         'empty' => 'New articles are on the way. Please check back soon.',
@@ -66,14 +66,14 @@ return [
         'ctaButton' => 'Get a free quote',
     ],
     'agent' => [
-        'metaTitle' => 'Clearing Agent in Gelephu & GMC',
-        'metaDescription' => 'Clearing agent in Rabdeyling, Gelephu (GMC). Custom clearing and logistics for imports and exports by road and air. Get a free quote from TD Global.',
-        'title' => 'Clearing agent in Gelephu & GMC',
-        'intro' => '{name} is a customs clearing agent and logistics partner based in {area}, {region} (GMC), Bhutan.',
-        'introTitle' => 'Custom clearing and logistics in Gelephu, GMC',
+        'metaTitle' => 'Clearing Agent in Gelephu Mindfulness City',
+        'metaDescription' => 'Clearing agent in Rabdeyling, Gelephu Mindfulness City. Custom clearing and logistics for imports and exports by road and air. Get a free quote from TD Global.',
+        'title' => 'Clearing agent in Gelephu Mindfulness City',
+        'intro' => '{name} is a customs clearing agent and logistics partner based in {area}, {region}, Bhutan.',
+        'introTitle' => 'Custom clearing and logistics in Gelephu Mindfulness City',
         'introParagraphs' => [
             'A clearing agent, also called a customs broker, prepares and lodges your customs declaration, works out duties and taxes, and deals with customs until your goods are released. Getting the paperwork right the first time keeps your shipment moving.',
-            'We are based in {area}, inside Gelephu Mindfulness City. We clear imports and exports for importers and exporters in Gelephu and GMC. We also arrange transport, storage and onward forwarding, so clearing and logistics are handled by one team.',
+            'We are based in {area}, inside Gelephu Mindfulness City. We clear imports and exports for importers and exporters here and across the region. We also arrange transport, storage and onward forwarding, so clearing and logistics are handled by one team.',
         ],
         'servicesEyebrow' => 'What we handle',
         'servicesTitle' => 'Clearing services for importers and exporters',
@@ -84,7 +84,7 @@ return [
         'faqEyebrow' => 'Questions',
         'faqTitle' => 'Clearing agent questions, answered',
         'faqIntro' => 'Can’t find what you need? Call us or send a message.',
-        'ctaTitle' => 'Need a clearing agent in Gelephu?',
+        'ctaTitle' => 'Need a clearing agent in Gelephu Mindfulness City?',
         'ctaText' => 'Tell us what you are shipping and we will get back to you, usually within one business day.',
     ],
     'service' => [
@@ -97,7 +97,7 @@ return [
         'processTitle' => 'From your first email to release',
         'processIntro' => 'The same four steps for every clearance.',
         'moreTitle' => 'Our other clearing services',
-        'ctaTitle' => 'Need {service} in Gelephu?',
+        'ctaTitle' => 'Need {service} in Gelephu Mindfulness City?',
         'ctaText' => 'Tell us what you are shipping and we will get back to you, usually within one business day.',
     ],
     'contactPanel' => [
@@ -108,7 +108,7 @@ return [
         'formNote' => 'All fields are required.',
     ],
     'home' => [
-        'heading' => 'Clearing agent in Gelephu, GMC: customs clearance and logistics for importers and exporters — {name}',
+        'heading' => 'Clearing agent in Gelephu Mindfulness City: customs clearance and logistics for importers and exporters — {name}',
     ],
     'credits' => [
         'metaTitle' => 'Photo credits',
@@ -140,7 +140,7 @@ return [
         'copyright' => '© {year} {legalName} · UEN {uen} · Incorporated in {jurisdiction}.',
         'viewCertificates' => 'View certificates',
         'designedBy' => 'Designed by',
-        'about' => '{name} is a customs clearing agent and logistics partner in Gelephu, GMC, Bhutan, handling documentation, duties and compliance for importers and exporters.',
+        'about' => '{name} is a customs clearing agent and logistics partner in Gelephu Mindfulness City, Bhutan, handling documentation, duties and compliance for importers and exporters.',
         'linksHeading' => 'Links',
         'contactHeading' => 'Contact',
         'moreHeading' => 'More',

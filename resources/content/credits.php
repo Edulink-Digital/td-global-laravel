@@ -45,4 +45,18 @@ return [
         'photoUrl' => 'https://unsplash.com/photos/workers-walking-through-warehouse-aisle-c_4eaGRDSVU',
         'license' => 'Unsplash License',
     ],
+    'heroRoad' => [
+        'unsplashId' => '6uQIlR9vnDI',
+        'photographer' => 'Zoshua Colah',
+        'photographerUrl' => 'https://unsplash.com/@zoshuacolah',
+        'photoUrl' => 'https://unsplash.com/photos/cargo-trucks-on-malshej-ghat-road-6uQIlR9vnDI',
+        'license' => 'Unsplash License',
+    ],
+    'svcLogistics' => [
+        'unsplashId' => 'F2C_mSrb6iM',
+        'photographer' => 'Bernd Dittrich',
+        'photographerUrl' => 'https://unsplash.com/@hdbernd',
+        'photoUrl' => 'https://unsplash.com/photos/a-forklift-driving-through-a-warehouse-filled-with-pallets-F2C_mSrb6iM',
+        'license' => 'Unsplash License',
+    ],
 ];

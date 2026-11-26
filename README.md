@@ -8,7 +8,7 @@ A complete rebuild of the Next.js site ([`Edulink-Trading-Website`](https://gith
 
 ## What it does
 
-**Public site:** home, services (and a page per service), pricing, cost calculator, quote and contact forms, about (with certificates viewer), blog, the Gelephu landing page, search, photo credits, a 404 page, `robots.txt` and `sitemap.xml`.
+**Public site:** home, services (and a page per service), pricing, cost calculator, quote and contact forms, about (with certificates viewer), blog, the Gelephu Mindfulness City landing page, search, photo credits, a 404 page, `robots.txt` and `sitemap.xml`.
 
 **Tracking:**
 - `/track` — the **tracking number alone** shows the stages, dates and the notes staff chose to show. Nothing about the client. Rate limited per visitor.

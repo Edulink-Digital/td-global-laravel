@@ -22,7 +22,7 @@ class FaqPage extends ContentPage
 
     protected static ?string $previewUrl = '/clearing-agent-gelephu';
 
-    protected static ?string $intro = 'Shown on the "Clearing agent in Gelephu" page and sent to Google as rich answers.';
+    protected static ?string $intro = 'Shown on the "Clearing agent in Gelephu Mindfulness City" page and sent to Google as rich answers.';
 
     protected static function files(): array
     {
