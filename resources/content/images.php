@@ -39,6 +39,30 @@ return [
         'local' => 'machinery-handling-warehouse',
         'alt' => 'Warehouse team checking machinery next to an arriving container',
     ],
+    'heroDocs1' => [
+        'unsplashId' => 'MhqUBTxQ3Hw',
+        'alt' => 'Two people reviewing a customs form together at a table',
+    ],
+    'heroDocs2' => [
+        'unsplashId' => 'tQQ4BwN_UFs',
+        'alt' => 'Forms, a notebook and a pen laid out flat on a white table',
+    ],
+    'heroDocs3' => [
+        'unsplashId' => 'MGaFENpDCsw',
+        'alt' => 'A person packing a parcel at a table in a bright office',
+    ],
+    'heroCost1' => [
+        'unsplashId' => '8wLZi9OhsWU',
+        'alt' => 'A calculator on printed charts beside a laptop on a desk',
+    ],
+    'heroCost2' => [
+        'unsplashId' => 'Vs6ip7fsld8',
+        'alt' => 'A calculator and a pen resting on handwritten working',
+    ],
+    'heroCost3' => [
+        'unsplashId' => '3q4V539j_bw',
+        'alt' => 'A laptop and printed forms with a pen on a wooden desk',
+    ],
     'svcLogistics' => [
         'unsplashId' => 'F2C_mSrb6iM',
         'alt' => 'A forklift moving pallets between tall racks in a warehouse',
