@@ -12,8 +12,8 @@ return [
         'alt' => 'A crane lifting a shipping container into the sky',
     ],
     'heroDock' => [
-        'local' => 'forklift-unloading-container',
-        'alt' => 'A forklift unloading palletised cargo from a container on a truck',
+        'unsplashId' => 'SJGC3NNOqU4',
+        'alt' => 'A row of warehouse loading docks with dock shelters in strong sunlight',
     ],
     'aboutTruck' => [
         'local' => 'trucks-border-yard',

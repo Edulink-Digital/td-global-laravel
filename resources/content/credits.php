@@ -59,4 +59,11 @@ return [
         'photoUrl' => 'https://unsplash.com/photos/a-forklift-driving-through-a-warehouse-filled-with-pallets-F2C_mSrb6iM',
         'license' => 'Unsplash License',
     ],
+    'heroDock' => [
+        'unsplashId' => 'SJGC3NNOqU4',
+        'photographer' => 'Matthew Jackson',
+        'photographerUrl' => 'https://unsplash.com/@levijackson',
+        'photoUrl' => 'https://unsplash.com/photos/a-row-of-loading-docks-on-a-commercial-building-SJGC3NNOqU4',
+        'license' => 'Unsplash License',
+    ],
 ];

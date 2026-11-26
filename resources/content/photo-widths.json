@@ -57,16 +57,6 @@
       900
     ]
   },
-  "forklift-unloading-container": {
-    "width": 1200,
-    "height": 1600,
-    "widths": [
-      480,
-      768,
-      1080,
-      1200
-    ]
-  },
   "machinery-handling-warehouse": {
     "width": 1200,
     "height": 1600,
