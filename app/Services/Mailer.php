@@ -13,7 +13,7 @@ class Mailer
     public function deliver(string $to, string $subject, string $text): array
     {
         if (in_array(config('mail.default'), ['log', 'array'], true)) {
-            Log::warning("[mail] mail is not configured; not sent to {$to}: {$subject}");
+            Log::warning("[mail] mail is not configured; not sent: {$subject}");
 
             return ['ok' => false, 'skipped' => true, 'error' => 'Email is not set up yet (MAIL_MAILER)'];
         }
