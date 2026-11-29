@@ -12,7 +12,7 @@
         <div>
             <x-logo dark />
             <p class="mt-5 max-w-xs">{{ page_text('footer.about') }}</p>
-            <x-social-links class="mt-5 flex gap-2" link-class="text-on-dark-muted hover:bg-navy-800 hover:text-white" />
+            <x-social-links class="mt-5 flex gap-2" link-class="border border-line-dark bg-navy-800 text-white hover:border-gold hover:bg-gold hover:text-navy-900" />
         </div>
 
         <nav aria-labelledby="footer-links">
