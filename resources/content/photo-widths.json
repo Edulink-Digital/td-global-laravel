@@ -8,26 +8,6 @@
       900
     ]
   },
-  "crane-heavy-lift-warehouse": {
-    "width": 1200,
-    "height": 1600,
-    "widths": [
-      480,
-      768,
-      1080,
-      1200
-    ]
-  },
-  "crane-lifting-machinery-warehouse": {
-    "width": 1200,
-    "height": 1600,
-    "widths": [
-      480,
-      768,
-      1080,
-      1200
-    ]
-  },
   "crane-truck-offloading-machinery": {
     "width": 1200,
     "height": 1600,
@@ -46,15 +26,6 @@
       768,
       1080,
       1200
-    ]
-  },
-  "forklift-container-truck": {
-    "width": 900,
-    "height": 1600,
-    "widths": [
-      480,
-      768,
-      900
     ]
   },
   "machinery-handling-warehouse": {
