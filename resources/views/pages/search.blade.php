@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => page_text('search.title'), 'noindex' => true])
+@extends('layouts.app', ['title' => page_text('search.title'), 'noindex' => true, 'showLinks' => false])
 
 @section('content')
     <x-page-header :title="page_text('search.title')" :crumbs="[['label' => page_text('search.title')]]" />
@@ -11,12 +11,12 @@
                 </h2>
             </div>
             @if (count($results) === 0)
-                <p class="mt-3 text-muted">{{ page_text('search.tryText') }} <a href="/contact" class="font-semibold text-brand underline underline-offset-2">{{ page_text('search.askLink') }}</a>.</p>
+                <p class="mt-3 text-muted">{{ page_text('search.tryText') }} <a href="/contact" class="font-semibold text-brand">{{ page_text('search.askLink') }}</a>.</p>
             @endif
             <ul class="mt-6 divide-y divide-line border-y border-line">
                 @foreach ($results as $r)
                     <li class="py-5">
-                        <a href="{{ $r['href'] }}" class="font-display text-xl font-semibold text-navy-900 underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">{{ $r['title'] }}</a>
+                        <a href="{{ $r['href'] }}" class="font-display text-xl font-semibold text-navy-900 hover:text-brand">{{ $r['title'] }}</a>
                         <p class="mt-1 text-muted">{{ $r['description'] }}</p>
                     </li>
                 @endforeach

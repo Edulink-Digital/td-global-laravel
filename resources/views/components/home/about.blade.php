@@ -17,7 +17,7 @@
                         $intro = e(content('home.sections.about.intro'));
                         if ($links) {
                             $phrase = 'clearing agent in Gelephu Mindfulness City';
-                            $intro = preg_replace('/'.preg_quote($phrase, '/').'/i', '<a href="/clearing-agent-gelephu" class="font-semibold text-brand underline decoration-2 underline-offset-4 hover:text-brand-dark">$0</a>', $intro, 1);
+                            $intro = preg_replace('/'.preg_quote($phrase, '/').'/i', '<a href="/clearing-agent-gelephu" class="font-semibold text-brand hover:text-brand-dark">$0</a>', $intro, 1);
                         }
                     @endphp
                     <p>{!! $intro !!}</p>

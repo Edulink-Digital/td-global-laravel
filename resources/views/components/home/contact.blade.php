@@ -39,7 +39,7 @@
                         <li class="flex items-center gap-3">
                             <x-lucide name="phone" class="size-5 shrink-0 text-gold" />
                             @if ($phoneHref)
-                                <a href="tel:{{ $phoneHref }}" class="underline underline-offset-4">{{ $phone }}</a>
+                                <a href="tel:{{ $phoneHref }}" class="">{{ $phone }}</a>
                             @else
                                 <span>{{ $phone }}</span>
                             @endif
@@ -48,17 +48,17 @@
                     @if ($whatsapp)
                         <li class="flex items-center gap-3">
                             <x-lucide name="message-circle" class="size-5 shrink-0 text-gold" />
-                            <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ label('buttons.whatsapp') }}<span class="sr-only"> {{ label('a11y.newTab') }}</span></a>
+                            <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="">{{ label('buttons.whatsapp') }}<span class="sr-only"> {{ label('a11y.newTab') }}</span></a>
                         </li>
                     @endif
                     <li class="flex items-center gap-3">
                         <x-lucide name="mail" class="size-5 shrink-0 text-gold" />
-                        <a href="mailto:{{ $email }}" class="break-all underline underline-offset-4">{{ $email }}</a>
+                        <a href="mailto:{{ $email }}" class="break-all">{{ $email }}</a>
                     </li>
                     @if ($mapUrl)
                         <li class="flex items-center gap-3">
                             <x-lucide name="navigation" class="size-5 shrink-0 text-gold" />
-                            <a href="{{ safe_url($mapUrl) }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ label('buttons.directions') }}<span class="sr-only"> {{ label('a11y.mapNewTab') }}</span></a>
+                            <a href="{{ safe_url($mapUrl) }}" target="_blank" rel="noopener noreferrer" class="">{{ label('buttons.directions') }}<span class="sr-only"> {{ label('a11y.mapNewTab') }}</span></a>
                         </li>
                     @endif
                 </ul>

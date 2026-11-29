@@ -2,6 +2,7 @@
     'title' => page_text('calculator.metaTitle'),
     'description' => page_text('calculator.metaDescription'),
     'canonical' => '/calculator',
+    'pageType' => 'WebPage',
 ])
 
 @section('content')

@@ -21,12 +21,12 @@
             {{ $state->message }}
         </p>
         @if ($state->mailto)
-            <a href="{{ $state->mailto }}" class="mt-3 inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4 {{ $tone === 'dark' ? 'text-gold' : 'text-link' }}">Open the email in your mail app</a>
+            <a href="{{ $state->mailto }}" class="mt-3 inline-flex min-h-11 items-center font-semibold {{ $tone === 'dark' ? 'text-gold' : 'text-link' }}">Open the email in your mail app</a>
         @endif
         @if (count($state->errors))
             <ul class="mt-2 list-disc pl-10">
                 @foreach ($state->errors as $name => $msg)
-                    <li><a href="#{{ $ids[$name] ?? $name }}" class="underline underline-offset-2">{{ $msg }}</a></li>
+                    <li><a href="#{{ $ids[$name] ?? $name }}" class="">{{ $msg }}</a></li>
                 @endforeach
             </ul>
         @endif

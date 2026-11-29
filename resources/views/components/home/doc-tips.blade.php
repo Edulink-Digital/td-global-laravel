@@ -12,7 +12,7 @@
                     </li>
                 @endforeach
             </ul>
-            <a href="/blog/invoice-and-packing-list-must-match" class="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline decoration-2 underline-offset-4 hover:text-brand-dark">
+            <a href="/blog/invoice-and-packing-list-must-match" class="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-brand-dark">
                 Read the full guide
                 <x-lucide name="arrow-right" class="arrow-nudge size-4" />
             </a>

@@ -36,11 +36,11 @@
                 <p class="mt-2 text-muted">{{ page_text('quote.talkText') }}</p>
                 <ul class="mt-4 grid gap-1">
                     @if (is_filled(site('contact.phone')) && site('contact.phoneHref'))
-                        <li><a href="tel:{{ site('contact.phoneHref') }}" class="inline-flex min-h-11 items-center gap-3 font-semibold text-brand underline-offset-4 hover:underline"><x-lucide name="phone" class="size-5" />{{ site('contact.phone') }}</a></li>
+                        <li><a href="tel:{{ site('contact.phoneHref') }}" class="inline-flex min-h-11 items-center gap-3 font-semibold text-brand hover:underline"><x-lucide name="phone" class="size-5" />{{ site('contact.phone') }}</a></li>
                     @endif
-                    <li><a href="mailto:{{ site('contact.email') }}" class="inline-flex min-h-11 items-center gap-3 break-all font-semibold text-brand underline-offset-4 hover:underline"><x-lucide name="mail" class="size-5 shrink-0" />{{ site('contact.email') }}</a></li>
+                    <li><a href="mailto:{{ site('contact.email') }}" class="inline-flex min-h-11 items-center gap-3 break-all font-semibold text-brand hover:underline"><x-lucide name="mail" class="size-5 shrink-0" />{{ site('contact.email') }}</a></li>
                 </ul>
-                <p class="mt-4 border-t border-line pt-4 text-muted">Already have a tracking number? <a href="/track" class="font-semibold text-brand underline underline-offset-4">Track your shipment</a>.</p>
+                <p class="mt-4 border-t border-line pt-4 text-muted">Already have a tracking number? <a href="/track" class="font-semibold text-brand">Track your shipment</a>.</p>
             </section>
         </aside>
     </x-container>

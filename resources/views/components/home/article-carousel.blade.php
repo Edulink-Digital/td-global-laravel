@@ -20,7 +20,7 @@
                         <p class="mt-3 text-sm text-on-dark-muted">
                             {{ is_filled($a['author']) ? $a['author'].' · ' : '' }}<time datetime="{{ $a['date'] }}">{{ format_date($a['date']) }}</time>
                         </p>
-                        <a href="/blog/{{ $a['slug'] }}" class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-white underline decoration-gold decoration-2 underline-offset-4 hover:decoration-white">
+                        <a href="/blog/{{ $a['slug'] }}" class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-white">
                             {{ label('buttons.readMore') }}<span class="sr-only">: {{ $a['title'] }}</span>
                             <x-lucide name="arrow-right" class="arrow-nudge size-4" />
                         </a>

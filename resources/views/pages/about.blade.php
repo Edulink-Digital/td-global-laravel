@@ -2,6 +2,7 @@
     'title' => page_text('about.metaTitle'),
     'description' => page_text('about.metaDescription'),
     'canonical' => '/about',
+    'pageType' => 'AboutPage',
 ])
 
 @section('content')

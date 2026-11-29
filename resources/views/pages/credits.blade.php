@@ -7,7 +7,7 @@
 @section('content')
     <x-page-header :title="page_text('credits.title')" :crumbs="[['label' => page_text('credits.title')]]">
         <x-slot:intro>
-            <p>{!! str_replace('{Unsplash}', '<a href="https://unsplash.com/license" class="font-semibold text-white underline underline-offset-2">Unsplash</a>', e(page_text('credits.intro'))) !!}</p>
+            <p>{!! str_replace('{Unsplash}', '<a href="https://unsplash.com/license" class="font-semibold text-white">Unsplash</a>', e(page_text('credits.intro'))) !!}</p>
         </x-slot:intro>
     </x-page-header>
     <x-container class="max-w-3xl py-16">
@@ -21,12 +21,12 @@
                         @else
                             {{ page_text('credits.photoBy') }}
                             @if (! empty($c['photographerUrl']))
-                                <a href="{{ safe_url($c['photographerUrl']) }}" class="font-semibold text-brand underline underline-offset-2">{{ $c['photographer'] }}</a>
+                                <a href="{{ safe_url($c['photographerUrl']) }}" class="font-semibold text-brand">{{ $c['photographer'] }}</a>
                             @else
                                 {{ $c['photographer'] }}
                             @endif
                             {{ page_text('credits.on') }}
-                            <a href="{{ safe_url($c['photoUrl']) }}" class="font-semibold text-brand underline underline-offset-2">Unsplash</a>
+                            <a href="{{ safe_url($c['photoUrl']) }}" class="font-semibold text-brand">Unsplash</a>
                         @endif
                     </p>
                 </li>

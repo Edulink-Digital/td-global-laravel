@@ -2,6 +2,7 @@
     'title' => $service['metaTitle'],
     'description' => $service['metaDescription'],
     'canonical' => '/services/'.$service['slug'],
+    'ogImageKey' => $service['image'] ?? 'heroRoad',
 ])
 
 @php
@@ -91,7 +92,7 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-8 text-muted">Based in {{ site('seo.area') }}, {{ site('seo.region') }}? <a href="/clearing-agent-gelephu" class="font-semibold text-brand underline underline-offset-4">See how clearing works with us in Gelephu Mindfulness City</a>.</p>
+            <p class="mt-8 text-muted">Based in {{ site('seo.area') }}, {{ site('seo.region') }}? <a href="/clearing-agent-gelephu" class="font-semibold text-brand">See how clearing works with us in Gelephu Mindfulness City</a>.</p>
         </x-container>
     </section>
 

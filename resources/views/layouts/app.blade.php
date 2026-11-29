@@ -3,7 +3,9 @@
     $fullTitle = isset($title) && $title ? $title.' · '.site('shortName') : \App\Support\Seo::defaultTitle();
     $metaDescription = $description ?? site('description');
     $ogTitle = isset($title) && $title ? $title.' · '.site('shortName') : \App\Support\Seo::defaultTitle();
-    $ogImage = absolute_url(image_src('heroRoad'));
+    $ogImage = absolute_url(image_src($ogImageKey ?? 'heroRoad'));
+    $canonical = $canonical ?? (empty($noindex) && empty($robots) ? '/'.ltrim(request()->path(), '/') : null);
+    $pageType = $pageType ?? 'WebPage';
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -21,25 +23,35 @@
     @elseif (! empty($noindex))
         <meta name="robots" content="noindex">
     @endif
-    @if (isset($canonical))
+    @if (! empty($canonical))
         <link rel="canonical" href="{{ absolute_url($canonical) }}">
+        <link rel="alternate" hreflang="en" href="{{ absolute_url($canonical) }}">
+        <link rel="alternate" hreflang="x-default" href="{{ absolute_url($canonical) }}">
     @endif
+    @if (empty($noindex) && empty($robots))
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    @endif
+    <meta name="author" content="{{ site('name') }}">
+    <meta name="geo.region" content="BT">
+    <meta name="geo.placename" content="{{ site('seo.region') }}">
+    <meta name="geo.position" content="{{ site('seo.geo.lat') }};{{ site('seo.geo.lng') }}">
+    <meta name="ICBM" content="{{ site('seo.geo.lat') }}, {{ site('seo.geo.lng') }}">
     @if (env('GOOGLE_SITE_VERIFICATION'))
         <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION') }}">
     @endif
     @if (env('BING_SITE_VERIFICATION'))
         <meta name="msvalidate.01" content="{{ env('BING_SITE_VERIFICATION') }}">
     @endif
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $ogType ?? 'website' }}">
     <meta property="og:site_name" content="{{ site('name') }}">
     <meta property="og:locale" content="en">
     <meta property="og:title" content="{{ $ogTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
-    @if (isset($canonical))
+    @if (! empty($canonical))
         <meta property="og:url" content="{{ absolute_url($canonical) }}">
     @endif
     <meta property="og:image" content="{{ $ogImage }}">
-    <meta property="og:image:alt" content="{{ image_alt('heroRoad') }}">
+    <meta property="og:image:alt" content="{{ image_alt($ogImageKey ?? 'heroRoad') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $ogTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
@@ -57,10 +69,13 @@
         {{ $slot ?? '' }}
         @yield('content')
     </main>
+    @if (empty($noindex) && ($showLinks ?? true))
+        <x-useful-links />
+    @endif
     @include('partials.site-footer')
     @include('partials.quick-contact')
     @include('partials.back-to-top')
-    <x-json-ld :data="[\App\Support\Seo::organization(), \App\Support\Seo::website()]" />
+    <x-json-ld :data="[\App\Support\Seo::organization(), \App\Support\Seo::website(), \App\Support\Seo::webpage($pageType, $fullTitle, $metaDescription, $canonical)]" />
     @stack('scripts')
 </body>
 </html>

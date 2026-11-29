@@ -2,6 +2,7 @@
     'title' => page_text('contact.metaTitle'),
     'description' => page_text('contact.metaDescription'),
     'canonical' => '/contact',
+    'pageType' => 'ContactPage',
 ])
 
 @section('content')

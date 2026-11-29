@@ -2,6 +2,7 @@
     'title' => page_text('blog.metaTitle'),
     'description' => page_text('blog.metaDescription'),
     'canonical' => '/blog',
+    'pageType' => 'CollectionPage',
 ])
 
 @section('content')
@@ -21,7 +22,7 @@
                         </div>
                         <p class="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-brand">{{ $a['category'] }}</p>
                         <h2 class="mt-2 font-display text-2xl font-semibold text-navy-900">
-                            <a href="/blog/{{ $a['slug'] }}" class="underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-(--duration-hover) after:absolute after:inset-0 group-hover:decoration-brand group-focus-within:decoration-brand">{{ $a['title'] }}</a>
+                            <a href="/blog/{{ $a['slug'] }}" class="transition-[text-decoration-color] duration-(--duration-hover) after:absolute after:inset-0 group-hover:decoration-brand group-focus-within:decoration-brand">{{ $a['title'] }}</a>
                         </h2>
                         <p class="mt-2 flex-1 text-muted">{{ $a['excerpt'] }}</p>
                         <p class="mt-4 text-sm text-muted"><time datetime="{{ $a['date'] }}">{{ format_date($a['date']) }}</time></p>

@@ -90,6 +90,24 @@ class Seo
         return $data;
     }
 
+    /** The page itself, tied to the website and the business by @id. */
+    public static function webpage(string $type, string $name, string $description, ?string $path): array
+    {
+        $url = absolute_url($path ?? '/');
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => $type,
+            '@id' => $url.'#webpage',
+            'url' => $url,
+            'name' => $name,
+            'description' => $description,
+            'inLanguage' => 'en',
+            'isPartOf' => ['@id' => self::siteId()],
+            'about' => ['@id' => self::orgId()],
+        ];
+    }
+
     public static function website(): array
     {
         return [

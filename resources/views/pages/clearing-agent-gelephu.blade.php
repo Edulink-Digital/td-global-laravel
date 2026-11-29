@@ -35,7 +35,7 @@
                         <li class="flex items-center gap-3">
                             <x-lucide name="phone" class="size-5 shrink-0 text-brand" />
                             @if ($phoneHref)
-                                <a href="tel:{{ $phoneHref }}" class="underline underline-offset-4">{{ $phone }}</a>
+                                <a href="tel:{{ $phoneHref }}" class="">{{ $phone }}</a>
                             @else
                                 <span>{{ $phone }}</span>
                             @endif
@@ -44,12 +44,12 @@
                     @if ($whatsapp)
                         <li class="flex items-center gap-3">
                             <x-lucide name="message-circle" class="size-5 shrink-0 text-brand" />
-                            <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{{ label('buttons.whatsapp') }}<span class="sr-only"> {{ label('a11y.newTab') }}</span></a>
+                            <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="">{{ label('buttons.whatsapp') }}<span class="sr-only"> {{ label('a11y.newTab') }}</span></a>
                         </li>
                     @endif
                     <li class="flex items-center gap-3">
                         <x-lucide name="mail" class="size-5 shrink-0 text-brand" />
-                        <a href="mailto:{{ $email }}" class="break-all underline underline-offset-4">{{ $email }}</a>
+                        <a href="mailto:{{ $email }}" class="break-all">{{ $email }}</a>
                     </li>
                 </ul>
                 <div data-reveal class="mt-8 flex flex-wrap gap-3">
@@ -73,7 +73,7 @@
                     <li class="flex flex-col rounded-card border border-line bg-white p-6 {{ ui('cardLift') }}">
                         <h3 class="font-display text-xl font-semibold text-navy-900">{{ $s['title'] }}</h3>
                         <p class="mt-2 flex-1 text-muted">{{ $s['summary'] }}</p>
-                        <a href="/services/{{ $s['slug'] }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:text-brand-dark">{{ label('buttons.readMore') }}<span class="sr-only"> about {{ \Illuminate\Support\Str::lower($s['title']) }}</span></a>
+                        <a href="/services/{{ $s['slug'] }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-brand hover:text-brand-dark">{{ label('buttons.readMore') }}<span class="sr-only"> about {{ \Illuminate\Support\Str::lower($s['title']) }}</span></a>
                     </li>
                 @endforeach
             </ul>

@@ -2,6 +2,9 @@
     'title' => $article['title'],
     'description' => $article['excerpt'],
     'canonical' => '/blog/'.$article['slug'],
+    'ogType' => 'article',
+    'ogImageKey' => $article['image'] ?? 'heroRoad',
+    'pageType' => 'WebPage',
     'noindex' => ! ($article['published'] ?? true),
 ])
 
@@ -46,7 +49,7 @@
                 <x-button-link href="/quote" class="mt-4">{{ page_text('blog.ctaButton') }}</x-button-link>
             </div>
         </article>
-        <a href="/blog" class="group/back mt-10 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline decoration-2 underline-offset-4 hover:text-brand-dark">
+        <a href="/blog" class="group/back mt-10 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-brand-dark">
             <x-lucide name="arrow-left" class="size-4 transition-transform duration-(--duration-hover) group-hover/back:-translate-x-1 group-focus-visible/back:-translate-x-1" />
             {{ label('buttons.allArticles') }}
         </a>

@@ -15,7 +15,7 @@
                     @php($last = $i === count($trail) - 1)
                     <li class="flex items-center gap-1">
                         @if (! empty($c['href']) && ! $last)
-                            <a href="{{ $c['href'] }}" class="inline-block py-2 underline-offset-4 hover:text-white hover:underline">{{ $c['label'] }}</a>
+                            <a href="{{ $c['href'] }}" class="inline-block py-2 hover:text-white hover:underline">{{ $c['label'] }}</a>
                         @else
                             <span @if ($last) aria-current="page" @endif class="py-2 text-on-dark">{{ $c['label'] }}</span>
                         @endif
