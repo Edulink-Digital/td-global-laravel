@@ -32,12 +32,12 @@
                         <h2 class="font-display text-2xl font-semibold text-navy-900">{{ $block['heading'] }}</h2>
                     @endif
                     @foreach ($block['paragraphs'] as $para)
-                        <p class="mt-4 text-lg">{{ $para }}</p>
+                        <p class="mt-4 text-lg">{{ link_text($para) }}</p>
                     @endforeach
                     @if (! empty($block['list']))
                         <ul class="mt-4 list-disc space-y-2 pl-6 text-lg marker:text-brand">
                             @foreach ($block['list'] as $li)
-                                <li>{{ $li }}</li>
+                                <li>{{ link_text($li) }}</li>
                             @endforeach
                         </ul>
                     @endif

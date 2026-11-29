@@ -183,3 +183,58 @@ if (! function_exists('image_srcset')) {
         return $widths ? implode(', ', array_map(fn ($w) => "/photos/w/{$img['local']}-{$w}.webp {$w}w", $widths)) : null;
     }
 }
+
+if (! function_exists('link_text')) {
+    /**
+     * Escapes a sentence and turns the first mention (per page) of a few key phrases into links: our own service and
+     * guide pages, and official sources. A page never links to itself. Returns safe HTML.
+     */
+    function link_text(string $text): \Illuminate\Support\HtmlString
+    {
+        $rules = [
+            // phrase pattern => [href, external?]
+            'Harmonized System' => ['https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system.aspx', true],
+            'customs authorit(?:y|ies)' => ['https://www.drc.gov.bt/', true],
+            'tariff \(HS\) codes|HS codes?' => ['/blog/hs-codes-explained', false],
+            'commercial invoice' => ['/blog/invoice-and-packing-list-must-match', false],
+            'paperwork|documentation' => ['/services/documentation-compliance', false],
+            'BAFRA' => ['/services/bafra-clearance', false],
+            'import clearance' => ['/services/import-clearance', false],
+            'export clearance' => ['/services/export-clearance', false],
+            'warehousing' => ['/services/warehousing-storage', false],
+            'third-country transit' => ['/services/third-country-transit', false],
+            'storage charges' => ['/blog/avoid-storage-charges', false],
+            'transport' => ['/services/transport-arrangement', false],
+            'liaise with customs|customs release|customs' => ['https://www.drc.gov.bt/', true],
+            'dry port|storage' => ['/services/warehousing-storage', false],
+        ];
+        $here = '/'.trim(request()->path(), '/');
+        $used = request()->attributes->get('link_text_used', []);
+        $html = e($text);
+        foreach ($rules as $pattern => [$href, $external]) {
+            if (isset($used[$href]) || $href === $here) {
+                continue;
+            }
+            $attrs = $external ? ' target="_blank" rel="noopener noreferrer"' : '';
+            $sr = $external ? '<span class="sr-only"> '.e(label('a11y.newTab')).'</span>' : '';
+            $count = 0;
+            // Only text outside links already added: never match inside an href or an existing link.
+            $parts = preg_split('/(<a\b.*?<\/a>)/s', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+            foreach ($parts as $i => $part) {
+                if ($count || str_starts_with($part, '<a ')) {
+                    continue;
+                }
+                $parts[$i] = preg_replace_callback('/\b'.$pattern.'\b/i', function ($m) use ($href, $attrs, $sr) {
+                    return '<a href="'.e($href).'"'.$attrs.' class="font-semibold text-brand hover:text-brand-dark">'.$m[0].$sr.'</a>';
+                }, $part, 1, $count);
+            }
+            $html = implode('', $parts);
+            if ($count) {
+                $used[$href] = true;
+            }
+        }
+        request()->attributes->set('link_text_used', $used);
+
+        return new \Illuminate\Support\HtmlString($html);
+    }
+}

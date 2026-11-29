@@ -24,7 +24,7 @@
                 <x-section-heading id="overview-heading" :title="page_text('service.overviewTitle', ['service' => $name])" />
                 <div data-reveal class="mt-6 grid max-w-2xl gap-4 text-lg text-muted">
                     @foreach ($service['body'] as $para)
-                        <p>{{ $para }}</p>
+                        <p>{{ link_text($para) }}</p>
                     @endforeach
                 </div>
                 <h3 data-reveal class="mt-8 font-sans text-base font-semibold uppercase tracking-[0.14em] text-brand">{{ page_text('service.includedLabel') }}</h3>
