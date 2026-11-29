@@ -69,9 +69,6 @@
         {{ $slot ?? '' }}
         @yield('content')
     </main>
-    @if (empty($noindex) && ($showLinks ?? true))
-        <x-useful-links />
-    @endif
     @include('partials.site-footer')
     @include('partials.quick-contact')
     @include('partials.back-to-top')

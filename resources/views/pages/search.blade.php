@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => page_text('search.title'), 'noindex' => true, 'showLinks' => false])
+@extends('layouts.app', ['title' => page_text('search.title'), 'noindex' => true])
 
 @section('content')
     <x-page-header :title="page_text('search.title')" :crumbs="[['label' => page_text('search.title')]]" />
