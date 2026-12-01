@@ -5,7 +5,7 @@
 return [
     'site' => [
         'name' => 'TD Global Clearing & Logistics Pte. Ltd.',
-        'shortName' => 'TD Global',
+        'shortName' => 'TD Global Clearing & Logistics Pte. Ltd.',
         'legal' => [
             'name' => 'TD Global Clearing & Logistics Pte. Ltd.',
             'uen' => 'A7649744Y',
@@ -18,7 +18,7 @@ return [
             'url' => 'https://digitaledulink.com/',
         ],
         'tagline' => 'Efficient, reliable and on-time customs clearance',
-        'description' => 'Clearing agent and logistics partner in Gelephu Mindfulness City, Bhutan: customs clearance, forwarding, transport and warehousing for imports and exports.',
+        'description' => 'Customs clearance, logistics and transport services in Gelephu Mindfulness City, Bhutan: clearing and forwarding, cargo transport and warehousing for imports and exports.',
         'contact' => [
             'phone' => '+975 17975757',
             'phoneHref' => '+97517975757',
@@ -49,6 +49,8 @@ return [
                 'clearing partner in Gelephu Mindfulness City',
                 'logistics in Gelephu Mindfulness City',
                 'logistics services in Gelephu Mindfulness City',
+                'transport services in Gelephu Mindfulness City',
+                'logistics and transport company Bhutan',
                 'customs broker Gelephu Mindfulness City',
                 'customs clearing agent Bhutan',
                 'import clearance Gelephu Mindfulness City',

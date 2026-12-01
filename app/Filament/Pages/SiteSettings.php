@@ -40,7 +40,7 @@ class SiteSettings extends ContentPage
                 Tab::make('Company')->icon('heroicon-o-building-office-2')->schema([
                     Section::make('Names')->columns(2)->schema([
                         Fields::text('site.site.name', 'Full company name', null, true),
-                        Fields::text('site.site.shortName', 'Short name', 'Used in the header and in page titles.', true),
+                        Fields::text('site.site.shortName', 'Short name', 'Used in page titles (the full company name).', true),
                         Fields::text('site.site.tagline', 'Tagline', 'The line under the name, e.g. in the top bar.', true)->columnSpanFull(),
                         Fields::area('site.site.description', 'Short description', 'Shown in search results and when the site is shared. About one or two sentences.')->columnSpanFull(),
                     ]),

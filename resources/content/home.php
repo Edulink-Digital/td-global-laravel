@@ -12,7 +12,7 @@ return [
         'about' => [
             'eyebrow' => 'About us',
             'title' => 'Your trusted customs clearance partner',
-            'intro' => 'TD Global Clearing & Logistics Pte. Ltd. is a clearing agent in Gelephu Mindfulness City and a logistics partner for importers and exporters. We help you move goods across borders without delays. We take care of declarations, duties and documentation, and keep you informed at every step, so you can focus on running your business.',
+            'intro' => 'TD Global Clearing & Logistics Pte. Ltd. is a clearing agent in Gelephu Mindfulness City, providing logistics and transport services for importers and exporters. We help you move goods across borders without delays. We take care of declarations, duties and documentation, and keep you informed at every step, so you can focus on running your business.',
         ],
         'services' => [
             'eyebrow' => 'What we do',

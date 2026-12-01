@@ -7,9 +7,9 @@
 return [
     'about' => [
         'metaTitle' => 'About Us — Clearing Agent in Gelephu Mindfulness City',
-        'metaDescription' => '{name} is a clearing agent and logistics partner registered in {jurisdiction}, UEN {uen}.',
+        'metaDescription' => '{name} provides customs clearance, logistics and transport services, registered in {jurisdiction}, UEN {uen}.',
         'title' => 'About us',
-        'intro' => 'A clearing agent and logistics partner registered in Gelephu Mindfulness City.',
+        'intro' => 'Customs clearance, logistics and transport services, registered in Gelephu Mindfulness City.',
     ],
     'certificates' => [
         'eyebrow' => 'Registered & incorporated',
@@ -37,7 +37,7 @@ return [
     ],
     'contact' => [
         'metaTitle' => 'Contact a Clearing Agent in Gelephu Mindfulness City',
-        'metaDescription' => 'Call {phone} or email {email}. {shortName} Clearing & Logistics, {address}.',
+        'metaDescription' => 'Call {phone} or email {email}. {name}, {address}.',
         'title' => 'Contact a clearing agent in Gelephu Mindfulness City',
         'intro' => 'Send us a message and we’ll get back to you, usually within one business day.',
     ],
@@ -67,9 +67,9 @@ return [
     ],
     'agent' => [
         'metaTitle' => 'Clearing Agent in Gelephu Mindfulness City',
-        'metaDescription' => 'Clearing agent in Rabdeyling, Gelephu Mindfulness City. Custom clearing and logistics for imports and exports by road and air. Get a free quote from TD Global.',
+        'metaDescription' => 'Clearing agent in Rabdeyling, Gelephu Mindfulness City. Customs clearing, logistics and transport for imports and exports by road and air. Get a free quote from TD Global Clearing & Logistics Pte. Ltd.',
         'title' => 'Clearing agent in Gelephu Mindfulness City',
-        'intro' => '{name} is a customs clearing agent and logistics partner based in {area}, {region}, Bhutan.',
+        'intro' => '{name} is a customs clearing agent that also provides logistics and transport services, based in {area}, {region}, Bhutan.',
         'introTitle' => 'Custom clearing and logistics in Gelephu Mindfulness City',
         'introParagraphs' => [
             'A clearing agent, also called a customs broker, prepares and lodges your customs declaration, works out duties and taxes, and deals with customs until your goods are released. Getting the paperwork right the first time keeps your shipment moving.',
@@ -140,7 +140,7 @@ return [
         'copyright' => '© {year} {legalName} · UEN {uen} · Incorporated in {jurisdiction}.',
         'viewCertificates' => 'View certificates',
         'designedBy' => 'Designed by',
-        'about' => '{name} is a customs clearing agent and logistics partner in Gelephu Mindfulness City, Bhutan, handling documentation, duties and compliance for importers and exporters.',
+        'about' => '{name} provides customs clearance, logistics and transport services in Gelephu Mindfulness City, Bhutan, handling documentation, duties, compliance and cargo movement for importers and exporters.',
         'linksHeading' => 'Links',
         'contactHeading' => 'Contact',
         'moreHeading' => 'More',
