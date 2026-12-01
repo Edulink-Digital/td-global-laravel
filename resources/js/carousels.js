@@ -76,11 +76,36 @@ export function initHeroCarousel() {
     schedule();
 }
 
+/** Moving "marquee" of services for visitors who welcome motion (WCAG 2.2.2: it stops on hover/focus and has a pause button). */
+function startServiceMarquee(root, track) {
+    const toggle = root.querySelector('[data-marquee-toggle]');
+    const items = Array.from(track.children);
+    items.forEach((li) => {
+        const copy = li.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;   // the copy is for looping only: not read out, not focusable
+        copy.removeAttribute('data-reveal');
+        track.appendChild(copy);
+    });
+    track.scrollLeft = 0;
+    track.style.setProperty('--marquee-duration', `${items.length * 9}s`);
+    root.classList.add('is-marquee');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+        const paused = root.toggleAttribute('data-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.querySelector('[data-icon-pause]').hidden = paused;
+        toggle.querySelector('[data-icon-play]').hidden = !paused;
+        toggle.querySelector('[data-label]').textContent = paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel;
+    });
+}
+
 /** Native scroll-snap row: swipe, trackpad and keyboard work without JS. The buttons are a convenience on top. */
 export function initServiceCarousel() {
     const root = document.querySelector('[data-service-carousel]');
     if (!root) return;
     const track = root.querySelector('[data-track]');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startServiceMarquee(root, track);
     const prev = root.querySelector('[data-scroll-prev]');
     const next = root.querySelector('[data-scroll-next]');
     let atStart = true;

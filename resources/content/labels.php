@@ -48,6 +48,8 @@ return [
         'nextArticle' => 'Next article',
         'prevServices' => 'Scroll to previous services',
         'nextServices' => 'Scroll to more services',
+        'pauseServices' => 'Pause the moving list of services',
+        'playServices' => 'Resume the moving list of services',
     ],
     'contactForm' => [
         'nameLabel' => 'Name',

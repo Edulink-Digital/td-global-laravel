@@ -1,8 +1,9 @@
-{{-- A native scroll-snap row: swipe, trackpad and keyboard (Tab through the links) all work without JS. The buttons are a convenience on top. --}}
+{{-- A native scroll-snap row (swipe, trackpad and keyboard work without JS). For visitors who have not asked for reduced motion, JS turns it into a slowly moving marquee that pauses on hover/focus and has a pause button. --}}
 @php
     $arrow = 'inline-flex size-11 items-center justify-center rounded-full border border-white/60 text-white transition-[background-color,color,opacity] duration-(--duration-hover) hover:bg-white hover:text-navy-900 aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-transparent aria-disabled:hover:text-white';
 @endphp
 <div data-service-carousel>
+    <div data-viewport>
     <ul data-track data-reveal-group class="relative -mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-4 px-4 pt-2 pb-6 [scrollbar-width:thin] [scrollbar-color:var(--color-control-dark)_transparent] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0">
         @foreach (content('services') as $s)
             <li class="w-[85%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
@@ -22,7 +23,13 @@
             </li>
         @endforeach
     </ul>
+    </div>
     <div class="mt-6 flex justify-end gap-3">
+        <button type="button" data-marquee-toggle hidden aria-pressed="false" class="{{ $arrow }} px-0" data-pause-label="{{ label('a11y.pauseServices') }}" data-play-label="{{ label('a11y.playServices') }}">
+            <span data-icon-pause><x-lucide name="pause" class="size-5" /></span>
+            <span data-icon-play hidden><x-lucide name="play" class="size-5" /></span>
+            <span class="sr-only" data-label>{{ label('a11y.pauseServices') }}</span>
+        </button>
         <button type="button" data-scroll-prev class="{{ $arrow }}" aria-disabled="true">
             <x-lucide name="chevron-left" class="size-5" />
             <span class="sr-only">{{ label('a11y.prevServices') }}</span>
