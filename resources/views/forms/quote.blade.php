@@ -29,6 +29,7 @@
         <x-text-field :id="$ids['goods']" name="goods" :label="label('quoteForm.goodsLabel')" :hint="label('quoteForm.goodsHint')" :value="$state->value('goods')" :error="$state->error('goods')" wrapper-class="sm:col-span-2" />
         <x-text-area :id="$ids['details']" name="details" :label="label('quoteForm.detailsLabel')" :optional="true" :rows="4" :value="$state->value('details')" wrapper-class="sm:col-span-2" />
     </fieldset>
+    <x-turnstile :tone="'light'" />
     <div>
         <x-submit-button class="w-full sm:w-auto">{{ label('quoteForm.submit') }}</x-submit-button>
     </div>

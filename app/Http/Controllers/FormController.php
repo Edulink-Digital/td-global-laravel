@@ -72,6 +72,9 @@ class FormController extends Controller
         if (trim((string) $request->input('homepage_url', '')) !== '') {
             return FormState::success(label('messages.contactSuccess', ['name' => 'friend']));
         }
+        if (! $this->humanVerified($request)) {
+            return FormState::failed(label('messages.captchaFailed'));
+        }
         $limit = config('td.limits.forms');
         $key = 'form:'.$request->ip();
         if (RateLimiter::tooManyAttempts($key, $limit['max'])) {
@@ -80,6 +83,26 @@ class FormController extends Controller
         RateLimiter::hit($key, $limit['seconds']);
 
         return null;
+    }
+
+    /** Cloudflare Turnstile: with keys set, a submission needs a token that Cloudflare confirms. Off when no keys. */
+    protected function humanVerified(Request $request): bool
+    {
+        $cfg = config('td.turnstile');
+        if (! $cfg['secret_key'] || ! $cfg['site_key']) {
+            return true;
+        }
+        $token = $request->input('cf-turnstile-response');
+        if (! is_string($token) || $token === '' || strlen($token) > 2048) {
+            return false;
+        }
+        try {
+            $res = Http::asForm()->timeout(8)->post($cfg['verify_url'], ['secret' => $cfg['secret_key'], 'response' => $token, 'remoteip' => $request->ip()]);
+
+            return $res->ok() && $res->json('success') === true;
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     /** How much of each field is kept: longer text is cut, so one message cannot be a megabyte long. */

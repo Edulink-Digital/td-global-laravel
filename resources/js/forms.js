@@ -41,6 +41,7 @@ async function submit(form, event) {
         const root = form.closest('[data-enhance-root]') ?? form;
         root.replaceWith(next);
         bindAll(next);
+        renderTurnstile(next);
         focusStatus(next);
         if (form.hasAttribute('data-refresh')) refreshLive();
     } catch {
@@ -112,7 +113,18 @@ export function bindPasswordToggle(button) {
     });
 }
 
+/** Cloudflare Turnstile: draws each widget once (the form is swapped after sending, so new ones appear). */
+export function renderTurnstile(root = document) {
+    if (!window.turnstile) return;
+    root.querySelectorAll('[data-turnstile]:not([data-rendered])').forEach((el) => {
+        el.dataset.rendered = '1';
+        window.turnstile.render(el, { sitekey: el.dataset.sitekey, theme: el.dataset.theme || 'light' });
+    });
+}
+window.tdTurnstileLoad = () => renderTurnstile(document);
+
 export function initForms() {
+    renderTurnstile(document);
     document.querySelectorAll('form[data-enhance]').forEach(bindForm);
     bindCopyButtons();
     document.querySelectorAll('[data-password-toggle]').forEach((b) => {

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CloudflareClientIp;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\JsxWhitespace;
@@ -19,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [JsxWhitespace::class, SecurityHeaders::class]);
+        // Behind Cloudflare: use the visitor's real address, but only when the request truly comes from Cloudflare.
+        $middleware->prepend(CloudflareClientIp::class);
         $middleware->alias(['staff' => EnsureStaff::class, 'admin' => EnsureAdmin::class]);
         // Telegram calls the webhook; it proves itself with a secret header instead of a CSRF token.
         $middleware->validateCsrfTokens(except: ['api/telegram/webhook']);

@@ -73,6 +73,9 @@
     @include('partials.quick-contact')
     @include('partials.back-to-top')
     <x-json-ld :data="[\App\Support\Seo::organization(), \App\Support\Seo::website(), \App\Support\Seo::webpage($pageType, $fullTitle, $metaDescription, $canonical)]" />
+    @if (config('td.turnstile.site_key'))
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tdTurnstileLoad" async defer></script>
+    @endif
     @stack('scripts')
 </body>
 </html>

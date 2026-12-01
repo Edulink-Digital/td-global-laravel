@@ -91,3 +91,11 @@ If a deploy fails with "Connection closed" or "reset by peer", wait 15–30 minu
 - **Updating text.** Edit `resources/content/*.php` and push. Nothing is stored in the database except shipments, clients and staff.
 - **Photos too heavy?** Run `npm run photos` after adding photos.
 - **Never run the app with `APP_DEBUG=true` on the server.**
+
+## Custom domain on Cloudflare + Turnstile
+
+1. **Bluehost:** assign the domain to this site's folder (the same one as `HOST_WEB_ROOT`), then let AutoSSL issue the certificate.
+2. **Cloudflare:** add the domain, create `A` record `@` pointing at the Bluehost server IP and a `www` CNAME to the domain (both proxied), then switch the domain's nameservers (at the registrar) to the two Cloudflare ones. Set SSL/TLS mode to **Full (strict)** once Bluehost's certificate is active.
+3. **`.env` on the server:** `APP_URL=https://your-domain`, `SITE_URL=https://your-domain`, then `TD_HSTS=true` once HTTPS works everywhere.
+4. **Turnstile:** Cloudflare → Turnstile → Add widget for the domain; paste `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in the server's `.env`. With no keys the check is off. (The deploy runs `config:cache`, so redeploy or run `php artisan config:cache` after editing `.env`.)
+5. The app trusts `CF-Connecting-IP` only for connections from Cloudflare's published ranges (`CloudflareClientIp` middleware), so rate limits still see each visitor separately.

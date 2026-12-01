@@ -17,6 +17,7 @@
         <x-text-field :id="$ids['email']" name="email" type="email" :label="label('contactForm.emailLabel')" autocomplete="email" :placeholder="label('contactForm.emailPlaceholder')" :value="$state->value('email')" :error="$state->error('email')" :tone="$tone" />
     </div>
     <x-text-area :id="$ids['message']" name="message" :label="label('contactForm.messageLabel')" :hint="label('contactForm.messageHint')" :placeholder="label('contactForm.messagePlaceholder')" :rows="5" :value="$state->value('message')" :error="$state->error('message')" :tone="$tone" />
+    <x-turnstile :tone="$tone" />
     <div>
         <x-submit-button class="w-full sm:w-auto">{{ label('contactForm.submit') }}</x-submit-button>
     </div>

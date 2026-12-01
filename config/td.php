@@ -17,6 +17,16 @@ return [
         'link_ttl_hours' => 48,
     ],
 
+    /*
+     * Cloudflare Turnstile (bot check on the contact and quote forms). Create a widget in the Cloudflare dashboard
+     * (Turnstile -> Add widget) for the site's domain and paste both keys in .env. With no keys the check is off.
+     */
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY', ''),
+        'secret_key' => env('TURNSTILE_SECRET_KEY', ''),
+        'verify_url' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+    ],
+
     // Public lookups and reminders are rate limited per visitor (see App\Http\Controllers\TrackController).
     'limits' => [
         'track' => ['max' => 30, 'seconds' => 600],
