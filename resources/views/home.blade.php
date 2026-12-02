@@ -6,14 +6,15 @@
     <x-home.quick-actions />
     <x-home.about />
 
-    <section aria-labelledby="services-heading" class="on-dark bg-brand-dark py-20 text-white lg:py-28">
+    <section aria-labelledby="services-heading" class="bg-sand py-20 lg:py-28">
         <x-container>
-            <x-section-heading id="services-heading" :dark="true" :eyebrow="content('home.sections.services.eyebrow')" :title="content('home.sections.services.title')">
+            <x-section-heading id="services-heading" :eyebrow="content('home.sections.services.eyebrow')" :title="content('home.sections.services.title')">
                 <x-slot:intro><p>{{ content('home.sections.services.intro') }}</p></x-slot:intro>
             </x-section-heading>
             <div class="mt-12">
                 <x-home.service-carousel />
             </div>
+            <div class="mt-10"><x-button-link href="/services" variant="outline">{{ label('buttons.moreServices') }}</x-button-link></div>
         </x-container>
     </section>
 
@@ -33,7 +34,7 @@
             <div class="mt-12">
                 <x-home.article-carousel />
             </div>
-            <x-button-link href="/blog" variant="outline" class="mt-8">{{ label('buttons.allArticles') }}</x-button-link>
+            <div class="mt-10"><x-button-link href="/blog" variant="outline">{{ label('buttons.allArticles') }}</x-button-link></div>
         </x-container>
     </section>
     @endif

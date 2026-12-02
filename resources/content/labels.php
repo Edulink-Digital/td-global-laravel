@@ -13,6 +13,7 @@ return [
         'contactUs' => 'Contact us',
         'call' => 'Call {phone}',
         'allArticles' => 'All articles',
+        'moreServices' => 'More services',
         'moreAboutUs' => 'More about us',
         'agentLink' => 'Clearing agent in Gelephu Mindfulness City',
         'estimateCost' => 'Estimate the cost',

@@ -4,7 +4,7 @@
     $trail = array_merge([['label' => 'Home', 'href' => '/']], $crumbs);
     $lastIndex = count($crumbs) - 1;
 @endphp
-<div class="dot-map dot-map-light border-b-4 border-gold bg-gradient-to-br from-white via-sand to-[#e3eafb] text-ink">
+<div class="dot-map dot-map-light bg-gradient-to-br from-white via-sand to-[#e3eafb] text-ink">
     @if ($path)
         <x-json-ld :data="\App\Support\Seo::breadcrumbs(array_map(fn ($c, $i) => ['name' => $c['label'], 'path' => $i === $lastIndex ? $path : ($c['href'] ?? $path)], $crumbs, array_keys($crumbs)))" />
     @endif
