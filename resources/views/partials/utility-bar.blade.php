@@ -17,7 +17,7 @@
                     @endif
                 </li>
             @endif
-            <li class="flex items-center gap-2">
+            <li class="hidden items-center gap-2 sm:flex">
                 <x-lucide name="mail" class="size-4 text-gold" />
                 <a href="mailto:{{ $email }}" class="inline-flex items-center py-1.5 hover:text-white pointer-coarse:min-h-11">{{ $email }}</a>
             </li>
@@ -30,7 +30,7 @@
         </ul>
         <ul class="flex items-center gap-x-6" aria-label="Staff and contact">
             <li><a href="/staff/login" class="inline-flex items-center py-1.5 hover:text-white pointer-coarse:min-h-11">{{ label('buttons.staffLogin') }}</a></li>
-            <li><a href="/contact" class="inline-flex items-center py-1.5 hover:text-white pointer-coarse:min-h-11">{{ label('buttons.contactUs') }}</a></li>
+            <li class="hidden sm:block"><a href="/contact" class="inline-flex items-center py-1.5 hover:text-white pointer-coarse:min-h-11">{{ label('buttons.contactUs') }}</a></li>
         </ul>
     </div>
 </aside>
