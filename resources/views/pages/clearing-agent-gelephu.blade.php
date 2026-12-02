@@ -110,7 +110,7 @@
         </x-container>
     </section>
 
-    <section aria-labelledby="cta-heading" class="on-dark bg-navy-900 py-20 text-white lg:py-24">
+    <section aria-labelledby="cta-heading" class="on-dark bg-brand-dark py-20 text-white lg:py-24">
         <x-container class="text-center">
             <h2 id="cta-heading" class="font-display text-3xl font-semibold sm:text-4xl">{{ page_text('agent.ctaTitle') }}</h2>
             <p class="mx-auto mt-4 max-w-2xl text-lg text-on-dark-muted">{{ page_text('agent.ctaText') }}</p>

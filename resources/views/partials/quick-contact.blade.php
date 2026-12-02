@@ -14,7 +14,7 @@
 <nav aria-label="Quick contact" class="fixed right-4 bottom-4 z-30 print:hidden sm:right-6 sm:bottom-6">
     <ul class="flex flex-col gap-3">
         <li>
-            <a href="mailto:{{ site('contact.email') }}" class="{{ $button }} bg-navy-900 hover:bg-navy-800">
+            <a href="mailto:{{ site('contact.email') }}" class="{{ $button }} bg-brand-dark hover:bg-navy-800">
                 <x-lucide name="mail" class="size-6" />
                 <span class="sr-only">{{ label('a11y.emailUs') }}</span>
             </a>

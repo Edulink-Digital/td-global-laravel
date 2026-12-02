@@ -2,7 +2,7 @@
 @php
     $keys = \App\Support\Statuses::keys();
 @endphp
-<aside aria-labelledby="sample-heading" class="on-dark rounded-card bg-navy-900 p-6 text-white sm:p-8">
+<aside aria-labelledby="sample-heading" class="on-dark rounded-card bg-brand-dark p-6 text-white sm:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm font-semibold uppercase tracking-wide text-gold">Example</p>
         <p class="rounded-full border border-white/25 px-3 py-1 font-mono text-sm text-on-dark">TD-2610-SAMPLE</p>
@@ -14,8 +14,8 @@
         @foreach ($keys as $i => $key)
             @php($info = \App\Support\Statuses::info($key))
             <li class="sample-step-{{ $i }} relative">
-                <span class="absolute -left-[2.2rem] top-0.5 block size-5 rounded-full border-2 border-white/35 bg-navy-900"></span>
-                <x-lucide name="circle-check" class="sample-done absolute -left-[2.2rem] top-0.5 size-5 rounded-full bg-navy-900 text-gold" />
+                <span class="absolute -left-[2.2rem] top-0.5 block size-5 rounded-full border-2 border-white/35 bg-brand-dark"></span>
+                <x-lucide name="circle-check" class="sample-done absolute -left-[2.2rem] top-0.5 size-5 rounded-full bg-brand-dark text-gold" />
                 <p class="sample-label font-semibold">{{ $info['label'] }}</p>
                 <p class="sample-text text-sm text-on-dark-muted">{{ $info['clientText'] }}</p>
             </li>

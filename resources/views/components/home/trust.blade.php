@@ -1,5 +1,5 @@
 @php($icons = ['badge' => 'badge-check', 'clock' => 'clock', 'radar' => 'radar', 'headset' => 'headset', 'shield' => 'shield-check', 'award' => 'award', 'lock' => 'lock', 'savings' => 'piggy-bank'])
-<section aria-labelledby="trust-heading" class="on-dark bg-navy-900 py-20 text-white lg:py-28">
+<section aria-labelledby="trust-heading" class="on-dark bg-brand-dark py-20 text-white lg:py-28">
     <x-container class="text-center">
         <x-lucide name="file-check-2" class="mx-auto size-10 text-gold" />
         <h2 id="trust-heading" class="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold sm:text-4xl">{{ content('home.sections.trust.title') }}</h2>

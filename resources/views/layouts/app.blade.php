@@ -64,6 +64,7 @@
     <a href="#main" class="sr-only z-[100] rounded-control bg-brand px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{{ label('a11y.skip') }}</a>
     <div data-scroll-progress aria-hidden="true" class="fixed inset-x-0 top-0 z-[90] h-1 origin-left scale-x-0 bg-gold print:hidden"></div>
     @include('partials.utility-bar')
+    <div aria-hidden="true" class="logo-stripe print:hidden"></div>
     @include('partials.site-header')
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
         {{ $slot ?? '' }}

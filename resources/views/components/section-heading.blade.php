@@ -3,7 +3,8 @@
     @if ($eyebrow)
         <p class="text-sm font-semibold uppercase tracking-[0.14em] {{ $dark ? 'text-gold' : 'text-brand' }}">{{ $eyebrow }}</p>
     @endif
-    <{{ $as }} @if ($id) id="{{ $id }}" @endif class="mt-2 font-display text-3xl font-semibold leading-tight sm:text-4xl {{ $dark ? 'text-white' : 'text-navy-900' }}">{{ $title }}</{{ $as }}>
+    <span aria-hidden="true" class="mt-4 block h-1 w-12 rounded-full bg-gold {{ $align === 'center' ? 'mx-auto' : '' }}"></span>
+    <{{ $as }} @if ($id) id="{{ $id }}" @endif class="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl {{ $dark ? 'text-white' : 'text-navy-900' }}">{{ $title }}</{{ $as }}>
     @if ($intro)
         <div class="mt-4 text-lg {{ $dark ? 'text-on-dark-muted' : 'text-muted' }}">{{ $intro }}</div>
     @endif

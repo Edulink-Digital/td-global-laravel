@@ -1,15 +1,15 @@
 /*
- * Fonts: the same two families as the Next.js site (Newsreader headings, Source Sans 3 body), self-hosted from
+ * Fonts: the same two families as the Next.js site (Lexend headings, Source Sans 3 body), self-hosted from
  * npm packages instead of fetched from Google at build time.
  */
-@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/lexend";
 @import "@fontsource-variable/source-sans-3";
 @import "tailwindcss";
 @source "../views";
 @source "../js";
 
 :root {
-  --font-newsreader: "Newsreader Variable";
+  --font-lexend: "Lexend Variable";
   --font-source-sans: "Source Sans 3 Variable";
 }
 
@@ -29,22 +29,22 @@
   --color-logo-red: #ed1e26;     /* reserved for the logo */
 
   /* Deep blues for dark sections (derived from the logo blue) */
-  --color-navy-950: #0f1a38;
-  --color-navy-900: #14224a;
-  --color-navy-800: #1e3066;
-  --color-navy-700: #2a3f7f;
+  --color-navy-950: #1b1e25;
+  --color-navy-900: #1d2433;
+  --color-navy-800: #3853a4;
+  --color-navy-700: #4663b8;
 
   /* Neutrals */
-  --color-ivory: #fbfaf6;
-  --color-sand: #f3f1ea;
+  --color-ivory: #fdfcf8;
+  --color-sand: #f1f4fb;
   --color-ink: #1b1f24;
   --color-muted: #545b64;
-  --color-line: #e4e1d8;
+  --color-line: #dfe5f3;
   --color-control: #8a8f96;
   --color-on-dark: #e8ecf4;
-  --color-on-dark-muted: #a9b6d6;
-  --color-line-dark: #34487f;
-  --color-control-dark: #8193c4;
+  --color-on-dark-muted: #e3e9f8;
+  --color-line-dark: #6a82c9;
+  --color-control-dark: #b3c1ea;
   --color-whatsapp: #1a9e4b;     /* WhatsApp green, deepened so the white icon reaches 3.5:1 */
   --color-whatsapp-dark: #158a41;
   --color-success: #1f6f43;
@@ -52,13 +52,13 @@
 
   /* Role tokens. In the light theme they equal the colours they replaced; the staff area's dark theme (below) swaps them. */
   --color-surface: #ffffff;      /* cards, inputs, menus */
-  --color-chrome: #14224a;       /* staff sidebar and top bars */
-  --color-action: #14224a;       /* dark buttons and the chosen filter chip */
-  --color-action-hover: #1e3066;
+  --color-chrome: #1d2433;       /* staff sidebar and top bars */
+  --color-action: #1d2433;       /* dark buttons and the chosen filter chip */
+  --color-action-hover: #3853a4;
   --color-link: #3853a4;         /* link and accent text on the page background */
-  --color-on-gold: #14224a;      /* text on solid gold */
+  --color-on-gold: #1d2433;      /* text on solid gold */
 
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Motion tokens: decelerate on the way in, accelerate on the way out,
@@ -70,13 +70,13 @@
   --duration-exit: 140ms;
   --duration-reveal: 520ms;
 
-  --shadow-lift: 0 14px 30px -12px rgb(20 34 74 / 0.3);
+  --shadow-lift: 0 14px 30px -12px rgb(29 36 51 / 0.28);
 
   /* Corner radius scale: large, soft corners on media and cards; smaller on
      controls so a button inside a card nests comfortably. */
-  --radius-card: 1.25rem;
-  --radius-tile: 0.875rem;
-  --radius-control: 0.625rem;
+  --radius-card: 0.75rem;
+  --radius-tile: 0.5rem;
+  --radius-control: 0.375rem;
 }
 
 :root {
@@ -138,7 +138,7 @@
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
   }
 
   p {
@@ -332,3 +332,30 @@
     opacity: 1;
   }
 }
+
+
+/* World dot-map backdrop for dark hero/CTA bands (idea from the Globallogistics theme): a faint dotted grid that fades out
+   toward the bottom-left, so type stays on a calm background. Decorative only; never carries information. */
+.dot-map {
+  position: relative;
+  isolation: isolate;
+}
+.dot-map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--dot, rgb(255 255 255 / 0.14)) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 85% 20%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 90% at 85% 20%, #000, transparent 75%);
+  pointer-events: none;
+}
+
+/* Logo stripe: the four logo colours (blue, green, red, gold) as a thin signature line. Decorative. */
+.logo-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #3853a4 0 25%, #69bd44 25% 50%, #ed1e26 50% 75%, #f7c02f 75% 100%);
+}
+
+.dot-map-light { --dot: rgb(56 83 164 / 0.16); }

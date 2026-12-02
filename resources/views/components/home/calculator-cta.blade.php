@@ -1,4 +1,4 @@
-<section aria-labelledby="calc-heading" class="on-dark relative overflow-hidden bg-navy-900 py-20 text-white">
+<section aria-labelledby="calc-heading" class="on-dark relative overflow-hidden bg-brand-dark py-20 text-white">
     <div aria-hidden="true" class="absolute inset-y-0 right-0 hidden w-1/2 opacity-25 lg:block">
         <x-photo name="heroRoad" sizes="50vw" :decorative="true" />
     </div>

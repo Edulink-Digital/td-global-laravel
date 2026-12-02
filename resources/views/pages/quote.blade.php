@@ -15,7 +15,7 @@
 
         {{-- Beside the form: what happens after sending it, and another way to reach us. --}}
         <aside aria-label="About your quote" class="grid gap-6 lg:sticky lg:top-28">
-            <section aria-labelledby="quote-next-heading" class="on-dark rounded-card bg-navy-900 p-6 text-white sm:p-8">
+            <section aria-labelledby="quote-next-heading" class="on-dark rounded-card bg-brand-dark p-6 text-white sm:p-8">
                 <h2 id="quote-next-heading" class="font-display text-2xl font-semibold">{{ page_text('quote.nextTitle') }}</h2>
                 <ol class="mt-5 grid gap-5">
                     @foreach (page_text('quote.steps') as $i => $step)

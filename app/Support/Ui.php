@@ -9,12 +9,13 @@ class Ui
      * Hover and keyboard focus share the same feedback: a 1px lift and a soft shadow; pressing sinks the button
      * back down. Transform/colour/shadow only. Arrow icons opt in to a nudge with the global `arrow-nudge` class.
      */
-    private const BUTTON_BASE = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 py-2.5 text-base font-semibold '
+    private const BUTTON_BASE = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.08em] '
         .'transition-[background-color,color,border-color,box-shadow,translate] duration-(--duration-hover) ease-out-quart '
         .'hover:-translate-y-px focus-visible:-translate-y-px active:translate-y-0 active:duration-75 '
         .'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0';
 
     private const BUTTON_VARIANTS = [
+        'gold' => 'bg-gold text-on-gold hover:bg-white hover:shadow-lift focus-visible:shadow-lift',
         'primary' => 'bg-brand text-white hover:bg-brand-dark hover:shadow-lift focus-visible:shadow-lift',
         'outline' => 'border border-navy-900 text-navy-900 hover:bg-action hover:text-white hover:shadow-lift',
         'outline-light' => 'border border-white text-white hover:bg-white hover:text-navy-900',

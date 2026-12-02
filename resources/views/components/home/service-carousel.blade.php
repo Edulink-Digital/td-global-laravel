@@ -10,6 +10,7 @@
                 <article class="group flex h-full flex-col overflow-hidden rounded-card bg-ivory text-ink {{ ui('cardLift') }}">
                     <div class="relative aspect-[4/3] overflow-hidden">
                         <x-photo :name="$s['image']" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw" :zoom="true" />
+                        <span aria-hidden="true" class="absolute bottom-0 right-0 inline-flex size-12 items-center justify-center rounded-tl-card bg-gold text-navy-900"><x-lucide name="arrow-up-right" class="size-5" /></span>
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <h3 class="font-display text-2xl font-semibold text-navy-900">{{ $s['title'] }}</h3>
