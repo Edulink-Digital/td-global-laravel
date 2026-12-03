@@ -151,13 +151,6 @@ if (! function_exists('ui')) {
     }
 }
 
-if (! function_exists('site_plans')) {
-    function site_plans(): array
-    {
-        return content('site.plans');
-    }
-}
-
 if (! function_exists('form_state')) {
     /** The state a form was left in by the last submit (flashed to the session), or idle. */
     function form_state(string $name): FormState

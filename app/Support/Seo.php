@@ -23,13 +23,7 @@ class Seo
 
     private static function planPriceRange(): ?string
     {
-        $nums = [];
-        foreach (site_plans() as $plan) {
-            preg_match_all('/[\d,]+/', $plan['price'], $m);
-            foreach ($m[0] as $n) {
-                $nums[] = (int) str_replace(',', '', $n);
-            }
-        }
+        $nums = array_column(Rates::packages(), 'price');
         if (! $nums) {
             return null;
         }

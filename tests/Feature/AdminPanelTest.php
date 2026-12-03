@@ -245,7 +245,7 @@ class AdminPanelTest extends TestCase
         $l = $labels->get('data');
         $l['labels']['a11y']['skip'] = 'Jump to the content';
         $l['labels']['a11y']['searchPlaceholder'] = 'Find…';
-        $l['labels']['calculatorForm']['baseFee'] = 'Starting fee';
+        $l['labels']['calculatorForm']['packagePrice'] = 'Starting fee';
         $labels->set('data', $l)->call('save')->assertHasNoFormErrors();
 
         $this->get('/credits')->assertSee('Image credits')->assertSee('Pema Dorji');

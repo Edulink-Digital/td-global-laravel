@@ -3,7 +3,7 @@
     $actions = [
         ['href' => '/quote', 'icon' => 'file-text', 'title' => 'Get a free quote', 'body' => 'Tell us about your cargo and get a clear price.'],
         ['href' => '/track', 'icon' => 'radar', 'title' => 'Track a shipment', 'body' => 'Enter your tracking number for live status.'],
-        ['href' => '/calculator', 'icon' => 'calculator', 'title' => 'Cost calculator', 'body' => 'Estimate duties and charges before you ship.'],
+        ['href' => '/calculator', 'icon' => 'calculator', 'title' => 'Cost calculator', 'body' => 'See container rates before you ship.'],
     ];
 @endphp
 <section aria-label="Quick actions" class="relative z-10 -mt-20 lg:-mt-24">

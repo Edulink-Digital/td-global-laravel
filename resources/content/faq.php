@@ -33,7 +33,7 @@ return [
     ],
     [
         'question' => 'How much does clearing cost?',
-        'answer' => 'Our clearing packs start at Nu. 2,000 for a one-off shipment. Duties, taxes and third-party charges such as dry port or storage fees are extra. Use the cost calculator for an estimate, or request a free quote.',
+        'answer' => 'Full-package rates for a container from Kolkata to Gelephu start at Nu. 1,54,000 for a 20 ft container and Nu. 2,00,000 for a 40 ft container, depending on weight. Some charges, such as Bhutan Customs service charges, Indian customs charges and insurance, are extra. Use the cost calculator or request a free quote.',
     ],
     [
         'question' => 'How do I get started?',

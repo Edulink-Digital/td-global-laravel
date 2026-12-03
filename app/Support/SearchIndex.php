@@ -11,7 +11,7 @@ class SearchIndex
             ['title' => 'Clearing agent in Gelephu Mindfulness City', 'href' => '/clearing-agent-gelephu', 'description' => 'Custom clearing and logistics from our office in Rabdeyling, Gelephu Mindfulness City.', 'text' => 'clearing agent gelephu gmc custom clearing logistics partner faq'],
             ['title' => 'Services', 'href' => '/services', 'description' => 'Import and export clearance, documentation and tariff classification.', 'text' => ''],
             ['title' => 'Track shipment', 'href' => '/track', 'description' => 'Check the status of your clearance.', 'text' => 'tracking status reference'],
-            ['title' => 'Pricing', 'href' => '/pricing', 'description' => 'Clearance pricing plans.', 'text' => 'price cost plans packs'],
+            ['title' => 'Pricing', 'href' => '/pricing', 'description' => 'Container clearing and transport rates.', 'text' => 'price cost rates container 20 ft 40 ft Kolkata Gelephu'],
             ['title' => 'Cost calculator', 'href' => '/calculator', 'description' => 'Estimate your clearance fee.', 'text' => 'estimate price cost fee'],
             ['title' => 'Request a quote', 'href' => '/quote', 'description' => 'Get a free quote for your shipment.', 'text' => 'quote price'],
             ['title' => 'About us', 'href' => '/about', 'description' => 'Who we are and why clients choose us.', 'text' => 'team partners experience'],

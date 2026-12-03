@@ -19,44 +19,43 @@ class PricingPage extends ContentPage
 
     protected static ?string $navigationLabel = 'Pricing & calculator';
 
-    protected static ?string $title = 'Pricing packs & cost calculator';
+    protected static ?string $title = 'Container rates & cost calculator';
 
     protected static ?string $slug = 'pricing';
 
     protected static ?string $previewUrl = '/pricing';
 
-    protected static ?string $intro = 'The price packs on the Home and Pricing pages, and the numbers behind the cost calculator.';
+    protected static ?string $intro = 'The container rates on the Home and Pricing pages. The cost calculator uses the same numbers.';
 
     protected static function files(): array
     {
-        return ['site' => ['plans'], 'rates' => null];
+        return ['containers' => null];
     }
 
     protected function fields(): array
     {
-        $nu = fn (string $name, string $label, ?string $help = null) => TextInput::make($name)->label($label)->helperText($help)->numeric()->minValue(0)->required()->prefix('Nu.');
+        $lines = fn (string $name, string $label) => Repeater::make('containers.'.$name)->label($label)->simple(TextInput::make('text')->required()->maxLength(400))->addActionLabel('Add a line')->reorderable();
 
         return [
-            Section::make('Price packs')->schema([
-                Repeater::make('site.plans')->hiddenLabel()->reorderable()->collapsible()->addActionLabel('Add a pack')
-                    ->itemLabel(fn (array $state) => $state['name'] ?? 'Pack')
+            Section::make('Container rates')->schema([
+                Repeater::make('containers.sizes')->hiddenLabel()->collapsible()->addActionLabel('Add a container size')
+                    ->itemLabel(fn (array $state) => $state['name'] ?? 'Container')
                     ->columns(2)->schema([
-                        Fields::text('name', 'Name of the pack', null, true),
-                        Fields::text('price', 'Price as shown', 'Written exactly as customers see it, like Nu. 2,000.', true),
-                        Repeater::make('features')->label('What it includes')->simple(TextInput::make('text')->required()->maxLength(255))->addActionLabel('Add a line')->reorderable()->columnSpanFull(),
-                        Toggle::make('highlighted')->label('Show as "most popular"'),
+                        Fields::text('key', 'Short code', 'Such as 20 or 40. Each size needs its own.', true),
+                        Fields::text('name', 'Name shown', null, true),
+                        Repeater::make('bands')->label('Weight bands, lightest first')->columns(3)->reorderable()->addActionLabel('Add a band')->columnSpanFull()->schema([
+                            Fields::text('label', 'Weight as shown', 'Like 0 – 17 MT.', true),
+                            TextInput::make('upTo')->label('Up to (tonnes)')->numeric()->minValue(0)->required(),
+                            TextInput::make('price')->label('Price')->numeric()->minValue(0)->required()->prefix('Nu.'),
+                        ]),
                     ]),
+                TextInput::make('containers.detentionPerNight')->label('Vehicle detention per night')->numeric()->minValue(0)->required()->prefix('Nu.'),
             ]),
-            Section::make('Cost calculator')->description('An indicative estimate for visitors. The final price is always confirmed by a broker.')->columns(3)->schema([
-                $nu('rates.base.standard', 'Standard clearance'),
-                $nu('rates.base.complex', 'Complex clearance'),
-                TextInput::make('rates.includedLines')->label('Item lines included')->numeric()->minValue(0)->required(),
-                $nu('rates.perExtraLine', 'Per extra item line'),
-                $nu('rates.mode.air', 'Air freight add-on'),
-                $nu('rates.mode.road', 'Road freight add-on'),
-                $nu('rates.mode.rail', 'Rail freight add-on'),
-                TextInput::make('rates.exportDiscount')->label('Export discount')->numeric()->minValue(0)->maxValue(1)->step(0.01)->required()
-                    ->helperText('As a fraction: 0.1 means 10% off.'),
+            Section::make('Package details')->collapsible()->schema([
+                $lines('included', 'Included'),
+                $lines('excluded', 'Not included'),
+                $lines('terms', 'Terms and conditions'),
+                $lines('documents', 'Documents needed'),
             ]),
         ];
     }

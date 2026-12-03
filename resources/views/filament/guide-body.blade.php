@@ -79,7 +79,7 @@
                 <tr><td>Registration certificates section on About</td><td>Page text</td><td>About tab</td></tr>
                 <tr><td>Footer sentence, copyright line</td><td>Page text</td><td>Footer tab</td></tr>
                 <tr><td>Photo credits page, "page not found" page, search results wording</td><td>Page text</td><td>Photo credits, Page not found &amp; search tabs</td></tr>
-                <tr><td>Price packs</td><td>Pricing &amp; calculator</td><td></td></tr>
+                <tr><td>Container rates</td><td>Pricing &amp; calculator</td><td></td></tr>
                 <tr><td>Calculator fees and discount</td><td>Pricing &amp; calculator</td><td>Cost calculator box</td></tr>
                 <tr><td>Each service and its page</td><td>Services</td><td></td></tr>
                 <tr><td>Blog articles</td><td>Blog articles</td><td></td></tr>
@@ -144,12 +144,12 @@
     </article>
 
     <article>
-        <h3>Change the price packs or the calculator</h3>
+        <h3>Change the container rates</h3>
         <ol class="steps">
             <li>Open <strong>Pricing &amp; calculator</strong>.</li>
-            <li>In <em>Price packs</em>, edit the name, the price as customers should read it (for example <code>Nu. 2,000</code>) and the lines it includes. Turn on <em>Show as "most popular"</em> for one pack.</li>
-            <li>In <em>Cost calculator</em>, enter the numbers as plain figures. <em>Export discount</em> is a fraction: <code>0.1</code> means 10% off.</li>
-            <li>Save, then try the calculator on the website. It is an estimate only, and the page says so.</li>
+            <li>In <em>Container rates</em>, edit each weight band: the weight as shown, the heaviest tonnage it covers (<em>Up to</em>) and the price as a plain figure (for example <code>154000</code>). Keep the bands lightest first.</li>
+            <li>In <em>Package details</em>, edit what is included, what is not, the terms and the documents needed.</li>
+            <li>Save, then try the calculator on the website. It uses the same numbers.</li>
         </ol>
     </article>
 

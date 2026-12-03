@@ -1,57 +1,46 @@
-/* Cost calculator (ported from components/forms/CostCalculator.tsx): the estimate updates as you change an answer. */
+/* Cost calculator: container size and cargo weight give the full-package price; detention nights are added on top. */
 const grouping = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const nu = (n) => `Nu. ${grouping.format(n)}`;
-
-function estimate(rates, { type, mode, direction, lines }) {
-    const base = rates.base[type];
-    const extraLines = Math.max(0, lines - rates.includedLines);
-    const lineFee = extraLines * rates.perExtraLine;
-    const handling = rates.mode[mode];
-    const subtotal = base + lineFee + handling;
-    const discount = direction === 'export' ? Math.round(subtotal * rates.exportDiscount) : 0;
-    return { base, extraLines, lineFee, handling, discount, total: subtotal - discount };
-}
 
 export function initCalculator() {
     const root = document.querySelector('[data-calculator]');
     if (!root) return;
     const rates = JSON.parse(root.dataset.rates);
     const form = root.querySelector('form');
-    const linesInput = form.elements.lines;
+    const weightInput = form.elements.weight;
+    const nightsInput = form.elements.nights;
     const $ = (sel) => root.querySelector(sel);
 
+    const check = (input, id, ok) => {
+        $(`[data-${id}-error]`).hidden = ok;
+        if (ok) input.removeAttribute('aria-invalid');
+        else input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', ok ? `calc-${id}-hint` : `calc-${id}-hint calc-${id}-error`);
+        return ok;
+    };
+
     const render = () => {
-        const direction = form.elements.direction.value;
-        const type = form.elements.type.value;
-        const mode = form.elements.mode.value;
-        const raw = linesInput.value;
-        const lines = Number(raw);
-        const valid = raw !== '' && Number.isInteger(lines) && lines >= 1 && lines <= 500;
-        const describedBy = ['calc-lines-hint'];
+        const size = rates.sizes.find((s) => String(s.key) === form.elements.size.value) ?? rates.sizes[0];
+        const weight = Number(weightInput.value);
+        const nights = Number(nightsInput.value || 0);
+        const weightOk = check(weightInput, 'weight', weightInput.value !== '' && weight > 0 && weight <= 100);
+        const nightsOk = check(nightsInput, 'nights', Number.isInteger(nights) && nights >= 0 && nights <= 365 && !nightsInput.validity.badInput);
+        const valid = weightOk && nightsOk;
+        const band = valid ? size.bands.find((b) => weight <= Number(b.upTo)) : null;
 
-        $('[data-lines-error]').hidden = valid;
-        if (valid) linesInput.removeAttribute('aria-invalid');
-        else {
-            linesInput.setAttribute('aria-invalid', 'true');
-            describedBy.push('calc-lines-error');
-        }
-        linesInput.setAttribute('aria-describedby', describedBy.join(' '));
-        $('[data-result-ok]').hidden = !valid;
+        $('[data-result-ok]').hidden = !band;
+        $('[data-breakdown]').hidden = !band;
+        $('[data-result-over]').hidden = !(valid && !band);
         $('[data-result-bad]').hidden = valid;
-        $('[data-breakdown]').hidden = !valid;
-        if (!valid) return;
+        if (!band) return;
 
-        const r = estimate(rates, { type, mode, direction, lines });
-        $('[data-total]').textContent = nu(r.total);
-        $('[data-type]').textContent = type;
-        $('[data-mode]').textContent = mode;
-        $('[data-extra-lines]').textContent = r.extraLines;
-        $('[data-base]').textContent = nu(r.base);
-        $('[data-line-fee]').textContent = nu(r.lineFee);
-        $('[data-handling]').textContent = nu(r.handling);
-        $('[data-discount-label]').hidden = r.discount <= 0;
-        $('[data-discount]').hidden = r.discount <= 0;
-        $('[data-discount]').textContent = `−${nu(r.discount)}`;
+        const detention = nights * Number(rates.detentionPerNight);
+        $('[data-total]').textContent = nu(Number(band.price) + detention);
+        $('[data-size]').textContent = size.name;
+        $('[data-band]').textContent = band.label;
+        $('[data-price]').textContent = nu(Number(band.price));
+        $('[data-nights]').textContent = nights;
+        $('[data-detention]').textContent = nu(detention);
     };
     form.addEventListener('input', render);
     form.addEventListener('change', render);

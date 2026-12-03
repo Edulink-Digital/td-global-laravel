@@ -169,34 +169,6 @@ return [
         'Classify every item with the correct HS code before you ship.',
         'Keep a digital copy of every document you submit.',
     ],
-    'plans' => [
-        [
-            'name' => 'One-off clearance',
-            'price' => 'Nu. 2,000',
-            'features' => [
-                '1 shipment',
-                'Standard business rules',
-            ],
-        ],
-        [
-            'name' => 'Starter pack',
-            'price' => 'Nu. 3,000',
-            'features' => [
-                'Standard business rules',
-                'Real-time status updates',
-            ],
-        ],
-        [
-            'name' => 'Business pack',
-            'price' => 'Nu. 5,000',
-            'features' => [
-                '10 shipments',
-                'Pro business rules',
-                'Real-time status updates',
-            ],
-            'highlighted' => true,
-        ],
-    ],
     'trustBadges' => [
         [
             'label' => 'Registered company',

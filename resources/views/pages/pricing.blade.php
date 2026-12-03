@@ -1,6 +1,6 @@
 @extends('layouts.app', [
     'title' => page_text('pricing.metaTitle'),
-    'description' => page_text('pricing.metaDescription' , ['price' => content('site.plans.0.price')]),
+    'description' => page_text('pricing.metaDescription' , ['price' => \App\Support\Rates::nu(min(array_column(\App\Support\Rates::packages(), 'price')))]),
     'canonical' => '/pricing',
 ])
 
@@ -9,5 +9,6 @@
         <x-slot:intro><p>{{ page_text('pricing.intro') }}</p></x-slot:intro>
     </x-page-header>
     <x-home.pricing />
+    <x-pricing-details />
     <x-home.calculator-cta />
 @endsection

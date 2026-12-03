@@ -92,7 +92,7 @@ class PageText extends ContentPage
                     ]),
                 ]),
                 Tab::make('Services')->icon('heroicon-o-truck')->schema($this->top('services')),
-                Tab::make('Pricing')->icon('heroicon-o-banknotes')->schema($this->top('pricing', tokens: 'Use {price} for the first pack\'s price.')),
+                Tab::make('Pricing')->icon('heroicon-o-banknotes')->schema($this->top('pricing', tokens: 'Use {price} for the lowest container rate.')),
                 Tab::make('Calculator')->icon('heroicon-o-calculator')->schema($this->top('calculator')),
                 Tab::make('Contact')->icon('heroicon-o-phone')->schema([
                     ...$this->top('contact', tokens: 'You can use {phone}, {email}, {shortName} and {address}.'),

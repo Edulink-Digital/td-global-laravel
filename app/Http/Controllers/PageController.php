@@ -36,7 +36,7 @@ class PageController extends Controller
     public function quote(Request $request)
     {
         $plan = $request->query('plan');
-        $selected = collect(content('site.plans'))->firstWhere('name', $plan)['name'] ?? null;
+        $selected = collect(\App\Support\Rates::packages())->firstWhere('name', $plan)['name'] ?? null;
 
         return view('pages.quote', ['selected' => $selected]);
     }
