@@ -21,6 +21,12 @@ return [
      * Cloudflare Turnstile (bot check on the contact and quote forms). Create a widget in the Cloudflare dashboard
      * (Turnstile -> Add widget) for the site's domain and paste both keys in .env. With no keys the check is off.
      */
+    // Read here, not with env() in code: once the deploy runs config:cache, env() outside config files returns null.
+    'form_webhook_url' => env('FORM_WEBHOOK_URL', ''),
+    'site_url' => env('SITE_URL', ''),
+    'google_site_verification' => env('GOOGLE_SITE_VERIFICATION', ''),
+    'bing_site_verification' => env('BING_SITE_VERIFICATION', ''),
+
     'turnstile' => [
         'site_key' => env('TURNSTILE_SITE_KEY', ''),
         'secret_key' => env('TURNSTILE_SECRET_KEY', ''),

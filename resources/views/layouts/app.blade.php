@@ -36,11 +36,11 @@
     <meta name="geo.placename" content="{{ site('seo.region') }}">
     <meta name="geo.position" content="{{ site('seo.geo.lat') }};{{ site('seo.geo.lng') }}">
     <meta name="ICBM" content="{{ site('seo.geo.lat') }}, {{ site('seo.geo.lng') }}">
-    @if (env('GOOGLE_SITE_VERIFICATION'))
-        <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION') }}">
+    @if (config('td.google_site_verification'))
+        <meta name="google-site-verification" content="{{ config('td.google_site_verification') }}">
     @endif
-    @if (env('BING_SITE_VERIFICATION'))
-        <meta name="msvalidate.01" content="{{ env('BING_SITE_VERIFICATION') }}">
+    @if (config('td.bing_site_verification'))
+        <meta name="msvalidate.01" content="{{ config('td.bing_site_verification') }}">
     @endif
     <meta property="og:type" content="{{ $ogType ?? 'website' }}">
     <meta property="og:site_name" content="{{ site('name') }}">

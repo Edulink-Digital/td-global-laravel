@@ -76,7 +76,7 @@ class Content
     public static function site(): array
     {
         return self::$cache['site.resolved'] ??= array_merge(self::load('site')['site'], [
-            'url' => rtrim((string) (env('SITE_URL') ?: config('app.url')), '/'),
+            'url' => rtrim((string) (config('td.site_url') ?: config('app.url')), '/'),
         ]);
     }
 

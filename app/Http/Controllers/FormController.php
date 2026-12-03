@@ -159,7 +159,7 @@ class FormController extends Controller
 
     protected function deliver(string $form, array $values): void
     {
-        if ($hook = env('FORM_WEBHOOK_URL')) {
+        if ($hook = config('td.form_webhook_url')) {
             $res = Http::timeout(10)->post($hook, ['form' => $form, 'submittedAt' => now()->toIso8601String()] + $values);
             if (! $res->successful()) {
                 throw new \RuntimeException("Webhook responded {$res->status()}");
