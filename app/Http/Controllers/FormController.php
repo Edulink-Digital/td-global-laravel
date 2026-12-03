@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\PlainMessage;
 use App\Support\FormState;
 use App\Support\NotConnected;
+use App\Support\Turnstile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -85,13 +86,13 @@ class FormController extends Controller
         return null;
     }
 
-    /** Cloudflare Turnstile: with keys set, a submission needs a token that Cloudflare confirms. Off when no keys. */
+    /** Cloudflare Turnstile: with both keys set, a submission needs a token that Cloudflare confirms. Off when no keys. */
     protected function humanVerified(Request $request): bool
     {
-        $cfg = config('td.turnstile');
-        if (! $cfg['secret_key'] || ! $cfg['site_key']) {
+        if (! Turnstile::enabled()) {
             return true;
         }
+        $cfg = config('td.turnstile');
         $token = $request->input('cf-turnstile-response');
         if (! is_string($token) || $token === '' || strlen($token) > 2048) {
             return false;

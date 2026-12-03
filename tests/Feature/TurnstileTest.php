@@ -28,6 +28,14 @@ class TurnstileTest extends TestCase
         $this->withHeader('X-Enhance', '1')->post('/contact', $this->form)->assertSee('could not confirm you are not a robot');
     }
 
+    public function test_a_site_key_without_its_secret_draws_no_widget_and_logs_an_error(): void
+    {
+        config(['td.turnstile.site_key' => 'site', 'td.turnstile.secret_key' => '']);
+        \Illuminate\Support\Facades\Log::spy();
+        $this->get('/contact')->assertOk()->assertDontSee('data-turnstile', false)->assertDontSee('challenges.cloudflare.com/turnstile', false);
+        \Illuminate\Support\Facades\Log::shouldHaveReceived('error')->withArgs(fn ($m) => str_contains($m, 'TURNSTILE_SECRET_KEY'));
+    }
+
     public function test_cloudflare_is_asked_to_confirm_the_token(): void
     {
         config(['td.turnstile.site_key' => 'site', 'td.turnstile.secret_key' => 'secret']);
