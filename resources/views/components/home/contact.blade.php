@@ -13,7 +13,7 @@
     $mapQuery = site('contact.mapQuery');
     $mapUrl = site('contact.mapUrl');
 @endphp
-<section @if ($withHeading) aria-labelledby="contact-heading" @else aria-label="Contact details and message form" @endif class="on-dark bg-brand-dark text-white {{ $withHeading ? 'py-20 lg:py-28' : 'pb-20 lg:pb-28' }}">
+<section @if ($withHeading) aria-labelledby="contact-heading" @else aria-label="Contact details and message form" @endif class="on-dark bg-brand-dark text-white {{ $withHeading ? 'py-20 lg:py-28' : 'py-12 lg:py-16' }}">
     <x-container>
         @if ($withHeading)
             <x-section-heading id="contact-heading" :as="$headingLevel" :dark="true" :eyebrow="page_text('contactPanel.eyebrow')" :title="page_text('contactPanel.title')">
