@@ -22,9 +22,21 @@ class Ui
         'ghost' => 'text-navy-900 underline-offset-4 hover:underline',
     ];
 
-    /** Card lifts 4px with a soft shadow. Hover effects also apply on keyboard focus inside the card. */
-    private const CARD_LIFT = 'transition-[translate,box-shadow,border-color,background-color] duration-(--duration-enter) ease-out-quart '
-        .'hover:-translate-y-1 hover:shadow-lift focus-within:-translate-y-1 focus-within:shadow-lift spot-card';
+    /*
+     * One card system for the whole public site.
+     *  - card:     the surface every light card shares (radius, border, white, soft shadow). Static cards stop here.
+     *  - cardLink: add to a card that is a link or holds one. It lifts 4px, deepens the shadow and tints the border;
+     *              the same hover also applies on keyboard focus inside. Photos inside zoom (x-photo `zoom`), and
+     *              arrows nudge (`arrow-nudge`). A card that does nothing when clicked must NOT use it.
+     * Timing comes from the --duration-* and --ease-* tokens in app.css, so every card moves the same way.
+     */
+    private const CARD = 'rounded-card border border-line bg-white shadow-sm';
+
+    private const CARD_LINK = 'group relative transition-[translate,box-shadow,border-color] duration-(--duration-enter) ease-out-quart '
+        .'hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift focus-within:-translate-y-1 focus-within:border-brand/40 focus-within:shadow-lift spot-card';
+
+    /** Dark call-out panels on the brand blue (quote steps, sample tracking, calculator result, contact). */
+    private const PANEL = 'on-dark rounded-card bg-brand-dark p-6 text-white sm:p-8';
 
     /** Filter chips (stage filters on the staff Shipments page): on = the chosen one, off = another choice, empty = a choice with nothing in it. */
     private const CHIP_BASE = 'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[0.9375rem] font-semibold transition-colors duration-150';
@@ -42,7 +54,9 @@ class Ui
         return match ($name) {
             'button' => self::BUTTON_BASE.' '.(self::BUTTON_VARIANTS[$variant] ?? self::BUTTON_VARIANTS['primary']),
             'chip' => self::CHIP_BASE.' '.(self::CHIP_VARIANTS[$variant] ?? self::CHIP_VARIANTS['off']),
-            'cardLift' => self::CARD_LIFT,
+            'card' => self::CARD,
+            'cardLink' => self::CARD_LINK,
+            'panel' => self::PANEL,
             'photoFrame' => self::PHOTO_FRAME,
             default => '',
         };

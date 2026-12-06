@@ -1,7 +1,7 @@
 @props(['article', 'heading' => 'h3'])
 {{-- News-style card (idea from the Globallogistics theme): photo on top, then "CATEGORY · date", a bold title and a short excerpt. The whole card is one link. --}}
 @php($a = $article)
-<article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-sm {{ ui('cardLift') }}">
+<article class="flex h-full flex-col overflow-hidden {{ ui('card') }} {{ ui('cardLink') }}">
     <div class="relative aspect-[4/3] overflow-hidden">
         <x-photo :name="$a['image']" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" :decorative="true" :zoom="true" />
     </div>

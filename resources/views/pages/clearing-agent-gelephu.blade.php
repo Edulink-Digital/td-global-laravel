@@ -70,10 +70,10 @@
             </x-section-heading>
             <ul data-reveal-group class="mt-12 grid gap-6 sm:grid-cols-2">
                 @foreach (content('services') as $s)
-                    <li class="flex flex-col rounded-card border border-line bg-white p-6 {{ ui('cardLift') }}">
+                    <li class="flex flex-col p-6 {{ ui('card') }} {{ ui('cardLink') }}">
                         <h3 class="font-display text-xl font-semibold text-navy-900">{{ $s['title'] }}</h3>
                         <p class="mt-2 flex-1 text-muted">{{ $s['summary'] }}</p>
-                        <a href="/services/{{ $s['slug'] }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-brand hover:text-brand-dark">{{ label('buttons.readMore') }}<span class="sr-only"> about {{ \Illuminate\Support\Str::lower($s['title']) }}</span></a>
+                        <a href="/services/{{ $s['slug'] }}" class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand after:absolute after:inset-0">{{ label('buttons.readMore') }}<span class="sr-only"> about {{ \Illuminate\Support\Str::lower($s['title']) }}</span></a>
                     </li>
                 @endforeach
             </ul>
@@ -98,7 +98,7 @@
             </x-section-heading>
             <div data-reveal-group class="mt-10 grid gap-3">
                 @foreach (content('faq') as $f)
-                    <details class="group rounded-card border border-line bg-white">
+                    <details class="group {{ ui('card') }}">
                         <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-card px-5 py-4 font-semibold text-navy-900 marker:content-none focus-visible:-outline-offset-3 [&::-webkit-details-marker]:hidden">
                             <span>{{ $f['question'] }}</span>
                             <x-lucide name="chevron-down" class="size-5 shrink-0 text-brand transition-transform duration-(--duration-hover) ease-out-quart group-open:rotate-180" />

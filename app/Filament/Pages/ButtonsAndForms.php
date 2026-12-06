@@ -112,7 +112,6 @@ class ButtonsAndForms extends ContentPage
                         'searchLabel' => 'Search box: label', 'searchPlaceholder' => 'Search box: example text', 'searchButton' => 'Search button',
                         'menu' => 'Phone menu button', 'close' => 'Close button', 'emailUs' => 'Email button (bottom right)', 'viewFullSize' => 'Certificate: view full size',
                         'prevSlide' => 'Banner: previous', 'nextSlide' => 'Banner: next', 'stopSlides' => 'Banner: stop the slide show', 'startSlides' => 'Banner: start the slide show',
-                        'prevArticle' => 'Articles: previous', 'nextArticle' => 'Articles: next', 'prevServices' => 'Services: scroll back', 'nextServices' => 'Services: scroll on',
                     ])),
                 ]),
                 Tab::make('Messages')->icon('heroicon-o-chat-bubble-bottom-center-text')->schema([

@@ -23,7 +23,7 @@
                 $two = count($tracks) > 1;
                 $delivery = $result['delivery'];
             @endphp
-            <section aria-labelledby="result-heading" role="status" class="rounded-card border border-line bg-white p-6">
+            <section aria-labelledby="result-heading" role="status" class="p-6 {{ ui('card') }}">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 id="result-heading" class="font-mono text-xl font-semibold text-navy-900">{{ $result['tracking_number'] }}</h2>
                     @unless ($two)

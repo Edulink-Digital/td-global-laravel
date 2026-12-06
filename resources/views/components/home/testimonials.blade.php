@@ -5,7 +5,7 @@
             <x-section-heading id="testimonials-heading" :title="content('home.sections.testimonials.title')" />
             <ul data-reveal-group class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($testimonials as $t)
-                    <li class="flex flex-col rounded-card bg-white p-6 {{ ui('cardLift') }}">
+                    <li class="flex flex-col p-6 {{ ui('card') }}">
                         <figure class="flex flex-1 flex-col">
                             <x-lucide name="quote" class="size-7 text-brand" />
                             <blockquote class="mt-4 flex-1 text-ink"><p>{{ $t['quote'] }}</p></blockquote>

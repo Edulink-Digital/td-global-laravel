@@ -203,37 +203,6 @@
   }
 }
 
-/* Services marquee (turned on by carousels.js only when motion is welcome). The list is duplicated once, so moving by
-   exactly half its width loops seamlessly. It stops on hover, keyboard focus and with the pause button. */
-@keyframes marquee-x {
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-service-carousel].is-marquee [data-viewport] {
-    overflow: hidden;
-  }
-  [data-service-carousel].is-marquee [data-track] {
-    width: max-content;
-    margin: 0;
-    overflow: visible;
-    scroll-snap-type: none;
-    padding-right: 1.5rem;
-    animation: marquee-x var(--marquee-duration, 60s) linear infinite;
-  }
-  [data-service-carousel].is-marquee [data-track] > li {
-    width: min(22rem, 85vw);
-  }
-  [data-service-carousel].is-marquee:hover [data-track],
-  [data-service-carousel].is-marquee:focus-within [data-track],
-  [data-service-carousel].is-marquee[data-paused] [data-track] {
-    animation-play-state: paused;
-  }
-  [data-service-carousel].is-marquee [data-scroll-prev],
-  [data-service-carousel].is-marquee [data-scroll-next] {
-    display: none;
-  }
-}
-
 @media print {
   .js-reveal [data-reveal] {
     opacity: 1 !important;

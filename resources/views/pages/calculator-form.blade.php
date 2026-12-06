@@ -35,7 +35,7 @@
         </div>
     </form>
 
-    <div class="on-dark self-start rounded-card bg-brand-dark p-6 text-white sm:p-8 lg:sticky lg:top-28">
+    <div class="self-start lg:sticky lg:top-28 {{ ui('panel') }}">
         <h2 class="font-display text-2xl font-semibold">{{ label('calculatorForm.estimateTitle') }}</h2>
         <output for="calc-weight calc-nights" aria-live="polite" class="mt-4 block">
             <span data-result-ok>

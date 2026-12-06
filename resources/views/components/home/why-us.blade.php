@@ -10,8 +10,8 @@
         </x-section-heading>
         <ul data-reveal-group class="grid gap-5 sm:grid-cols-3 lg:order-1">
             @foreach (content('site.whyUs') as $item)
-                <li class="group rounded-card border border-line border-b-4 border-b-gold bg-white p-6 text-center hover:border-brand/40 {{ ui('cardLift') }}">
-                    <span class="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-sand text-brand transition-colors duration-(--duration-enter) group-hover:bg-brand group-hover:text-white">
+                <li class="border-t-4 border-t-gold p-6 text-center {{ ui('card') }}">
+                    <span class="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-sand text-brand">
                         <x-lucide :name="$icons[$item['icon']]" class="size-8" />
                     </span>
                     <h3 class="mt-5 font-display text-xl font-semibold text-navy-900">{{ $item['title'] }}</h3>

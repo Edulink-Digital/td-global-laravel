@@ -1,4 +1,4 @@
-/* Home page carousels (ported from components/home/HeroCarousel.tsx, ServiceCarousel.tsx, ArticleCarousel.tsx). */
+/* Home page hero carousel (ported from components/home/HeroCarousel.tsx). */
 
 const INTERVAL = 6000;
 const SLIDE_ACTIVE = ['opacity-100'];
@@ -41,10 +41,10 @@ export function initHeroCarousel() {
             else d.removeAttribute('aria-current');
             const bar = d.querySelector('[data-bar]');
             bar.classList.toggle('w-8', on);
-            bar.classList.toggle('bg-white', on);
+            bar.classList.toggle('bg-brand', on);
             bar.classList.toggle('w-2.5', !on);
-            bar.classList.toggle('bg-on-dark-muted', !on);
-            bar.classList.toggle('group-hover:bg-white', !on);
+            bar.classList.toggle('bg-control', !on);
+            bar.classList.toggle('group-hover:bg-brand', !on);
         });
         schedule();
     };
@@ -74,75 +74,4 @@ export function initHeroCarousel() {
         }
     });
     schedule();
-}
-
-/** Moving "marquee" of services for visitors who welcome motion (WCAG 2.2.2: it stops on hover/focus and has a pause button). */
-function startServiceMarquee(root, track) {
-    const toggle = root.querySelector('[data-marquee-toggle]');
-    const items = Array.from(track.children);
-    items.forEach((li) => {
-        const copy = li.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        copy.inert = true;   // the copy is for looping only: not read out, not focusable
-        copy.removeAttribute('data-reveal');
-        track.appendChild(copy);
-    });
-    track.scrollLeft = 0;
-    track.style.setProperty('--marquee-duration', `${items.length * 9}s`);
-    root.classList.add('is-marquee');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-        const paused = root.toggleAttribute('data-paused');
-        toggle.setAttribute('aria-pressed', String(paused));
-        toggle.querySelector('[data-icon-pause]').hidden = paused;
-        toggle.querySelector('[data-icon-play]').hidden = !paused;
-        toggle.querySelector('[data-label]').textContent = paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel;
-    });
-}
-
-/** Native scroll-snap row: swipe, trackpad and keyboard work without JS. The buttons are a convenience on top. */
-export function initServiceCarousel() {
-    const root = document.querySelector('[data-service-carousel]');
-    if (!root) return;
-    const track = root.querySelector('[data-track]');
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startServiceMarquee(root, track);
-    const prev = root.querySelector('[data-scroll-prev]');
-    const next = root.querySelector('[data-scroll-next]');
-    let atStart = true;
-    let atEnd = false;
-
-    const update = () => {
-        atStart = track.scrollLeft <= 4;
-        atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-        prev.setAttribute('aria-disabled', String(atStart));
-        next.setAttribute('aria-disabled', String(atEnd));
-    };
-    const scrollByCard = (dir) => {
-        const card = track.querySelector('li');
-        if (!card) return;
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        track.scrollBy({ left: dir * (card.clientWidth + 24), behavior: reduce ? 'auto' : 'smooth' });
-    };
-    prev.addEventListener('click', () => !atStart && scrollByCard(-1));
-    next.addEventListener('click', () => !atEnd && scrollByCard(1));
-    update();
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-}
-
-/** Manual (never auto-rotating) featured-article slider. */
-export function initArticleCarousel() {
-    const root = document.querySelector('[data-article-carousel]');
-    if (!root) return;
-    const slides = Array.from(root.querySelectorAll('[data-slide]'));
-    const counter = root.querySelector('[data-counter]');
-    const pad = (n) => String(n).padStart(2, '0');
-    let index = 0;
-    const go = (i) => {
-        index = (i + slides.length) % slides.length;
-        slides.forEach((s, n) => showSlide(s, n === index));
-        counter.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
-    };
-    root.querySelector('[data-prev]').addEventListener('click', () => go(index - 1));
-    root.querySelector('[data-next]').addEventListener('click', () => go(index + 1));
 }

@@ -28,7 +28,7 @@
         <ul data-reveal-group class="mt-12 grid gap-8 lg:grid-cols-2">
             @foreach ($certificates as $cert)
                 @php($titleId = "cert-{$cert['id']}-title")
-                <li class="group flex flex-col overflow-hidden rounded-card border border-line bg-white {{ ui('cardLift') }}">
+                <li class="flex flex-col overflow-hidden {{ ui('card') }} {{ ui('cardLink') }}">
                     <button type="button" data-open-dialog class="relative block overflow-hidden bg-sand text-left">
                         <img src="{{ $cert['image'] }}" alt="" width="{{ $cert['w'] }}" height="{{ $cert['h'] }}" sizes="(min-width: 1024px) 40vw, 100vw" loading="lazy" decoding="async" class="h-auto w-full transition-transform duration-700 ease-out-quart group-hover:scale-[1.03] group-focus-within:scale-[1.03]">
                         <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-navy-900/85 px-3 py-1.5 text-sm font-semibold text-white">

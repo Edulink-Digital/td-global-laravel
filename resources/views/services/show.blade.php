@@ -56,7 +56,7 @@
             </x-section-heading>
             <ul data-reveal-group class="mt-12 grid gap-6 sm:grid-cols-2">
                 @foreach ($service['problems'] as $p)
-                    <li class="rounded-card border border-line bg-white p-6 {{ ui('cardLift') }}">
+                    <li class="p-6 {{ ui('card') }}">
                         <h3 class="font-display text-xl font-semibold text-navy-900">{{ $p['problem'] }}</h3>
                         <p class="mt-2 text-muted">{{ $p['fix'] }}</p>
                     </li>
@@ -82,7 +82,7 @@
             <ul data-reveal-group class="mt-10 grid gap-4 sm:grid-cols-3">
                 @foreach ($others as $s)
                     <li>
-                        <a href="/services/{{ $s['slug'] }}" class="group flex h-full min-h-11 flex-col justify-between gap-3 rounded-card border border-line bg-white p-6 {{ ui('cardLift') }}">
+                        <a href="/services/{{ $s['slug'] }}" class="flex h-full min-h-11 flex-col justify-between gap-3 p-6 {{ ui('card') }} {{ ui('cardLink') }}">
                             <span class="font-display text-xl font-semibold text-navy-900">{{ $s['title'] }}</span>
                             <span class="inline-flex items-center gap-2 font-semibold text-brand">
                                 {{ label('buttons.learnMore') }}

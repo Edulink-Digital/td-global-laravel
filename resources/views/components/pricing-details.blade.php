@@ -3,7 +3,7 @@
 <section id="included" aria-label="Package details" class="scroll-mt-28 bg-sand py-20 lg:py-28">
     <x-container class="grid gap-6 lg:grid-cols-2 lg:gap-8">
         @foreach ($blocks as [$key, $title, $icon, $colour])
-            <div data-reveal class="rounded-card border border-line bg-white p-6 sm:p-8">
+            <div data-reveal class="p-6 sm:p-8 {{ ui('card') }}">
                 <h2 class="font-display text-2xl font-semibold text-navy-900">{{ $title }}</h2>
                 <ul class="mt-5 grid gap-3">
                     @foreach (content('containers.'.$key) as $line)

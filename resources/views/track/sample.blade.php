@@ -2,7 +2,7 @@
 @php
     $keys = \App\Support\Statuses::keys();
 @endphp
-<aside aria-labelledby="sample-heading" class="on-dark rounded-card bg-brand-dark p-6 text-white sm:p-8">
+<aside aria-labelledby="sample-heading" class="{{ ui('panel') }}">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm font-semibold uppercase tracking-wide text-gold">Example</p>
         <p class="rounded-full border border-white/25 px-3 py-1 font-mono text-sm text-on-dark">TD-2610-SAMPLE</p>

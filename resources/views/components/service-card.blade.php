@@ -1,7 +1,7 @@
 @props(['service', 'heading' => 'h3', 'priority' => false])
 {{-- Same white card as the articles: photo on top, bold title, short summary, "Learn more". The whole card is one link. --}}
 @php($s = $service)
-<article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-sm {{ ui('cardLift') }}">
+<article class="flex h-full flex-col overflow-hidden {{ ui('card') }} {{ ui('cardLink') }}">
     <div class="relative aspect-[4/3] overflow-hidden">
         <x-photo :name="$s['image']" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" :decorative="true" :priority="$priority" :zoom="true" />
         <span aria-hidden="true" class="absolute bottom-0 right-0 inline-flex size-12 items-center justify-center rounded-tl-card bg-gold text-navy-900"><x-lucide name="arrow-up-right" class="size-5" /></span>

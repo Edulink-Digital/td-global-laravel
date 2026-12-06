@@ -15,7 +15,7 @@
 
         {{-- Beside the form: what happens after sending it, and another way to reach us. --}}
         <aside aria-label="About your quote" class="grid gap-6 lg:sticky lg:top-28">
-            <section aria-labelledby="quote-next-heading" class="on-dark rounded-card bg-brand-dark p-6 text-white sm:p-8">
+            <section aria-labelledby="quote-next-heading" class="{{ ui('panel') }}">
                 <h2 id="quote-next-heading" class="font-display text-2xl font-semibold">{{ page_text('quote.nextTitle') }}</h2>
                 <ol class="mt-5 grid gap-5">
                     @foreach (page_text('quote.steps') as $i => $step)
@@ -31,7 +31,7 @@
                 </ol>
             </section>
 
-            <section aria-labelledby="quote-talk-heading" class="rounded-card border border-line bg-white p-6 sm:p-8">
+            <section aria-labelledby="quote-talk-heading" class="p-6 sm:p-8 {{ ui('card') }}">
                 <h2 id="quote-talk-heading" class="font-display text-xl font-semibold text-navy-900">{{ page_text('quote.talkTitle') }}</h2>
                 <p class="mt-2 text-muted">{{ page_text('quote.talkText') }}</p>
                 <ul class="mt-4 grid gap-1">

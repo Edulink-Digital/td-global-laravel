@@ -6,7 +6,7 @@
         <p class="mt-3 text-muted">{{ content('home.sections.pricing.note') }}</p>
         <ul data-reveal-group class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
             @foreach (content('containers.sizes') as $size)
-                <li class="overflow-hidden rounded-card border border-line bg-white shadow-sm">
+                <li class="overflow-hidden {{ ui('card') }}">
                     <{{ $sizeHeading }} class="border-b border-line bg-sand px-6 py-4 font-display text-xl font-semibold text-navy-900">{{ $size['name'] }}</{{ $sizeHeading }}>
                     <ul>
                         @foreach ($size['bands'] as $band)

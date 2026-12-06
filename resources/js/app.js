@@ -5,13 +5,11 @@ import { initHeader } from './header';
 import { initForms } from './forms';
 import { initMenus } from './menus';
 import { initCalculator, initCertificates } from './calculator';
-import { initArticleCarousel, initHeroCarousel, initServiceCarousel } from './carousels';
+import { initHeroCarousel } from './carousels';
 
 function boot() {
     initHeader();
     initHeroCarousel();
-    initServiceCarousel();
-    initArticleCarousel();
     initForms();
     initMenus();
     initCalculator();

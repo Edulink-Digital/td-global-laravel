@@ -22,7 +22,7 @@
         @endif
         {{-- Two matching panels: same top, same bottom (grid stretch). --}}
         <div class="{{ $withHeading ? 'mt-12' : '' }} grid gap-8 lg:grid-cols-2">
-            <div class="flex flex-col overflow-hidden rounded-card border border-line-dark bg-navy-950/60">
+            <div class="flex flex-col overflow-hidden rounded-card border border-line-dark bg-white/10">
                 <div class="relative min-h-64 flex-1">
                     {{-- The office map once a location is set; a mountain-road photo until then. Fills its panel. --}}
                     @if ($mapQuery)
@@ -63,7 +63,7 @@
                     @endif
                 </ul>
             </div>
-            <div class="rounded-card border border-line-dark bg-navy-950/60 p-6 sm:p-8">
+            <div class="rounded-card border border-line-dark bg-white/10 p-6 sm:p-8">
                 <{{ $panelHeading }} class="font-display text-2xl font-semibold text-white">{{ page_text('contactPanel.formTitle') }}</{{ $panelHeading }}>
                 <p class="mt-1 mb-6 text-on-dark-muted">{{ page_text('contactPanel.formNote') }}</p>
                 @include('forms.contact', ['tone' => 'dark'])
