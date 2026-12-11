@@ -5,6 +5,7 @@ import { initHeader } from './header';
 import { initForms } from './forms';
 import { initMenus } from './menus';
 import { initCalculator, initCertificates } from './calculator';
+import { initHaulSlider } from './haul';
 import { initHeroCarousel } from './carousels';
 
 function boot() {
@@ -13,6 +14,7 @@ function boot() {
     initForms();
     initMenus();
     initCalculator();
+    initHaulSlider();
     initCertificates();
     initReveal();
     initSpot();

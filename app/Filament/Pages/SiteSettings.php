@@ -4,6 +4,8 @@ namespace App\Filament\Pages;
 
 use App\Filament\Support\ContentPage;
 use App\Filament\Support\Fields;
+use App\Support\Theme;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -64,6 +66,12 @@ class SiteSettings extends ContentPage
                     Section::make('Map')->columns(2)->schema([
                         Fields::text('site.site.contact.mapQuery', 'Map position', 'Latitude and longitude, like 26.88,90.49.'),
                         TextInput::make('site.site.contact.mapUrl')->label('Google Maps link')->url()->maxLength(1000),
+                    ]),
+                ]),
+                Tab::make('Website theme')->icon('heroicon-o-swatch')->schema([
+                    Section::make('Which design visitors see')->description('Changes the look of the whole public website at once. The words, photos and pages stay the same.')->schema([
+                        Radio::make('site.site.theme')->label('Theme')->options(Theme::THEMES)->required()
+                            ->helperText(fn () => 'To look at a theme before switching, open the site with ?theme= and its name, for example '.url('/?theme=haul').' (and ?theme=live to go back).'),
                     ]),
                 ]),
                 Tab::make('Search & social')->icon('heroicon-o-magnifying-glass')->schema([

@@ -4,9 +4,15 @@
  */
 @import "@fontsource-variable/lexend";
 @import "@fontsource-variable/source-sans-3";
+/* Theme 2 (Haulage) fonts and styles; they only apply inside body.theme-haul. */
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
 @import "tailwindcss";
 @source "../views";
 @source "../js";
+@import "./themes/haul.css";
 
 :root {
   --font-lexend: "Lexend Variable";
@@ -57,6 +63,13 @@
   --color-action-hover: #3853a4;
   --color-link: #3853a4;         /* link and accent text on the page background */
   --color-on-gold: #1d2433;      /* text on solid gold */
+
+  /* Theme 2 (Haulage) colours, so utilities like bg-amber exist; their values are set on body.theme-haul. */
+  --color-asphalt: #1f262e;
+  --color-asphalt-2: #2a333d;
+  --color-amber: #f5b800;
+  --color-amber-dark: #d99f00;
+  --color-steel: #eef1f4;
 
   --font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;

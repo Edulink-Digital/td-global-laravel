@@ -1,0 +1,120 @@
+/*
+ * Theme 2, "Haulage" (App\Support\Theme). A corporate trucking look: asphalt chrome, road-line amber for actions,
+ * Barlow (a typeface drawn from highway signs) for everything, small 2px corners. Only applies inside body.theme-haul,
+ * so the original theme is untouched. Pages the theme does not redraw are recoloured through the tokens below.
+ *
+ * Contrast checked: ink #222a33 on white 14.6:1; muted #56606b on white 6.2:1, on steel 5.6:1; asphalt text on amber
+ * 8.9:1; white on asphalt 15:1; amber on asphalt 8.9:1; links and focus are asphalt (15:1 on white).
+ */
+.theme-haul {
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  --color-asphalt: #1f262e;
+  --color-asphalt-2: #2a333d;
+  --color-amber: #f5b800;
+  --color-amber-dark: #d99f00;
+  --color-steel: #eef1f4;
+
+  /* Remap the original tokens so every page the theme does not redraw follows it. No blue anywhere: what was the
+     logo blue (links, focus, selected controls, progress, step numbers, dark panels) becomes asphalt; amber carries
+     the accent. */
+  --color-brand: #1f262e;
+  --color-brand-dark: #171d23;
+  --color-gold: #f5b800;
+  --color-navy-950: #171d23;
+  --color-navy-900: #1f262e;
+  --color-navy-800: #2a333d;
+  --color-navy-700: #3a4550;
+  --color-ivory: #ffffff;
+  --color-sand: #eef1f4;
+  --color-ink: #222a33;
+  --color-muted: #56606b;
+  --color-line: #dde2e7;
+  --color-control: #8a929b;
+  --color-line-dark: #4a5561;
+  --color-control-dark: #8f99a3;
+  --color-on-dark: #e9edf1;
+  --color-on-dark-muted: #c9d0d7;
+  --color-link: #1f262e;
+  --color-action: #1f262e;
+  --color-action-hover: #3a4550;
+  --color-on-gold: #1f262e;
+  --focus: #1f262e;
+  --shadow-lift: 0 16px 32px -16px rgb(31 38 46 / 0.35);
+  --radius-card: 2px;
+  --radius-tile: 2px;
+  --radius-control: 2px;
+
+  font-family: var(--font-sans);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.theme-haul :is(h1, h2, h3, .font-display) {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+/* Section heading: the title with a short amber road line under it. */
+.haul-rule {
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  background: var(--color-amber);
+}
+
+/* Diagonal cut used on the amber quote block in the nav and on the hero cards. */
+.haul-cut {
+  clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Route board: the road from the port to Gelephu drawn as a dashed centre line between stops. */
+.haul-road {
+  background-image: linear-gradient(90deg, var(--color-amber) 60%, transparent 0);
+  background-size: 22px 4px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Hero slider: slides stack; the active one fades in and its photo eases out of a slight zoom. */
+.haul-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 900ms ease, visibility 0s linear 900ms;
+}
+.haul-slide[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 900ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .haul-slide img { transform: scale(1.08); transition: transform 7s ease-out; }
+  .haul-slide[data-active] img { transform: scale(1); }
+  .haul-slide[data-active] .haul-rise { animation: haul-rise 800ms cubic-bezier(0.25, 1, 0.5, 1) both; }
+  .haul-slide[data-active] .haul-rise:nth-child(2) { animation-delay: 120ms; }
+  .haul-slide[data-active] .haul-rise:nth-child(3) { animation-delay: 240ms; }
+}
+@keyframes haul-rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Service tiles: the icon block slides up a little and the photo darkens on hover. */
+.haul-tile img { transition: transform 600ms cubic-bezier(0.25, 1, 0.5, 1); }
+.haul-tile:hover img, .haul-tile:focus-within img { transform: scale(1.05); }
+
+/* Focus on dark sections stays amber (the original sets gold there; this keeps it after the remap above). */
+.theme-haul .on-dark { --focus: var(--color-amber); }
+
+/* No underlined links anywhere in theme 2, including the original pages' underline and hover:underline classes.
+   Links in running text stand out by weight and darken on hover instead. */
+.theme-haul a, .theme-haul a:hover, .theme-haul a:focus-visible { text-decoration: none !important; }
+.theme-haul main :is(p, li, dd, td) a:not([class*="bg-"]) { font-weight: 600; }
+.theme-haul main :is(p, li, dd, td) a:not([class*="bg-"]):hover { color: var(--color-navy-700); }
+
+/* Selected choices (radio cards, toggles, checkboxes): amber, not blue. */
+.theme-haul { accent-color: var(--color-amber); }
+.theme-haul :is(label, li):has(> input:checked, input[type="radio"]:checked) { border-color: var(--color-asphalt); }
+.theme-haul :is(input, select, textarea):focus { border-color: var(--color-asphalt); }
+
+/* The original's hover glow on cards was tinted blue. */
+.theme-haul .spot-card::after { background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 50%), rgb(245 184 0 / 0.12), transparent 70%); }
+.theme-haul .dot-map-light { --dot: rgb(31 38 46 / 0.12); }
