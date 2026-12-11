@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ApplyTheme;
 use App\Http\Middleware\CloudflareClientIp;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureStaff;
@@ -22,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [JsxWhitespace::class, SecurityHeaders::class]);
         // Behind Cloudflare: use the visitor's real address, but only when the request truly comes from Cloudflare.
         $middleware->prepend(CloudflareClientIp::class);
+        // Public-site theme (App\Support\Theme). Its preview cookie holds only a theme name, so it is left unencrypted.
+        $middleware->append(ApplyTheme::class);
+        $middleware->encryptCookies(except: [\App\Support\Theme::COOKIE]);
         $middleware->alias(['staff' => EnsureStaff::class, 'admin' => EnsureAdmin::class]);
         // Telegram calls the webhook; it proves itself with a secret header instead of a CSRF token.
         $middleware->validateCsrfTokens(except: ['api/telegram/webhook']);

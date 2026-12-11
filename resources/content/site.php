@@ -4,6 +4,8 @@
 
 return [
     'site' => [
+        // Public-site theme (App\Support\Theme::THEMES). Chosen in the admin panel.
+        'theme' => 'haul',
         'name' => 'TD Global Clearing & Logistics Pte. Ltd.',
         'shortName' => 'TD Global Clearing & Logistics Pte. Ltd.',
         'legal' => [

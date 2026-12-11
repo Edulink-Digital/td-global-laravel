@@ -49,8 +49,37 @@ class Ui
 
     private const PHOTO_FRAME = 'group relative overflow-hidden rounded-card spot';
 
+    /* Theme 2 (Haulage): square-ish amber buttons in the condensed display face, flat white cards with an amber edge on hover. */
+    private const HAUL_BUTTON_BASE = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-7 py-3 font-display text-lg font-semibold '
+        .'transition-[background-color,color,border-color] duration-(--duration-hover) ease-out-quart '
+        .'disabled:cursor-not-allowed disabled:opacity-60';
+
+    private const HAUL_BUTTON_VARIANTS = [
+        'gold' => 'bg-amber text-asphalt hover:bg-white',
+        'primary' => 'bg-amber text-asphalt hover:bg-asphalt hover:text-white',
+        'outline' => 'border-2 border-asphalt text-asphalt hover:bg-asphalt hover:text-white',
+        'outline-light' => 'border-2 border-white text-white hover:bg-white hover:text-asphalt',
+        'ghost' => 'text-asphalt hover:text-navy-700',
+    ];
+
+    private const HAUL = [
+        'card' => 'rounded-card bg-white',
+        'cardLink' => 'group relative border-b-4 border-b-transparent transition-[border-color] duration-(--duration-enter) ease-out-quart hover:border-b-amber focus-within:border-b-amber',
+        'panel' => 'on-dark rounded-card bg-asphalt p-6 text-white sm:p-8',
+        'photoFrame' => 'group relative overflow-hidden rounded-card',
+    ];
+
     public static function class(string $name, string $variant = 'primary'): string
     {
+        if (Theme::current() === 'haul') {
+            if ($name === 'button') {
+                return self::HAUL_BUTTON_BASE.' '.(self::HAUL_BUTTON_VARIANTS[$variant] ?? self::HAUL_BUTTON_VARIANTS['primary']);
+            }
+            if (isset(self::HAUL[$name])) {
+                return self::HAUL[$name];
+            }
+        }
+
         return match ($name) {
             'button' => self::BUTTON_BASE.' '.(self::BUTTON_VARIANTS[$variant] ?? self::BUTTON_VARIANTS['primary']),
             'chip' => self::CHIP_BASE.' '.(self::CHIP_VARIANTS[$variant] ?? self::CHIP_VARIANTS['off']),
