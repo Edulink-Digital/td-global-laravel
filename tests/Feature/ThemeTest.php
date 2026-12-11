@@ -62,4 +62,17 @@ class ThemeTest extends TestCase
         $this->actingAs($this->staff())->get('/staff')->assertOk()->assertDontSee('theme-haul');
         $this->actingAs($this->staff())->get('/staff/shipments/'.$s->tracking_number)->assertOk()->assertDontSee('theme-haul');
     }
+
+    public function test_turnstile_is_on_the_theme_two_forms_when_keys_are_set(): void
+    {
+        // Cloudflare's published always-pass test keys.
+        config(['td.turnstile.site_key' => '1x00000000000000000000AA', 'td.turnstile.secret_key' => '1x0000000000000000000000000000000AA']);
+
+        foreach (['/', '/contact', '/quote'] as $url) {
+            $this->get($url)->assertOk()->assertSee('theme-haul')
+                ->assertSee('challenges.cloudflare.com/turnstile/v0/api.js', false)
+                ->assertSee('data-turnstile', false)
+                ->assertSee('1x00000000000000000000AA', false);
+        }
+    }
 }
