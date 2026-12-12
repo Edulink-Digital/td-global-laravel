@@ -7,10 +7,10 @@
 --}}
 @php
     $whatsapp = whatsapp_url(site('contact.whatsapp'));
-    $button = 'inline-flex size-12 items-center justify-center rounded-control shadow-lift ring-2 ring-asphalt '
+    $button = 'inline-flex size-12 items-center justify-center rounded-control shadow-lift '
         .'transition-[transform,background-color] duration-(--duration-hover) ease-out-quart '
         .'hover:-translate-y-0.5 focus-visible:-translate-y-0.5 active:translate-y-0 '
-        .'focus-visible:outline-gold focus-visible:outline-offset-4 ';
+        .'focus-visible:outline-gold focus-visible:outline-offset-4 focus-visible:ring-4 focus-visible:ring-asphalt';
 @endphp
 <nav aria-label="Quick contact" class="fixed right-4 bottom-4 z-30 print:hidden sm:right-6 sm:bottom-6">
     <ul class="flex flex-col gap-3">
