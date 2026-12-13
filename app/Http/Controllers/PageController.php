@@ -38,6 +38,10 @@ class PageController extends Controller
         $plan = $request->query('plan');
         $selected = collect(\App\Support\Rates::packages())->firstWhere('name', $plan)['name'] ?? null;
 
+        // From the transport estimate: rebuilt from known names, so nothing typed into the address is shown.
+        [$load, $from, $to, $kg] = array_map(fn ($k) => is_string($v = $request->query($k)) ? $v : '', ['load', 'from', 'to', 'kg']);
+        $selected ??= \App\Support\Transport::planLabel($load, $from, $to, (float) $kg);
+
         return view('pages.quote', ['selected' => $selected]);
     }
 }

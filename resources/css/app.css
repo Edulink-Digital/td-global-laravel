@@ -341,3 +341,20 @@
 }
 
 .dot-map-light { --dot: rgb(56 83 164 / 0.16); }
+
+/* Dropdowns: the browser's thin arrow is replaced by a solid chip with a chevron, one look for every single-choice
+   select. Unlayered on purpose, so the right-hand room beats the padding utilities on each field. */
+select:not([multiple], [size]) {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 3.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233853a4'/%3E%3Cpath d='m10 13.5 6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.375rem center;
+  background-size: 2rem;
+}
+
+/* High-contrast mode drops background images, so hand the arrow back to the system. */
+@media (forced-colors: active) {
+  select:not([multiple], [size]) { appearance: auto; padding-right: 0.75rem; }
+}

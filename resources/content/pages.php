@@ -32,8 +32,8 @@ return [
     'calculator' => [
         'metaTitle' => 'Container Clearing Cost Calculator',
         'metaDescription' => 'Estimate the full-package cost of a 20 ft or 40 ft container from Kolkata to Gelephu, including customs clearance and transport.',
-        'title' => 'Container cost calculator',
-        'intro' => 'Choose a container size and enter the cargo weight. Your estimate updates as you go.',
+        'title' => 'Cost calculator',
+        'intro' => 'A rough cost for transport and small bags, or for a full container from Kolkata.',
     ],
     'contact' => [
         'metaTitle' => 'Contact a Clearing Agent in Gelephu Mindfulness City',

@@ -94,6 +94,7 @@ class ButtonsAndForms extends ContentPage
                 ]),
                 Tab::make('Calculator')->icon('heroicon-o-calculator')->schema([
                     Section::make('Cost calculator')->columns(2)->schema($this->group('calculatorForm', [
+                        'title' => 'Heading', 'intro' => 'Text under the heading',
                         'sizeLegend' => 'Container size: title',
                         'weightLabel' => 'Weight: label', 'weightHint' => 'Weight: help text', 'weightError' => 'Weight: error message',
                         'nightsLabel' => 'Detention nights: label', 'nightsHint' => 'Detention nights: help text', 'nightsError' => 'Detention nights: error message',
@@ -102,6 +103,15 @@ class ButtonsAndForms extends ContentPage
                         'overResult' => 'Result box: weight above the rates', 'badResult' => 'Result box: when the numbers are not valid',
                         'disclaimer' => 'Result box: small print', 'includedLink' => 'Result box: link to what is included',
                     ], ['nightsHint', 'disclaimer'], ['nightsHint' => 'Use {rate} for the detention charge per night.'])),
+                ]),
+                Tab::make('Transport estimate')->icon('heroicon-o-truck')->schema([
+                    Section::make('Transport and small bags estimate')->columns(2)->schema($this->group('transportForm', [
+                        'title' => 'Heading', 'intro' => 'Text under the heading', 'loadLegend' => 'Load type: title',
+                        'fromLabel' => 'From: label', 'toLabel' => 'To: label', 'bhutanGroup' => 'List group: Bhutan', 'indiaGroup' => 'List group: India',
+                        'choose' => 'List: before a choice', 'weightLabel' => 'Weight: label', 'weightError' => 'Weight: error message',
+                        'estimateTitle' => 'Result box: title', 'prompt' => 'Result box: before a choice', 'contactResult' => 'Result box: no figure for this trip',
+                        'distance' => 'Result box: distance', 'border' => 'Result box: border note', 'disclaimer' => 'Result box: small print', 'button' => 'Result box: button',
+                    ])),
                 ]),
                 Tab::make('Hidden text')->icon('heroicon-o-eye-slash')->schema([
                     Section::make('Read aloud by screen readers, or shown as a hint')->description('Visitors who use a screen reader hear these. The search box example text is shown on screen.')->columns(2)->schema($this->group('a11y', [

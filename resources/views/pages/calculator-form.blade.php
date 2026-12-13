@@ -36,7 +36,7 @@
     </form>
 
     <div class="self-start lg:sticky lg:top-28 {{ ui('panel') }}">
-        <h2 class="font-display text-2xl font-semibold">{{ label('calculatorForm.estimateTitle') }}</h2>
+        <h3 class="font-display text-2xl font-semibold">{{ label('calculatorForm.estimateTitle') }}</h3>
         <output for="calc-weight calc-nights" aria-live="polite" class="mt-4 block">
             <span data-result-ok>
                 <span data-total class="block font-display text-4xl font-semibold sm:text-5xl">{{ $nu($initial['total']) }}</span>
