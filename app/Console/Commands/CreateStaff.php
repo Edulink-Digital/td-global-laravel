@@ -13,7 +13,7 @@ use Illuminate\Console\Command;
  */
 class CreateStaff extends Command
 {
-    protected $signature = 'staff:create {username} {name} {--admin : Make a super admin} {--password= : Temporary password (asked for if left out)}';
+    protected $signature = 'staff:create {username} {name} {--admin : Make a super admin} {--email= : A super admin\'s real address, for "Forgot password"} {--password= : Temporary password (asked for if left out)}';
 
     protected $description = 'Create a staff account (use --admin for a super admin)';
 
@@ -32,6 +32,15 @@ class CreateStaff extends Command
 
             return self::FAILURE;
         }
+        $email = mb_strtolower(trim((string) $this->option('email')));
+        if ($email !== '') {
+            StaffAccounts::checkEmail($email, $errors);
+            if ($errors) {
+                $this->error($errors['email']);
+
+                return self::FAILURE;
+            }
+        }
         $password = $this->option('password') ?: $this->secret('Temporary password (at least '.StaffAccounts::MIN_PASSWORD_LENGTH.' characters)');
         StaffAccounts::checkNewPassword((string) $password, $errors, 'password', $username);
         if ($errors) {
@@ -40,7 +49,7 @@ class CreateStaff extends Command
             return self::FAILURE;
         }
         User::create([
-            'name' => $this->argument('name'), 'username' => $username, 'email' => StaffAccounts::usernameToEmail($username),
+            'name' => $this->argument('name'), 'username' => $username, 'email' => $email ?: StaffAccounts::usernameToEmail($username),
             'password' => $password, 'role' => $this->option('admin') ? 'admin' : 'staff', 'active' => true, 'must_change_password' => true,
         ]);
         $this->info("Created {$username} ".($this->option('admin') ? '(super admin)' : '(staff)').'. They choose their own password at first sign-in.');

@@ -17,6 +17,27 @@ class PasswordController extends Controller
         return view('staff.password', ['state' => form_state('password'), 'user' => auth()->user()]);
     }
 
+    /** A super admin's address for "Forgot password". The current password is asked for, so an unattended screen can't take the account. */
+    public function email(Request $request)
+    {
+        $user = $request->user();
+        abort_unless($user->isAdmin(), 403);
+        $email = mb_strtolower(trim((string) $request->input('email', '')));
+        $errors = [];
+        StaffAccounts::checkEmail($email, $errors, $user->id);
+        if (! Hash::check((string) $request->input('current', ''), $user->password)) {
+            $errors['current'] = 'That is not your current password.';
+        }
+        $state = $errors
+            ? new FormState('error', 'Please check the highlighted fields.', $errors, ['email' => $email])
+            : new FormState('success', 'Saved. "Forgot password" will send the link to this address.', [], ['email' => $email]);
+        if (! $errors) {
+            $user->forceFill(['email' => $email])->save();
+        }
+
+        return $this->formResponse($request, 'recovery', 'staff.recovery-form', $state);
+    }
+
     public function update(Request $request)
     {
         $user = $request->user();

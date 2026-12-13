@@ -47,11 +47,16 @@ Route::get('/media/{path}', [MediaController::class, 'show'])->where('path', 'up
 Route::prefix('staff')->group(function () {
     Route::get('login', [Staff\LoginController::class, 'show'])->name('login');
     Route::post('login', [Staff\LoginController::class, 'login'])->name('staff.login');
+    Route::get('forgot', [Staff\PasswordResetController::class, 'request'])->name('staff.forgot');
+    Route::post('forgot', [Staff\PasswordResetController::class, 'send']);
+    Route::get('reset/{token}', [Staff\PasswordResetController::class, 'edit'])->name('staff.reset');
+    Route::post('reset', [Staff\PasswordResetController::class, 'update']);
 
     Route::middleware('staff')->group(function () {
         Route::post('logout', [Staff\LoginController::class, 'logout'])->name('staff.logout');
         Route::get('password', [Staff\PasswordController::class, 'show'])->name('staff.password');
         Route::post('password', [Staff\PasswordController::class, 'update']);
+        Route::post('recovery-email', [Staff\PasswordController::class, 'email'])->name('staff.recovery-email');
 
         Route::get('/', [Staff\DashboardController::class, 'index'])->name('staff.dashboard');
         Route::get('go', [Staff\DashboardController::class, 'go'])->name('staff.go');

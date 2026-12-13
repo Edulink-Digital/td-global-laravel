@@ -6,6 +6,7 @@ use Filament\Auth\Pages\Login as BaseLogin;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Component;
+use Illuminate\Support\HtmlString;
 
 /** Admin sign-in with the same username (or email) and password as the staff area. No "remember me". */
 class Login extends BaseLogin
@@ -18,6 +19,11 @@ class Login extends BaseLogin
             ->autocomplete('username')
             ->autofocus()
             ->extraInputAttributes(['tabindex' => 1]);
+    }
+
+    protected function getPasswordFormComponent(): Component
+    {
+        return parent::getPasswordFormComponent()->hint(new HtmlString('<a href="/staff/forgot" class="underline">Forgot password?</a>'));
     }
 
     protected function getRememberFormComponent(): Component

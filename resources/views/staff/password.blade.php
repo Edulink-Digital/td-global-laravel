@@ -17,5 +17,10 @@
         <div class="max-w-xl rounded-card border border-line bg-surface p-6">
             @include('staff.password-form', ['state' => $state])
         </div>
+        @if ($user->isAdmin())
+            <div class="mt-6 max-w-xl rounded-card border border-line bg-surface p-6">
+                @include('staff.recovery-form', ['state' => form_state('recovery')])
+            </div>
+        @endif
     @endif
 @endsection

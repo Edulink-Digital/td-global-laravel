@@ -74,7 +74,10 @@ If a deploy fails with "Connection closed" or "reset by peer", wait 15–30 minu
 ## Forgotten password
 
 - **Staff member:** a super admin opens **Staff → Team** and uses *New temporary password* next to their name.
-- **Super admin (nobody else can sign in):** over SSH on the hosting account:
+- **Super admin:** **Forgot password?** on either sign-in page emails a one-hour link. It needs mail set up (step 6) and the
+  admin's real address: saved under **Staff → Change password → Email for password reset**, or given with
+  `staff:create ... --admin --email=name@gmail.com`.
+- **Super admin without that email, or mail not working:** over SSH on the hosting account:
 
   ```bash
   cd ~/td-global
