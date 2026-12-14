@@ -2,6 +2,9 @@
 
 @section('content')
 
+        @if (session('quick'))
+            <p role="status" tabindex="-1" class="mb-6 rounded-tile border p-4 font-semibold {{ session('quick')['ok'] ? 'border-success bg-success/10 text-navy-900' : 'border-error bg-error/10 text-navy-900' }}">{{ session('quick')['message'] }}</p>
+        @endif
         {{-- Registering is occasional, the list is daily: the form folds away (and opens by itself after a submit, to show the result). --}}
         <details id="register-client" @if ($state->status !== 'idle' || $total === 0) open @endif class="rounded-card border border-line bg-surface p-5">
             <summary class="min-h-11 cursor-pointer py-2 font-display text-xl font-semibold text-navy-900">Register a new client</summary>

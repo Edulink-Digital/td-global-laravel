@@ -66,6 +66,19 @@ class ClientController extends Controller
         ]);
     }
 
+    /** Super admins only: remove a client who has no shipments left (their shipments must be deleted first). */
+    public function destroy(Client $client)
+    {
+        $count = Shipment::where('client_id', $client->id)->count();
+        if ($count > 0) {
+            return redirect("/staff/clients/{$client->id}?tab=details")->with('quick', ['ok' => false, 'message' => "{$client->full_name} still has {$count} ".($count === 1 ? 'shipment' : 'shipments').'. Delete '.($count === 1 ? 'it' : 'them').' first, then remove the client.']);
+        }
+        $name = $client->company ?: $client->full_name;
+        $client->delete();   // Telegram link codes go with it; past message log rows are kept without the client
+
+        return redirect('/staff/clients')->with('quick', ['ok' => true, 'message' => "{$name} is removed from your clients."]);
+    }
+
     /** Staff register a client on their behalf (e.g. after a phone call). */
     public function store(Request $request, Mailer $mailer)
     {

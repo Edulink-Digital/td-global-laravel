@@ -142,6 +142,17 @@ class ShipmentController extends Controller
         ]);
     }
 
+    /** Super admins only: delete a shipment for good, with its timeline and message log. Its tracking number stops working. */
+    public function destroy(string $tracking)
+    {
+        $shipment = Shipment::where('tracking_number', TrackingNumber::normalize($tracking))->first();
+        abort_if(! $shipment, 404);
+        $number = $shipment->tracking_number;
+        $shipment->delete();   // timeline events and message log go with it (cascade)
+
+        return redirect('/staff')->with('quick', ['ok' => true, 'message' => "Shipment {$number} is deleted. Its tracking number no longer works."]);
+    }
+
     /** Change who is looking after a shipment (or clear it). */
     public function assign(Request $request, string $tracking)
     {

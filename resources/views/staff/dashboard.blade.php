@@ -12,6 +12,9 @@
 
 @section('content')
     @if (! $hasAny)
+        @if (session('quick'))
+            <p role="status" tabindex="-1" class="mx-auto mb-6 max-w-xl rounded-tile border p-4 font-semibold {{ session('quick')['ok'] ? 'border-success bg-success/10 text-navy-900' : 'border-error bg-error/10 text-navy-900' }}">{{ session('quick')['message'] }}</p>
+        @endif
         <div class="mx-auto max-w-xl rounded-card border border-dashed border-line bg-surface px-6 py-12 text-center">
             <x-lucide name="package-plus" class="mx-auto size-10 text-navy-900" />
             <p class="mt-4 font-display text-2xl font-semibold text-navy-900">No shipments yet</p>

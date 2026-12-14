@@ -158,6 +158,19 @@
                     <x-notification-log :rows="$log" />
                 </div>
             </section>
+
+            @if (auth()->user()->isAdmin())
+                {{-- Super admins only: delete for good, with its timeline and messages. --}}
+                <section aria-labelledby="delete-heading" class="rounded-card border border-error/40 bg-surface p-6">
+                    <h2 id="delete-heading" class="font-display text-xl font-semibold text-navy-900">Delete shipment</h2>
+                    <p class="mt-1 text-sm text-muted">Removes it with its timeline and message history. The client's tracking number stops working. This can't be undone.</p>
+                    <form method="post" action="/staff/shipments/{{ $s->tracking_number }}" data-confirm="Delete shipment {{ $s->tracking_number }}{{ $s->client ? ' for '.($s->client->company ?: $s->client->full_name) : '' }} for good? Its timeline and messages are deleted and the tracking number stops working. This can't be undone." class="mt-4">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="inline-flex min-h-11 items-center rounded-control border-2 border-error px-5 font-semibold text-error hover:bg-error hover:text-white">Delete shipment</button>
+                    </form>
+                </section>
+            @endif
         </div>
     </div>
 @endsection

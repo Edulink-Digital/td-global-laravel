@@ -11,6 +11,9 @@
 
 @section('content')
     <div class="grid gap-6">
+        @if (session('quick'))
+            <p role="status" tabindex="-1" class="rounded-tile border p-4 font-semibold {{ session('quick')['ok'] ? 'border-success bg-success/10 text-navy-900' : 'border-error bg-error/10 text-navy-900' }}">{{ session('quick')['message'] }}</p>
+        @endif
         {{-- Who this is, at a glance. --}}
         <div class="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-card border border-line bg-surface px-6 py-5">
             <div class="min-w-0">
@@ -104,6 +107,23 @@
                     @endif
                 </dl>
             </section>
+            @if (auth()->user()->isAdmin())
+                {{-- Super admins only. A client with shipments can't be removed: their shipments are deleted first, one by one. --}}
+                <section aria-labelledby="remove-heading" class="max-w-2xl rounded-card border border-error/40 bg-surface p-6">
+                    <h2 id="remove-heading" class="font-display text-xl font-semibold text-navy-900">Remove this client</h2>
+                    @if ($requestCount > 0)
+                        <p class="mt-2">{{ $client->full_name }} has {{ $requestCount }} {{ $requestCount === 1 ? 'shipment' : 'shipments' }}. Delete {{ $requestCount === 1 ? 'it' : 'them' }} first (open each one and use Delete shipment), then you can remove the client.</p>
+                        <p class="mt-4"><a href="/staff/clients/{{ $client->id }}?tab=requests" class="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-2">See their shipments</a></p>
+                    @else
+                        <p class="mt-2">Removes {{ $client->full_name }} and their details for good. This can't be undone.</p>
+                        <form method="post" action="/staff/clients/{{ $client->id }}" data-confirm="Remove {{ $client->company ?: $client->full_name }} for good? Their name, email and phone are deleted. This can't be undone." class="mt-4">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="inline-flex min-h-11 items-center rounded-control border-2 border-error px-5 font-semibold text-error hover:bg-error hover:text-white">Remove client</button>
+                        </form>
+                    @endif
+                </section>
+            @endif
         @endif
     </div>
 @endsection

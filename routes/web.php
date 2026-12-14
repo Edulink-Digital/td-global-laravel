@@ -82,6 +82,8 @@ Route::prefix('staff')->group(function () {
             Route::post('team/{user}/password', [Staff\TeamController::class, 'resetPassword'])->name('staff.team.password');
             Route::post('team/{user}/active', [Staff\TeamController::class, 'setActive'])->name('staff.team.active');
             Route::post('team/{user}/email', [Staff\TeamController::class, 'setEmail'])->name('staff.team.email');
+            Route::delete('shipments/{tracking}', [Staff\ShipmentController::class, 'destroy'])->name('staff.shipments.destroy');
+            Route::delete('clients/{client}', [Staff\ClientController::class, 'destroy'])->whereNumber('client')->name('staff.clients.destroy');
             Route::get('telegram', [Staff\TelegramController::class, 'index'])->name('staff.telegram');
             Route::post('telegram/connect', [Staff\TelegramController::class, 'connect'])->name('staff.telegram.connect');
         });
