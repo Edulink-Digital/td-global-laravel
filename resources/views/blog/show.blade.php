@@ -26,23 +26,8 @@
                 <x-photo :name="$article['image']" sizes="(min-width: 768px) 720px, 100vw" :priority="true" />
             </div>
             <p class="mt-10 text-xl text-ink">{{ $article['excerpt'] }}</p>
-            @foreach ($article['body'] as $block)
-                <section class="mt-8">
-                    @if (! empty($block['heading']))
-                        <h2 class="font-display text-2xl font-semibold text-navy-900">{{ $block['heading'] }}</h2>
-                    @endif
-                    @foreach ($block['paragraphs'] as $para)
-                        <p class="mt-4 text-lg">{{ link_text($para) }}</p>
-                    @endforeach
-                    @if (! empty($block['list']))
-                        <ul class="mt-4 list-disc space-y-2 pl-6 text-lg marker:text-brand">
-                            @foreach ($block['list'] as $li)
-                                <li>{{ link_text($li) }}</li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </section>
-            @endforeach
+            {{-- Cleaned HTML: from the rich editor (images, links, tables, videos) or the older sections. --}}
+            <div class="rich-content mt-8 text-lg">{{ \App\Support\ArticleBody::html($article) }}</div>
             <div class="mt-12 rounded-card bg-sand p-6">
                 <p class="font-display text-xl font-semibold text-navy-900">{{ page_text('blog.ctaTitle') }}</p>
                 <p class="mt-2 text-muted">{{ page_text('blog.ctaText') }}</p>

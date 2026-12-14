@@ -5,8 +5,10 @@ namespace App\Filament\Pages;
 use App\Filament\Support\ContentPage;
 use App\Filament\Support\Fields;
 use Filament\Forms\Components\DatePicker;
+use App\Filament\Support\VideoBlock;
+use App\Support\ArticleBody;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 
@@ -36,14 +38,16 @@ class ArticlesPage extends ContentPage
     protected function toForm(array $state): array
     {
         // Articles written before the switch existed are live, so they open as Published.
-        $list = array_map(fn ($a) => $a + ['published' => true], $state['articles']);
+        // Older articles are stored as sections; the editor opens them as one document.
+        $list = array_map(fn ($a) => ['content' => filled($a['content'] ?? null) ? $a['content'] : ArticleBody::fromSections($a['body'] ?? [], '/blog/'.($a['slug'] ?? ''))] + $a + ['published' => true], $state['articles']);
 
         return ['articles' => ['list' => $list]];
     }
 
     protected function fromForm(array $state): array
     {
-        return ['articles' => $state['articles']['list'] ?? []];
+        // The editor's document replaces the old sections.
+        return ['articles' => array_values(array_map(fn ($a) => ['body' => []] + $a, $state['articles']['list'] ?? []))];
     }
 
     protected function fields(): array
@@ -68,15 +72,24 @@ class ArticlesPage extends ContentPage
                         Fields::photo('image', 'Cover photo')->columnSpanFull(),
                         Fields::area('excerpt', 'Short summary', 'Shown on the blog list and in search results.', 2)->required()->columnSpanFull(),
                     ]),
-                    Section::make('The article')->description('Build it from sections. A section can have a heading, paragraphs and a bullet list.')->schema([
-                        Repeater::make('body')->hiddenLabel()->reorderable()->collapsible()->addActionLabel('Add a section')
-                            ->itemLabel(fn (array $state) => filled($state['heading'] ?? null) ? $state['heading'] : 'Section')
-                            ->schema([
-                                Fields::text('heading', 'Heading', 'Optional. Leave empty for an opening section.'),
-                                Repeater::make('paragraphs')->label('Paragraphs')->simple(Fields::area('text', 'Paragraph', null, 4)->required())->addActionLabel('Add a paragraph')->reorderable(),
-                                Repeater::make('list')->label('Bullet list (optional)')->simple(TextInput::make('text')->required()->maxLength(500))->addActionLabel('Add a bullet')->reorderable(),
-                            ]),
-                    ]),
+                    Section::make('The article')
+                        ->description('Write it like a document. Use the toolbar for headings, bold, links, lists, quotes and tables. The picture button adds a photo from your computer, and the + button adds a YouTube or Vimeo video.')
+                        ->schema([
+                            RichEditor::make('content')->hiddenLabel()->required()
+                                ->toolbarButtons([
+                                    ['bold', 'italic', 'underline', 'strike', 'link'],
+                                    ['h2', 'h3', 'lead'],
+                                    ['bulletList', 'orderedList', 'blockquote', 'horizontalRule'],
+                                    ['alignStart', 'alignCenter', 'alignEnd'],
+                                    ['attachFiles', 'customBlocks', 'table'],
+                                    ['undo', 'redo'],
+                                ])
+                                ->fileAttachmentsDisk('media')->fileAttachmentsDirectory('uploads')->fileAttachmentsVisibility('public')
+                                ->fileAttachmentsAcceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])->fileAttachmentsMaxSize(5120)
+                                ->resizableImages()
+                                ->customBlocks([VideoBlock::class])
+                                ->extraInputAttributes(['style' => 'min-height: 24rem']),
+                        ]),
                 ]),
         ];
     }

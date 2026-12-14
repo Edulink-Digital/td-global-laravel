@@ -145,9 +145,15 @@ class AdminPanelTest extends TestCase
         $this->actingAs($this->admin());
         $page = Livewire::test(ArticlesPage::class);
         $data = $page->get('data');
-        $data['articles']['list'][] = ['title' => 'A fresh article', 'slug' => 'a-fresh-article', 'category' => 'News', 'excerpt' => 'Short.', 'date' => '2026-10-01', 'author' => 'Tashi', 'image' => 'svcDocs', 'published' => true, 'body' => [['heading' => 'Hello', 'paragraphs' => [['text' => 'First paragraph.']], 'list' => []]]];
+        $data['articles']['list'][] = ['title' => 'A fresh article', 'slug' => 'a-fresh-article', 'category' => 'News', 'excerpt' => 'Short.', 'date' => '2026-10-01', 'author' => 'Tashi', 'image' => 'svcDocs', 'published' => true,
+            'content' => '<h2>Hello</h2><p>First paragraph with <a href="/track">a link</a>.</p><img src="/media/uploads/pic.jpg" alt="Our yard"><script>alert(1)</script><p onclick="alert(2)">Safe text</p>'
+                .'<div data-type="customBlock" data-config="{&quot;url&quot;:&quot;https://youtu.be/dQw4w9WgXcQ&quot;,&quot;caption&quot;:&quot;Our yard&quot;}" data-id="video"></div>'];
         $page->set('data', $data)->call('save')->assertHasNoFormErrors();
-        $this->get('/blog/a-fresh-article')->assertOk()->assertSee('A fresh article')->assertSee('First paragraph.');
+        $this->get('/blog/a-fresh-article')->assertOk()->assertSee('A fresh article')->assertSee('First paragraph with')
+            ->assertSee('<h2>Hello</h2>', false)->assertSee('href="/track"', false)->assertSee('src="/media/uploads/pic.jpg"', false)
+            ->assertSee('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', false)->assertSee('Safe text')
+            ->assertDontSee('<script>alert(1)', false)->assertDontSee('onclick', false);
+        $this->assertSame('/blog/a-fresh-article', \App\Support\SearchIndex::search('first paragraph with a link')[0]['href'] ?? null, 'the article text is searchable');
         $this->get('/blog')->assertSee('A fresh article');
     }
 

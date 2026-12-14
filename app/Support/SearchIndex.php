@@ -30,7 +30,7 @@ class SearchIndex
             'title' => $a['title'],
             'href' => "/blog/{$a['slug']}",
             'description' => $a['excerpt'],
-            'text' => implode(' ', array_merge(...array_map(fn ($b) => array_merge([$b['heading'] ?? ''], $b['paragraphs'], $b['list'] ?? []), $a['body']))),
+            'text' => ArticleBody::text($a),
         ], Content::articles());
 
         return array_merge($pages, $services, $articles);

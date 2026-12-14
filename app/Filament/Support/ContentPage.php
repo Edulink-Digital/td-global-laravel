@@ -83,6 +83,15 @@ abstract class ContentPage extends Page
                 ->footer([
                     Actions::make([
                         Action::make('save')->label('Save changes')->submit('save')->keyBindings(['mod+s']),
+                        // Throws away everything not yet saved (edits, new articles or items, deletions) and shows the saved page again.
+                        Action::make('cancel')->label('Cancel')->color('gray')
+                            ->requiresConfirmation()
+                            ->modalIcon('heroicon-o-arrow-uturn-left')
+                            ->modalHeading('Cancel your changes?')
+                            ->modalDescription('Everything you changed since the last save is undone, including anything you added or deleted. The website stays as it is.')
+                            ->modalSubmitActionLabel('Yes, cancel changes')
+                            ->modalCancelActionLabel('Keep editing')
+                            ->action(fn () => $this->cancelChanges()),
                     ])->alignment(Alignment::Start)->sticky()->key('form-actions'),
                 ]),
         ]);
@@ -108,6 +117,14 @@ abstract class ContentPage extends Page
         Content::flush();
 
         Notification::make()->title('Saved. The website now shows your changes.')->success()->send();
+    }
+
+    /** Throw away unsaved edits: the form shows what is saved (and live) again. Nothing is stored. */
+    public function cancelChanges(): void
+    {
+        Content::flush();
+        $this->form->fill($this->loadState());
+        Notification::make()->title('Changes cancelled. This page shows what is saved on the website.')->success()->send();
     }
 
     /** Forget every edit made on this page and show the text that shipped with the site. */

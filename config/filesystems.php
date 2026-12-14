@@ -38,6 +38,17 @@ return [
             'report' => false,
         ],
 
+        // Same folder as "public", but its links point at /media (the route that serves admin uploads), because shared
+        // hosting has no public/storage link. Used for images added inside the article editor.
+        'media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/media',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
