@@ -43,6 +43,7 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([])
             ->userMenuItems([
                 Action::make('staff')->label('Staff area')->icon('heroicon-o-truck')->url('/staff'),
+                Action::make('team')->label('Staff accounts')->icon('heroicon-o-users')->url('/staff/team'),
                 Action::make('site')->label('View website')->icon('heroicon-o-globe-alt')->url('/')->openUrlInNewTab(),
             ])
             ->middleware([

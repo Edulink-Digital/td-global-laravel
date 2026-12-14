@@ -215,7 +215,7 @@
     <h2>If something goes wrong</h2>
     <dl>
         <dt>"Forbidden" or I cannot sign in</dt>
-        <dd>Your account is not a super admin, or it has been switched off. Ask a super admin to check it under <em>Team</em> in the staff area. Wrong password: the sign-in page does not say which part was wrong, on purpose.</dd>
+        <dd>Your account is not a super admin, or it has been made inactive. Ask a super admin to check it under <em>Team</em> in the staff area. Wrong password: the sign-in page does not say which part was wrong, on purpose.</dd>
         <dt>I saved but the website looks the same</dt>
         <dd>Reload the website page. If it still looks the same, check that you saved on the right page: the table above shows which page holds each text. Some text is inside a tab you did not open.</dd>
         <dt>A red message stops me saving</dt>
@@ -332,7 +332,7 @@
 
     <h3>For super admins</h3>
     <ul>
-        <li><strong>Team:</strong> add a staff member with a name, username, temporary password and role (<em>Staff</em> or <em>Super admin</em>). They must choose their own password at first sign-in. You can reset a password or switch someone off. At least one super admin always remains.</li>
+        <li><strong>Team:</strong> add a staff member with a name, username, temporary password and role (<em>Staff</em> or <em>Super admin</em>). They must choose their own password at first sign-in. Open <em>Manage</em> beside a person to set a super admin's email for "Forgot password", give a new temporary password, or make someone who has left <em>inactive</em> (they can no longer sign in; their history is kept). At least one super admin always remains active. Everyone can sign in with their username; super admins can also use their email.</li>
         <li><strong>Telegram:</strong> shows a checklist of what is set up. Press <strong>Connect the bot</strong> once, and again if the website address changes. The bot's secret keys are kept on the server and are never shown here.</li>
         <li><strong>Looked after by:</strong> any staff member can assign a shipment to a team member, so everyone knows who is handling it. Filter the list by "Looked after by you".</li>
         <li><strong>Export CSV:</strong> downloads the shipments or the clients list as a spreadsheet.</li>

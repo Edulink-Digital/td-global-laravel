@@ -15,7 +15,7 @@ class TeamController extends Controller
 {
     private const PER_PAGE = 10;
 
-    /** The team list: search by name, username or email; filter by role and by active / switched off; ten a page. */
+    /** The team list: search by name, username or email; filter by role and by active / inactive; ten a page. */
     public function index(Request $request)
     {
         $q = Search::text($request->query('q'));
@@ -93,13 +93,31 @@ class TeamController extends Controller
         return $this->formResponse($request, "staffrow{$user->id}", 'staff.team-row', FormState::success("New temporary password set for {$user->name}. They'll choose their own at next sign-in."), ['member' => $user]);
     }
 
-    /** Switch a staff member off (they can no longer sign in or use the dashboard) or back on. */
+    /** A super admin's email for "Forgot password", set by any super admin from the Team page. */
+    public function setEmail(Request $request, User $user)
+    {
+        $email = mb_strtolower(trim((string) $request->input('email', '')));
+        $respond = fn (FormState $state) => $this->formResponse($request, "staffrow{$user->id}", 'staff.team-row', $state, ['member' => $user]);
+        if (! $user->isAdmin()) {
+            return $respond(FormState::failed('Only super admins use an email. Staff get a new temporary password from you instead.'));
+        }
+        $errors = [];
+        StaffAccounts::checkEmail($email, $errors, $user->id);
+        if ($errors) {
+            return $respond(FormState::invalid($errors, ['email' => $email]));
+        }
+        $user->forceFill(['email' => $email])->save();
+
+        return $respond(FormState::success("Email saved. {$user->name} can now use \"Forgot password\" and sign in with {$email} or their username."));
+    }
+
+    /** Make a staff member inactive (they can no longer sign in or use the dashboard) or active again. Their history is kept. */
     public function setActive(Request $request, User $user)
     {
         $makeActive = $request->input('active') === 'true';
         $fail = fn (string $m) => $this->formResponse($request, "staffrow{$user->id}", 'staff.team-row', FormState::failed($m), ['member' => $user]);
         if ($user->id === $request->user()->id) {
-            return $fail("You can't switch off your own account.");
+            return $fail("You can't make your own account inactive.");
         }
         if (! $makeActive && $user->role === 'admin' && User::where('role', 'admin')->where('active', true)->count() <= 1) {
             return $fail('Keep at least one active super admin.');
@@ -109,6 +127,6 @@ class TeamController extends Controller
             DB::table('sessions')->where('user_id', $user->id)->delete();
         }
 
-        return $this->formResponse($request, "staffrow{$user->id}", 'staff.team-row', FormState::success("{$user->name} is ".($makeActive ? 'active again' : 'switched off').'.'), ['member' => $user->fresh()]);
+        return $this->formResponse($request, "staffrow{$user->id}", 'staff.team-row', FormState::success("{$user->name} is ".($makeActive ? 'active again' : 'now inactive and can no longer sign in').'.'), ['member' => $user->fresh()]);
     }
 }

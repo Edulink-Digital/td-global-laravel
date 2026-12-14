@@ -81,6 +81,7 @@ Route::prefix('staff')->group(function () {
             Route::post('team', [Staff\TeamController::class, 'store'])->name('staff.team.store');
             Route::post('team/{user}/password', [Staff\TeamController::class, 'resetPassword'])->name('staff.team.password');
             Route::post('team/{user}/active', [Staff\TeamController::class, 'setActive'])->name('staff.team.active');
+            Route::post('team/{user}/email', [Staff\TeamController::class, 'setEmail'])->name('staff.team.email');
             Route::get('telegram', [Staff\TelegramController::class, 'index'])->name('staff.telegram');
             Route::post('telegram/connect', [Staff\TelegramController::class, 'connect'])->name('staff.telegram.connect');
         });

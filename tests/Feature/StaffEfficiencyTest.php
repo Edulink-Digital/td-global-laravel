@@ -62,9 +62,9 @@ class StaffEfficiencyTest extends TestCase
     {
         $admin = $this->staff(['role' => 'admin']);
         $other = $this->staff(['name' => 'Pema Dorji']);
-        $this->actingAs($admin)->get('/staff/team')->assertOk()->assertSee('data-confirm="Switch off Pema Dorji?', false);
+        $this->actingAs($admin)->get('/staff/team')->assertOk()->assertSee('data-confirm="Make Pema Dorji inactive?', false);
         $other->forceFill(['active' => false])->save();
-        $this->actingAs($admin)->get('/staff/team')->assertOk()->assertDontSee('data-confirm="Switch off Pema', false);
+        $this->actingAs($admin)->get('/staff/team')->assertOk()->assertDontSee('data-confirm="Make Pema', false);
     }
 
     public function test_the_list_can_change_a_stage_in_place_and_comes_back_with_a_message(): void

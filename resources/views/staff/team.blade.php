@@ -5,7 +5,7 @@
         {{-- Adding someone is occasional; the team list is what you come back to. --}}
         <details id="add-staff" @if ($state->status !== 'idle') open @endif class="rounded-card border border-line bg-surface p-5">
             <summary class="min-h-11 cursor-pointer py-2 font-display text-xl font-semibold text-navy-900">Add a staff member</summary>
-            <p class="mt-2 text-muted">They sign in with this username and password at the staff sign-in page.</p>
+            <p class="mt-2 text-muted">They sign in with this username and password at the staff sign-in page. To retire someone who has left, open Manage beside their name and make them inactive.</p>
             <div class="mt-5 max-w-3xl">
                 @include('staff.team-form', ['state' => $state])
             </div>
@@ -16,7 +16,7 @@
             <form method="get" action="/staff/team" role="search" aria-label="Search the team" class="mt-4 flex flex-wrap items-end gap-3">
                 <div class="min-w-56 flex-1 basis-56">
                     <label for="team-q" class="block font-semibold text-navy-900">Search</label>
-                    <input id="team-q" type="search" name="q" value="{{ $q }}" placeholder="Name or username" autocomplete="off" class="mt-2 min-h-11 w-full rounded-control border border-control bg-surface px-3">
+                    <input id="team-q" type="search" name="q" value="{{ $q }}" placeholder="Name, username or email" autocomplete="off" class="mt-2 min-h-11 w-full rounded-control border border-control bg-surface px-3">
                 </div>
                 <div>
                     <label for="team-role" class="block font-semibold text-navy-900">Role</label>
@@ -31,7 +31,7 @@
                     <select id="team-access" name="access" class="mt-2 min-h-11 rounded-control border border-control bg-surface px-3">
                         <option value="">Any</option>
                         <option value="active" @selected($access === 'active')>Active</option>
-                        <option value="off" @selected($access === 'off')>Switched off</option>
+                        <option value="off" @selected($access === 'off')>Inactive</option>
                     </select>
                 </div>
                 <button type="submit" class="min-h-11 rounded-control bg-action px-5 font-semibold text-white hover:bg-action-hover">Search</button>
@@ -50,7 +50,7 @@
             </p>
 
             @if ($team->count())
-                {{-- One row per person; the password and switch-off controls are in the Manage menu (no overflow clipping: the menu hangs below its row). --}}
+                {{-- One row per person; the email, password and make-inactive controls are in the Manage menu (no overflow clipping: the menu hangs below its row). --}}
                 <div class="mt-4 rounded-card border border-line bg-surface">
                     <div aria-hidden="true" class="hidden gap-x-6 rounded-t-card border-b border-line bg-sand px-5 py-3 text-sm font-semibold text-navy-900 md:grid md:grid-cols-[minmax(0,1.4fr)_7.5rem_10.5rem_6.5rem_7.5rem]">
                         <span>Person</span><span>Role</span><span>Status</span><span>Added</span><span></span>
@@ -60,7 +60,10 @@
                             <li class="grid items-center gap-x-6 gap-y-3 px-5 py-4 md:grid-cols-[minmax(0,1.4fr)_7.5rem_10.5rem_6.5rem_7.5rem]">
                                 <div class="min-w-0">
                                     <p class="break-words font-semibold text-navy-900">{{ $m->name }}{{ $m->id === auth()->id() ? ' (you)' : '' }}</p>
-                                    <p class="break-all text-muted">{{ $m->username ?: $m->email }}</p>
+                                    <p class="break-all text-muted"><span class="sr-only">Username: </span>{{ $m->username ?: $m->email }}</p>
+                                    @if ($m->username && \App\Support\StaffAccounts::hasRealEmail((string) $m->email))
+                                        <p class="break-all text-sm text-muted"><span class="sr-only">Email: </span>{{ $m->email }}</p>
+                                    @endif
                                 </div>
                                 <div>
                                     <span class="sr-only">Role: </span>
@@ -75,7 +78,7 @@
                                     @if ($m->active)
                                         <span class="inline-flex items-center rounded-full bg-success/15 px-3 py-1 text-sm font-semibold text-success">Active</span>
                                     @else
-                                        <span class="inline-flex items-center rounded-full bg-error/10 px-3 py-1 text-sm font-semibold text-error">Switched off</span>
+                                        <span class="inline-flex items-center rounded-full bg-error/10 px-3 py-1 text-sm font-semibold text-error">Inactive</span>
                                     @endif
                                     @if ($m->must_change_password)
                                         <p class="mt-1 text-sm text-muted">Temporary password</p>

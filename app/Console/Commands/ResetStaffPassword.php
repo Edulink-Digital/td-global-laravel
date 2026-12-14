@@ -41,7 +41,7 @@ class ResetStaffPassword extends Command
 
         $this->info("New temporary password set for {$username}. They choose their own at the next sign-in.");
         if (! $user->active) {
-            $this->warn("{$username} is switched off and still cannot sign in. A super admin can switch them back on under Staff → Team.");
+            $this->warn("{$username} is inactive and still cannot sign in. A super admin can make them active again under Staff → Team → Manage.");
         }
 
         return self::SUCCESS;

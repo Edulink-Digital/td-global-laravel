@@ -18,16 +18,16 @@ class TeamTelegramPasswordLayoutTest extends TestCase
         $this->staff(['name' => 'Switched Person', 'username' => 'off.p', 'active' => false]);
         $me = $this->admin(['name' => 'Boss Admin', 'username' => 'boss']);
         $html = $this->actingAs($me)->get('/staff/team')->assertOk()
-            ->assertSee('Super admin')->assertSee('Active')->assertSee('Switched off')->assertSee('Temporary password')->assertSee('(you)')->getContent();
+            ->assertSee('Super admin')->assertSee('Active')->assertSee('Inactive')->assertSee('Temporary password')->assertSee('(you)')->getContent();
 
         $content = substr($html, strpos($html, '<main id="main"'));
         $this->assertSame(3, substr_count($content, '<details data-menu'), 'a Manage menu per person');
-        foreach (['Set password', 'Switch off Zangmo Tester', 'Switch Switched Person back on'] as $control) {
+        foreach (['Set password', 'Make Zangmo Tester inactive', 'Make Switched Person active again'] as $control) {
             $at = strpos($content, $control);
             $this->assertNotFalse($at, $control);
             $this->assertNotFalse(strrpos(substr($content, 0, $at), '<details data-menu'), "{$control} is inside a menu");
         }
-        $this->assertStringNotContainsString('Switch off Boss Admin', $html, 'you cannot switch yourself off');
+        $this->assertStringNotContainsString('Make Boss Admin inactive', $html, 'you cannot switch yourself off');
     }
 
     public function test_adding_a_person_folds_away_until_needed(): void

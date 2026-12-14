@@ -95,7 +95,7 @@ class AssignShipmentsTest extends TestCase
         $gone = $this->person('Leaver Lhamo');
         $s = $this->shipment(null, ['assigned_to' => $gone->id]);
         $gone->forceFill(['active' => false])->save();
-        $this->actingAs($this->staff())->get("/staff/shipments/{$s->tracking_number}")->assertOk()->assertSee('Leaver Lhamo (switched off)');
+        $this->actingAs($this->staff())->get("/staff/shipments/{$s->tracking_number}")->assertOk()->assertSee('Leaver Lhamo (inactive)');
     }
 
     public function test_the_list_shows_who_looks_after_each_shipment_and_filters_by_it(): void

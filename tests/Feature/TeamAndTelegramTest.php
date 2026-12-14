@@ -57,18 +57,56 @@ class TeamAndTelegramTest extends TestCase
         $admin = $this->admin();
         $user = $this->staff();
         $this->actingAs($admin);
-        $this->post("/staff/team/{$user->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee('is switched off.');
+        $this->post("/staff/team/{$user->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee('is now inactive');
         $this->assertFalse($user->fresh()->active);
         $this->post("/staff/team/{$user->id}/active", ['active' => 'true'], ['X-Enhance' => '1'])->assertSee('is active again.');
         $this->assertTrue($user->fresh()->active);
 
-        $this->post("/staff/team/{$admin->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee("You can't switch off your own account.");
+        $this->post("/staff/team/{$admin->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee("You can't make your own account inactive.");
         $second = $this->admin();
-        $this->actingAs($second)->post("/staff/team/{$admin->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee('is switched off.');
+        $this->actingAs($second)->post("/staff/team/{$admin->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee('is now inactive');
         $this->actingAs($admin)->assertTrue(true);
         $third = $this->staff();
         $this->actingAs($second)->post("/staff/team/{$admin->id}/active", ['active' => 'true'], ['X-Enhance' => '1']);
         $this->assertTrue($admin->fresh()->active);
+    }
+
+    public function test_a_super_admin_sets_another_super_admins_reset_email_and_both_sign_ins_work(): void
+    {
+        $admin = $this->admin();
+        $other = User::create(['name' => 'Second Admin', 'username' => 'second', 'email' => 'second@staff.td-global.invalid', 'password' => 'their-own-pass-1', 'role' => 'admin', 'active' => true, 'must_change_password' => false]);
+        $staff = $this->staff();
+        $this->actingAs($admin);
+        $this->get('/staff/team')->assertOk()->assertSee('Email for password reset')->assertSee('Make Second Admin inactive');
+
+        $this->post("/staff/team/{$other->id}/email", ['email' => 'not-an-email'], ['X-Enhance' => '1'])->assertSee('Enter an email address');
+        $this->post("/staff/team/{$other->id}/email", ['email' => 'x@staff.td-global.invalid'], ['X-Enhance' => '1'])->assertSee('Enter an email address');
+        $this->post("/staff/team/{$other->id}/email", ['email' => ' Second@Example.com '], ['X-Enhance' => '1'])->assertSee('Email saved');
+        $this->assertSame('second@example.com', $other->fresh()->email);
+        $this->get('/staff/team')->assertSee('second@example.com');
+        $this->post("/staff/team/{$staff->id}/email", ['email' => 'staff@example.com'], ['X-Enhance' => '1'])->assertSee('Only super admins use an email');
+        $this->post("/staff/team/{$admin->id}/email", ['email' => 'second@example.com'], ['X-Enhance' => '1'])->assertSee('Another account already uses that email.');
+
+        auth()->logout();
+        $this->post('/staff/login', ['username' => 'second', 'password' => 'their-own-pass-1'])->assertRedirect('/staff');
+        auth()->logout();
+        $this->post('/staff/login', ['username' => 'second@example.com', 'password' => 'their-own-pass-1'])->assertRedirect('/staff');
+    }
+
+    public function test_staff_cannot_set_emails_and_an_inactive_person_cannot_sign_in_either_way(): void
+    {
+        $admin = $this->admin();
+        $staff = $this->staff();
+        $this->actingAs($staff)->post("/staff/team/{$admin->id}/email", ['email' => 'hijack@example.com'])->assertRedirect('/staff');
+        $this->assertNotSame('hijack@example.com', $admin->fresh()->email);
+
+        $other = User::create(['name' => 'Leaver', 'username' => 'leaver', 'email' => 'leaver@example.com', 'password' => 'their-own-pass-1', 'role' => 'admin', 'active' => true, 'must_change_password' => false]);
+        $this->actingAs($admin)->post("/staff/team/{$other->id}/active", ['active' => 'false'], ['X-Enhance' => '1'])->assertSee('is now inactive');
+        auth()->logout();
+        foreach (['leaver', 'leaver@example.com'] as $login) {
+            $this->post('/staff/login', ['username' => $login, 'password' => 'their-own-pass-1']);
+            $this->assertGuest();
+        }
     }
 
     public function test_webhook_rejects_requests_without_the_secret(): void
