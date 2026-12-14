@@ -93,6 +93,25 @@ class TeamAndTelegramTest extends TestCase
         $this->post('/staff/login', ['username' => 'second@example.com', 'password' => 'their-own-pass-1'])->assertRedirect('/staff');
     }
 
+    public function test_a_new_super_admin_can_be_given_a_reset_email_but_staff_cannot(): void
+    {
+        $this->actingAs($this->admin());
+        $this->get('/staff/team')->assertSee('id="team-email"', false);
+        $base = ['password' => 'temporary-pass-1'];
+        $this->post('/staff/team', $base + ['full_name' => 'Bad Email', 'username' => 'bad.email', 'role' => 'admin', 'email' => 'nope'], ['X-Enhance' => '1'])->assertSee('Enter an email address');
+        $this->assertDatabaseMissing('users', ['username' => 'bad.email']);
+
+        $this->post('/staff/team', $base + ['full_name' => 'New Boss', 'username' => 'new.boss', 'role' => 'admin', 'email' => ' New.Boss@Example.com '], ['X-Enhance' => '1'])->assertSee('can now sign in as "new.boss"');
+        $this->assertSame('new.boss@example.com', User::where('username', 'new.boss')->value('email'));
+        $this->post('/staff/team', $base + ['full_name' => 'Copy Cat', 'username' => 'copy.cat', 'role' => 'admin', 'email' => 'new.boss@example.com'], ['X-Enhance' => '1'])->assertSee('Another account already uses that email.');
+
+        $this->post('/staff/team', $base + ['full_name' => 'Plain Staff', 'username' => 'plain.staff', 'role' => 'staff', 'email' => 'plain@example.com'], ['X-Enhance' => '1'])->assertSee('can now sign in as "plain.staff"');
+        $this->assertSame('plain.staff@staff.td-global.invalid', User::where('username', 'plain.staff')->value('email'));
+
+        $this->post('/staff/team', $base + ['full_name' => 'No Email Admin', 'username' => 'no.email', 'role' => 'admin', 'email' => ''], ['X-Enhance' => '1'])->assertSee('can now sign in as "no.email"');
+        $this->assertSame('no.email@staff.td-global.invalid', User::where('username', 'no.email')->value('email'));
+    }
+
     public function test_staff_cannot_set_emails_and_an_inactive_person_cannot_sign_in_either_way(): void
     {
         $admin = $this->admin();

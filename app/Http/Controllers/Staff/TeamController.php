@@ -49,8 +49,9 @@ class TeamController extends Controller
 
     public function store(Request $request)
     {
-        $values = collect(['full_name', 'username', 'password', 'role'])->mapWithKeys(fn ($k) => [$k => trim((string) $request->input($k, ''))])->all();
+        $values = collect(['full_name', 'username', 'password', 'role', 'email'])->mapWithKeys(fn ($k) => [$k => trim((string) $request->input($k, ''))])->all();
         $values['username'] = mb_strtolower($values['username']);
+        $values['email'] = $values['role'] === 'admin' ? mb_strtolower($values['email']) : '';   // only super admins use an email
         $safe = ['password' => ''] + $values;
         $errors = [];
         if ($values['full_name'] === '') {
@@ -61,6 +62,9 @@ class TeamController extends Controller
         if (! in_array($values['role'], ['staff', 'admin'], true)) {
             $errors['role'] = 'Choose a role.';
         }
+        if ($values['email'] !== '') {
+            StaffAccounts::checkEmail($values['email'], $errors);
+        }
         if ($errors) {
             return $this->formResponse($request, 'team', 'staff.team-form', FormState::invalid($errors, $safe));
         }
@@ -69,7 +73,7 @@ class TeamController extends Controller
         }
 
         User::create([
-            'name' => $values['full_name'], 'username' => $values['username'], 'email' => StaffAccounts::usernameToEmail($values['username']),
+            'name' => $values['full_name'], 'username' => $values['username'], 'email' => $values['email'] ?: StaffAccounts::usernameToEmail($values['username']),
             'password' => $values['password'], 'role' => $values['role'], 'active' => true, 'must_change_password' => true,
         ]);
 
