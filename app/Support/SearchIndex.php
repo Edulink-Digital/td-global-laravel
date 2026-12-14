@@ -23,7 +23,7 @@ class SearchIndex
             'title' => $s['title'],
             'href' => "/services/{$s['slug']}",
             'description' => $s['summary'],
-            'text' => implode(' ', array_merge($s['body'], $s['includes'])),
+            'text' => RichText::plain(RichText::serviceSource($s)).' '.implode(' ', $s['includes']),
         ], Content::services());
 
         $articles = array_map(fn ($a) => [

@@ -32,7 +32,8 @@ class SecurityAuditTest extends TestCase
 
         $html = $this->get('/clearing-agent-gelephu')->getContent();
         $this->assertStringNotContainsString('</script><script>alert(1)', $html);
-        $this->assertStringContainsString('\\u003C/script\\u003E', $html);
+        $this->assertStringNotContainsString('<script>alert(1)', $html, 'the visible answer and the structured data both drop the tags');
+        $this->assertStringContainsString('"acceptedAnswer":{"@type":"Answer","text":"x"}', $html, 'the editor drops the script; structured data gets plain text');
     }
 
     public function test_links_that_run_code_are_refused_by_the_admin(): void

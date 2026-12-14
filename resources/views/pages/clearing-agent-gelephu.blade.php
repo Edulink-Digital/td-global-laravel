@@ -22,11 +22,8 @@
         <x-container class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
                 <x-section-heading id="intro-heading" :title="page_text('agent.introTitle')" />
-                <div data-reveal class="mt-6 grid max-w-2xl gap-4 text-lg text-muted">
-                    @foreach (page_text('agent.introParagraphs') as $para)
-                        <p>{{ $para }}</p>
-                    @endforeach
-                </div>
+                {{-- Written in the rich editor (introText), or the older paragraphs until it is first saved there. --}}
+                <div data-reveal class="rich-content mt-6 max-w-2xl text-lg text-muted">{{ \App\Support\RichText::html(filled(page_text('agent.introText')) ? page_text('agent.introText') : \App\Support\RichText::fromParagraphs(page_text('agent.introParagraphs'), null, null, false)) }}</div>
                 <ul data-reveal class="mt-8 grid gap-3 text-ink">
                     @if (is_filled($address))
                         <li class="flex items-center gap-3"><x-lucide name="map-pin" class="size-5 shrink-0 text-brand" /><span>{{ $address }}</span></li>
@@ -103,7 +100,7 @@
                             <span>{{ $f['question'] }}</span>
                             <x-lucide name="chevron-down" class="size-5 shrink-0 text-brand transition-transform duration-(--duration-hover) ease-out-quart group-open:rotate-180" />
                         </summary>
-                        <p class="px-5 pb-5 text-muted">{{ $f['answer'] }}</p>
+                        <div class="rich-content px-5 pb-5 text-muted">{{ \App\Support\RichText::html($f['answer']) }}</div>
                     </details>
                 @endforeach
             </div>

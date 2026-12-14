@@ -23,7 +23,7 @@
                                 {{ $q['question'] }}
                                 <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-control bg-amber text-asphalt transition-transform group-open:rotate-45"><x-lucide name="plus" class="size-5" /></span>
                             </summary>
-                            <p class="px-6 pb-6 pt-4 text-ink">{{ $q['answer'] }}</p>
+                            <div class="rich-content px-6 pb-6 pt-4 text-ink">{{ \App\Support\RichText::html($q['answer']) }}</div>
                         </details>
                     @endforeach
                 </div>

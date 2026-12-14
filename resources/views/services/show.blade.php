@@ -22,11 +22,7 @@
         <x-container class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
                 <x-section-heading id="overview-heading" :title="page_text('service.overviewTitle', ['service' => $name])" />
-                <div data-reveal class="mt-6 grid max-w-2xl gap-4 text-lg text-muted">
-                    @foreach ($service['body'] as $para)
-                        <p>{{ link_text($para) }}</p>
-                    @endforeach
-                </div>
+                <div data-reveal class="rich-content mt-6 max-w-2xl text-lg text-muted">{{ \App\Support\RichText::autoLink(\App\Support\RichText::html(\App\Support\RichText::serviceSource($service))) }}</div>
                 <h3 data-reveal class="mt-8 font-sans text-base font-semibold uppercase tracking-[0.14em] text-brand">{{ page_text('service.includedLabel') }}</h3>
                 <ul data-reveal class="mt-4 grid gap-3 sm:grid-cols-2">
                     @foreach ($service['includes'] as $item)

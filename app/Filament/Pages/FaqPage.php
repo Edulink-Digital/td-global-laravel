@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Support\RichText;
 use App\Filament\Support\ContentPage;
 use App\Filament\Support\Fields;
 use Filament\Forms\Components\Repeater;
@@ -31,7 +32,8 @@ class FaqPage extends ContentPage
 
     protected function toForm(array $state): array
     {
-        return ['faq' => ['list' => $state['faq']]];
+        // Answers written before the editor existed are plain text: open them as a paragraph.
+        return ['faq' => ['list' => array_map(fn ($f) => ['answer' => RichText::editorHtml($f['answer'] ?? '')] + $f, $state['faq'])]];
     }
 
     protected function fromForm(array $state): array
@@ -46,7 +48,7 @@ class FaqPage extends ContentPage
                 ->itemLabel(fn (array $state) => $state['question'] ?? 'New question')
                 ->schema([
                     Fields::text('question', 'Question', null, true),
-                    Fields::area('answer', 'Answer', null, 4)->required(),
+                    Fields::rich('answer', 'Answer', null, '8rem')->required(),
                 ]),
         ];
     }

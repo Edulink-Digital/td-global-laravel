@@ -140,7 +140,7 @@ class Seo
             '@type' => 'Service',
             'name' => $s['title'],
             'serviceType' => $s['title'],
-            'description' => implode(' ', array_merge([$s['summary']], $s['body'])),
+            'description' => trim($s['summary'].' '.RichText::plain(RichText::serviceSource($s))),
             'provider' => ['@id' => self::orgId()],
             'areaServed' => [
                 ['@type' => 'City', 'name' => site('seo.locality')],
@@ -177,7 +177,7 @@ class Seo
             'mainEntity' => array_map(fn ($f) => [
                 '@type' => 'Question',
                 'name' => $f['question'],
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => RichText::plain($f['answer'])],
             ], $faqs),
         ];
     }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Support\RichText;
 use App\Filament\Support\ContentPage;
 use App\Filament\Support\Fields;
 use Filament\Forms\Components\Repeater;
@@ -34,12 +35,14 @@ class ServicesPage extends ContentPage
 
     protected function toForm(array $state): array
     {
-        return ['services' => ['list' => $state['services']]];
+        // Older services keep their main text as paragraphs; the editor opens them as one document.
+        return ['services' => ['list' => array_map(fn ($s) => ['content' => RichText::serviceSource($s)] + $s, $state['services'])]];
     }
 
     protected function fromForm(array $state): array
     {
-        return ['services' => $state['services']['list'] ?? []];
+        // The editor's document replaces the old paragraphs.
+        return ['services' => array_values(array_map(fn ($s) => ['body' => []] + $s, $state['services']['list'] ?? []))];
     }
 
     protected function fields(): array
@@ -58,7 +61,7 @@ class ServicesPage extends ContentPage
                         Select::make('icon')->label('Icon')->options(Fields::icons(['import', 'export', 'forwarding', 'transport', 'storage', 'documents', 'tariff', 'food', 'transit']))->required(),
                     ]),
                     Section::make('Main text')->schema([
-                        Repeater::make('body')->label('Paragraphs')->simple(Fields::area('text', 'Paragraph', null, 3)->required())->addActionLabel('Add a paragraph')->reorderable(),
+                        Fields::rich('content', 'Paragraphs', 'Write it like a document: headings, bold, links, lists, pictures and YouTube or Vimeo videos.')->required(),
                         Repeater::make('includes')->label('What is included')->simple(TextInput::make('text')->required()->maxLength(255))->addActionLabel('Add an item')->reorderable(),
                     ]),
                     Section::make('Common problems we solve')->collapsed()->schema([

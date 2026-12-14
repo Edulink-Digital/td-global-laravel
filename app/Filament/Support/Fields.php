@@ -48,4 +48,30 @@ class Fields
     {
         return array_combine($names, array_map(fn ($n) => ucfirst($n), $names));
     }
+
+    /**
+     * The rich editor: headings, bold, links, lists, quotes, tables, uploaded pictures and YouTube/Vimeo videos.
+     * What it saves is cleaned again when shown (App\Support\RichText).
+     */
+    public static function rich(string $name, ?string $label = null, ?string $help = null, string $minHeight = '16rem'): \Filament\Forms\Components\RichEditor
+    {
+        $field = \Filament\Forms\Components\RichEditor::make($name)
+            ->toolbarButtons([
+                ['bold', 'italic', 'underline', 'strike', 'link'],
+                ['h2', 'h3', 'lead'],
+                ['bulletList', 'orderedList', 'blockquote', 'horizontalRule'],
+                ['alignStart', 'alignCenter', 'alignEnd'],
+                ['attachFiles', 'customBlocks', 'table'],
+                ['undo', 'redo'],
+            ])
+            ->fileAttachmentsDisk('media')->fileAttachmentsDirectory('uploads')->fileAttachmentsVisibility('public')
+            ->fileAttachmentsAcceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])->fileAttachmentsMaxSize(5120)
+            ->resizableImages()
+            ->customBlocks([VideoBlock::class])
+            ->extraInputAttributes(['style' => "min-height: {$minHeight}"]);
+
+        $label === null ? $field->hiddenLabel() : $field->label($label);
+
+        return $help ? $field->helperText($help) : $field;
+    }
 }

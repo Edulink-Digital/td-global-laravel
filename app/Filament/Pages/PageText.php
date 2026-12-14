@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Support\RichText;
 use App\Filament\Support\ContentPage;
 use App\Filament\Support\Fields;
 use Filament\Forms\Components\Hidden;
@@ -36,6 +37,10 @@ class PageText extends ContentPage
 
     protected function toForm(array $state): array
     {
+        // The clearing agent introduction: older paragraphs open in the editor as one document.
+        if (blank($state['pages']['agent']['introText'] ?? null)) {
+            $state['pages']['agent']['introText'] = RichText::fromParagraphs($state['pages']['agent']['introParagraphs'] ?? [], null, null, false);
+        }
         $list = [];
         foreach ($state['credits'] as $key => $c) {
             $list[] = ['key' => $key, 'unsplashId' => $c['unsplashId'] ?? '', 'photographer' => $c['photographer'] ?? '', 'photographerUrl' => $c['photographerUrl'] ?? '', 'photoUrl' => $c['photoUrl'] ?? '', 'license' => $c['license'] ?? ''];
@@ -132,7 +137,7 @@ class PageText extends ContentPage
                     ...$this->top('agent', tokens: 'You can use {name}, {area} and {region}.'),
                     Section::make('Introduction')->columns(1)->schema([
                         Fields::text('pages.agent.introTitle', 'Heading', null, true),
-                        Repeater::make('pages.agent.introParagraphs')->label('Paragraphs')->simple(Fields::area('text', 'Paragraph', null, 4)->required())->addActionLabel('Add a paragraph')->reorderable(),
+                        Fields::rich('pages.agent.introText', 'Text', 'You can use {name}, {area} and {region}. Headings, links, lists, pictures and videos work here too.')->required(),
                     ]),
                     Section::make('Section headings')->collapsed()->columns(2)->schema([
                         Fields::text('pages.agent.servicesEyebrow', 'Services: small label'),
