@@ -1,9 +1,10 @@
-@props(['name', 'sizes' => '100vw', 'priority' => false, 'decorative' => false, 'zoom' => false])
-{{-- A photo from the image manifest that fills its (relatively positioned, sized) parent. --}}
+@props(['name' => null, 'picture' => null, 'sizes' => '100vw', 'priority' => false, 'decorative' => false, 'zoom' => false])
+{{-- A photo from the image manifest (name) or a given picture (['src', 'alt', 'srcset']) that fills its (relatively positioned, sized) parent. --}}
+@php($pic = $picture ?? ['src' => image_src($name), 'alt' => image_alt($name), 'srcset' => image_srcset($name)])
 <img
-    src="{{ image_src($name) }}"
-    @if ($srcset = image_srcset($name)) srcset="{{ $srcset }}" @endif
-    alt="{{ $decorative ? '' : image_alt($name) }}"
+    src="{{ $pic['src'] }}"
+    @if ($pic['srcset']) srcset="{{ $pic['srcset'] }}" @endif
+    alt="{{ $decorative ? '' : $pic['alt'] }}"
     sizes="{{ $sizes }}"
     @if ($priority) fetchpriority="high" loading="eager" @else loading="lazy" @endif
     decoding="async"

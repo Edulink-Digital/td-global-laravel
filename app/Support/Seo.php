@@ -161,7 +161,7 @@ class Seo
             '@type' => 'BlogPosting',
             'headline' => $a['title'],
             'description' => $a['excerpt'],
-            'image' => absolute_url(image_src($a['image'])),
+            'image' => absolute_url(article_image($a)['src']),
             'mainEntityOfPage' => absolute_url("/blog/{$a['slug']}"),
             'author' => is_filled($a['author']) ? ['@type' => 'Person', 'name' => $a['author']] : ['@id' => self::orgId()],
             'publisher' => ['@id' => self::orgId()],

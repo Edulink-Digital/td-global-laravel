@@ -5,6 +5,9 @@ namespace App\Filament\Pages;
 use App\Filament\Support\ContentPage;
 use App\Filament\Support\Fields;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Schemas\Components\Utilities\Get;
+use Illuminate\Support\HtmlString;
 use App\Support\ArticleBody;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Toggle;
@@ -67,9 +70,22 @@ class ArticlesPage extends ContentPage
                         DatePicker::make('date')->label('Date')->native(false)->displayFormat('j F Y')->format('Y-m-d')->required(),
                         DatePicker::make('updated')->label('Last updated')->native(false)->displayFormat('j F Y')->format('Y-m-d')->helperText('Set this when you change a published article. If empty, the article date is shown.'),
                         Fields::text('author', 'Author', 'A name in [square brackets] is not shown on the site.'),
-                        Fields::photo('image', 'Cover photo')->columnSpanFull(),
                         Fields::area('excerpt', 'Short summary', 'Shown on the blog list and in search results.', 2)->required()->columnSpanFull(),
                     ]),
+                    Section::make('Featured image')
+                        ->description('Shown at the top of the article, on the blog list, on the home page and when the article is shared. Upload your own picture, or pick one from the website\'s photo library.')
+                        ->columns(2)->schema([
+                            FileUpload::make('cover')->label('Upload a picture')->image()->imagePreviewHeight('220')
+                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(8192)
+                                ->imageResizeMode('contain')->imageResizeTargetWidth(2000)->imageResizeTargetHeight(2000)
+                                ->disk('public')->directory('uploads')->visibility('public')
+                                ->helperText('JPG, PNG or WebP, up to 8 MB. A wide picture works best (about 16:9). It replaces the library photo; remove it to go back.')
+                                ->columnSpanFull(),
+                            Fields::area('coverAlt', 'Describe the uploaded picture', 'Needed when you upload a picture. Read aloud to people using a screen reader: say what is in it.', 2)
+                                ->required(fn (Get $get) => filled($get('cover')))->columnSpanFull(),
+                            Fields::photo('image', 'Or use a photo from the library')->required(fn (Get $get) => blank($get('cover')))->live()
+                                ->helperText(fn (Get $get) => self::libraryPreview($get('image')))->columnSpanFull(),
+                        ]),
                     Section::make('The article')
                         ->description('Write it like a document. Use the toolbar for headings, bold, links, lists, quotes and tables. The picture button adds a photo from your computer, and the + button adds a YouTube or Vimeo video.')
                         ->schema([
@@ -77,5 +93,16 @@ class ArticlesPage extends ContentPage
                         ]),
                 ]),
         ];
+    }
+
+    /** A thumbnail of the chosen library photo under the dropdown, so it is clear what the article shows. */
+    private static function libraryPreview(?string $key): HtmlString|string
+    {
+        if (blank($key) || ! isset(content('images')[$key])) {
+            return 'Used when no picture is uploaded.';
+        }
+
+        return new HtmlString('<span style="display:block">Used when no picture is uploaded above:</span>'
+            .'<img src="'.e(image_src($key)).'" alt="" style="margin-top:.5rem;width:100%;max-width:22rem;aspect-ratio:16/9;object-fit:cover;border-radius:.5rem">');
     }
 }

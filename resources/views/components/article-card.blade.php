@@ -3,7 +3,7 @@
 @php($a = $article)
 <article class="flex h-full flex-col overflow-hidden {{ ui('card') }} {{ ui('cardLink') }}">
     <div class="relative aspect-[4/3] overflow-hidden">
-        <x-photo :name="$a['image']" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" :decorative="true" :zoom="true" />
+        <x-photo :picture="article_image($a)" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" :decorative="true" :zoom="true" />
     </div>
     <div class="flex flex-1 flex-col p-6 sm:p-8">
         <p class="flex flex-wrap items-center gap-x-3 text-sm">

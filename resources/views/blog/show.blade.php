@@ -3,7 +3,8 @@
     'description' => $article['excerpt'],
     'canonical' => '/blog/'.$article['slug'],
     'ogType' => 'article',
-    'ogImageKey' => $article['image'] ?? 'heroRoad',
+    'ogImageSrc' => article_image($article)['src'],
+    'ogImageAlt' => article_image($article)['alt'],
     'pageType' => 'WebPage',
     'noindex' => ! ($article['published'] ?? true),
 ])
@@ -23,7 +24,7 @@
     <x-container class="max-w-3xl py-16 lg:py-20">
         <article>
             <div class="relative aspect-[16/9] overflow-hidden rounded-card">
-                <x-photo :name="$article['image']" sizes="(min-width: 768px) 720px, 100vw" :priority="true" />
+                <x-photo :picture="article_image($article)" sizes="(min-width: 768px) 720px, 100vw" :priority="true" />
             </div>
             <p class="mt-10 text-xl text-ink">{{ $article['excerpt'] }}</p>
             {{-- Cleaned HTML: from the rich editor (images, links, tables, videos) or the older sections. --}}

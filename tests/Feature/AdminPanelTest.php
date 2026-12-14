@@ -157,6 +157,28 @@ class AdminPanelTest extends TestCase
         $this->get('/blog')->assertSee('A fresh article');
     }
 
+    public function test_an_article_can_have_its_own_featured_image(): void
+    {
+        \Storage::fake('public');
+        $this->actingAs($this->admin());
+        $page = Livewire::test(ArticlesPage::class);
+        $k = array_key_first($page->get('data')['articles']['list']);
+        $slug = $page->get('data')['articles']['list'][$k]['slug'];
+        $png = \Illuminate\Http\UploadedFile::fake()->createWithContent('truck.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='));
+        $page->set("data.articles.list.$k.cover", [$png])->set("data.articles.list.$k.coverAlt", '')->call('save');
+        $this->assertNull(collect(Content::load('articles'))->firstWhere('slug', $slug)['cover'] ?? null, 'not saved without a description');
+
+        $page->set("data.articles.list.$k.coverAlt", 'Our truck at the dry port')->call('save')->assertHasNoFormErrors();
+        Content::flush();
+        $cover = collect(Content::load('articles'))->firstWhere('slug', $slug)['cover'];
+        $this->assertStringStartsWith('uploads/', $cover);
+        \Storage::disk('public')->assertExists($cover);
+
+        $this->get("/blog/{$slug}")->assertSee('src="/media/'.$cover.'"', false)->assertSee('alt="Our truck at the dry port"', false)
+            ->assertSee('property="og:image" content="'.absolute_url('/media/'.$cover).'"', false);
+        $this->get('/blog')->assertSee('src="/media/'.$cover.'"', false);
+    }
+
     public function test_content_reads_the_files_when_there_are_no_edits(): void
     {
         $this->assertSame(Content::defaults('faq'), Content::load('faq'));

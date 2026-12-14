@@ -117,6 +117,23 @@ if (! function_exists('image_src')) {
     }
 }
 
+if (! function_exists('article_image')) {
+    /**
+     * An article's featured image: the picture uploaded for it in the admin, or else its photo from the library.
+     *
+     * @return array{src: string, alt: string, srcset: ?string}
+     */
+    function article_image(array $article): array
+    {
+        if (filled($article['cover'] ?? null)) {
+            return ['src' => '/media/'.ltrim($article['cover'], '/'), 'alt' => (string) ($article['coverAlt'] ?? '') ?: (string) ($article['title'] ?? ''), 'srcset' => null];
+        }
+        $key = isset(content('images')[$article['image'] ?? '']) ? $article['image'] : 'heroRoad';
+
+        return ['src' => image_src($key), 'alt' => image_alt($key), 'srcset' => image_srcset($key)];
+    }
+}
+
 if (! function_exists('image_alt')) {
     function image_alt(string $key): string
     {

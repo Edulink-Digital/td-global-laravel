@@ -4,7 +4,7 @@
     $fullTitle = isset($title) && $title ? $title.' · '.site('shortName') : \App\Support\Seo::defaultTitle();
     $metaDescription = $description ?? site('description');
     $ogTitle = isset($title) && $title ? $title.' · '.site('shortName') : \App\Support\Seo::defaultTitle();
-    $ogImage = absolute_url(image_src($ogImageKey ?? 'heroRoad'));
+    $ogImage = absolute_url($ogImageSrc ?? image_src($ogImageKey ?? 'heroRoad'));
     $canonical = $canonical ?? (empty($noindex) && empty($robots) ? '/'.ltrim(request()->path(), '/') : null);
     $pageType = $pageType ?? 'WebPage';
 @endphp
@@ -52,7 +52,7 @@
         <meta property="og:url" content="{{ absolute_url($canonical) }}">
     @endif
     <meta property="og:image" content="{{ $ogImage }}">
-    <meta property="og:image:alt" content="{{ image_alt($ogImageKey ?? 'heroRoad') }}">
+    <meta property="og:image:alt" content="{{ $ogImageAlt ?? image_alt($ogImageKey ?? 'heroRoad') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $ogTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">

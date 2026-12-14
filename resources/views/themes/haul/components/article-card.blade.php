@@ -3,7 +3,7 @@
 @php($a = $article)
 <article class="haul-tile flex h-full flex-col bg-white {{ ui('card') }} {{ ui('cardLink') }}">
     <div class="relative aspect-[16/10] overflow-hidden">
-        <x-photo :name="$a['image']" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" :decorative="true" />
+        <x-photo :picture="article_image($a)" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" :decorative="true" />
         <time datetime="{{ $a['date'] }}" class="absolute left-0 top-5 bg-amber px-4 py-1.5 font-display text-lg font-semibold text-asphalt">{{ format_date($a['date']) }}</time>
     </div>
     <div class="flex flex-1 flex-col px-6 pb-7 pt-6 sm:px-8">
