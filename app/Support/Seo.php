@@ -16,13 +16,25 @@ class Seo
     }
 
     /**
-     * Home page title: leads with the search term, then a short brand.
-     * Kept under about 60 characters so Google and Bing show it whole (the full
-     * company name made it 85 and Bing flagged "title too long").
+     * The brand added to the end of every page title. Shorter than site('shortName')
+     * (the full company name, still used in the header and emails) so titles stay
+     * near 60 characters and Google and Bing show them whole.
      */
+    public static function titleBrand(): string
+    {
+        return 'TD Global';
+    }
+
+    /** A page's full title: its own title, then the short brand. */
+    public static function pageTitle(string $title): string
+    {
+        return $title.' · '.self::titleBrand();
+    }
+
+    /** Home page title: leads with the search term, then the short brand. */
     public static function defaultTitle(): string
     {
-        return 'Clearing Agent in Gelephu Mindfulness City | TD Global';
+        return 'Clearing Agent in Gelephu Mindfulness City | '.self::titleBrand();
     }
 
     private static function planPriceRange(): ?string

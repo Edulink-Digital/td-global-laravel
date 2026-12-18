@@ -1,9 +1,9 @@
 {{-- Theme 2 (Haulage) page shell: same head and structured data as the original layout; its own top bar, header and footer. --}}
 @php
     // $title is the short page title; the layout appends the brand, like the Next.js title template. The home page passes none.
-    $fullTitle = isset($title) && $title ? $title.' · '.site('shortName') : \App\Support\Seo::defaultTitle();
+    $fullTitle = isset($title) && $title ? \App\Support\Seo::pageTitle($title) : \App\Support\Seo::defaultTitle();
     $metaDescription = $description ?? site('description');
-    $ogTitle = isset($title) && $title ? $title.' · '.site('shortName') : \App\Support\Seo::defaultTitle();
+    $ogTitle = isset($title) && $title ? \App\Support\Seo::pageTitle($title) : \App\Support\Seo::defaultTitle();
     $ogImage = absolute_url($ogImageSrc ?? image_src($ogImageKey ?? 'heroRoad'));
     $canonical = $canonical ?? (empty($noindex) && empty($robots) ? '/'.ltrim(request()->path(), '/') : null);
     $pageType = $pageType ?? 'WebPage';
