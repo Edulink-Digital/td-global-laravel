@@ -20,7 +20,7 @@ return [
             'url' => 'https://digitaledulink.com/',
         ],
         'tagline' => 'Efficient, reliable and on-time customs clearance',
-        'description' => 'Customs clearance, logistics and transport services in Gelephu Mindfulness City, Bhutan: clearing and forwarding, cargo transport and warehousing for imports and exports.',
+        'description' => 'Customs clearance and logistics in Gelephu Mindfulness City, Bhutan: clearing and forwarding, cargo transport and warehousing for imports and exports.',
         'contact' => [
             'phone' => '+975 17975757',
             'phoneHref' => '+97517975757',

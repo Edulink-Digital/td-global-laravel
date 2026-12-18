@@ -15,10 +15,14 @@ class Seo
         return absolute_url('/#website');
     }
 
-    /** Home page title: leads with the search term, then the brand. */
+    /**
+     * Home page title: leads with the search term, then a short brand.
+     * Kept under about 60 characters so Google and Bing show it whole (the full
+     * company name made it 85 and Bing flagged "title too long").
+     */
     public static function defaultTitle(): string
     {
-        return 'Clearing Agent in Gelephu Mindfulness City | '.site('shortName');
+        return 'Clearing Agent in Gelephu Mindfulness City | TD Global';
     }
 
     private static function planPriceRange(): ?string
