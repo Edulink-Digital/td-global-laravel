@@ -60,6 +60,7 @@ See **[docs/DEPLOY.md](docs/DEPLOY.md)** (cPanel shared hosting, step by step, i
 | Staff screens | `app/Http/Controllers/Staff`, `resources/views/staff` |
 | Telegram bot | `app/Http/Controllers/TelegramWebhookController.php`, `app/Services/Telegram.php` |
 | The 7 clearance stages (labels, the wording clients see, their order) | `resources/content/statuses.php` |
+| Page titles in search results | `app/Support/Seo.php`: `titleBrand()` ("TD Global", added after every page title), `defaultTitle()` (the home page). Keep the home title and the admin *Short description* within 60 and 160 characters; `tests/Feature/HomeTitleLengthTest.php` checks the defaults. The full company name (*Short name* in Site Settings) is still used in the mobile header and in staff emails. |
 
 **Photos:** in the admin, *Photos* → upload your own (stored in `storage/app/public/uploads`, served at `/media/uploads/...`, kept across deploys). To add a library photo instead: put a new JPG in `public/photos`, add it to `resources/content/images.php`, run `npm run photos` (makes the resized WebP copies), commit the result.
 
