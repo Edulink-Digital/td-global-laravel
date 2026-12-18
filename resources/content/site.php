@@ -17,7 +17,7 @@ return [
         ],
         'designer' => [
             'name' => 'Edulink Digital',
-            'url' => 'https://digitaledulink.com/',
+            'url' => 'https://edulinkdigital.com/',
         ],
         'tagline' => 'Efficient, reliable and on-time customs clearance',
         'description' => 'Customs clearance and logistics in Gelephu Mindfulness City, Bhutan: clearing and forwarding, cargo transport and warehousing for imports and exports.',
