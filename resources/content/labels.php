@@ -70,6 +70,7 @@ return [
         'importOption' => 'Import',
         'exportOption' => 'Export',
         'modeLabel' => 'Shipping method',
+        'seaOption' => 'Sea freight',
         'airOption' => 'Air freight',
         'roadOption' => 'Road freight',
         'railOption' => 'Rail freight',

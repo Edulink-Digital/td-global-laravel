@@ -93,6 +93,27 @@ class QuotePageTest extends TestCase
         });
     }
 
+    public function test_sea_freight_can_be_chosen(): void
+    {
+        config(['mail.default' => 'smtp', 'td.form_webhook_url' => null]);
+        Mail::fake();
+        $this->get('/quote')->assertSee('<option value="sea"', false)->assertSee('Sea freight');
+        $this->post('/quote', ['name' => 'Tashi', 'email' => 'tashi@example.com', 'direction' => 'import', 'mode' => 'sea', 'goods' => 'Tiles'], ['X-Enhance' => '1']);
+        Mail::assertSent(PlainMessage::class, fn (PlainMessage $m) => str_contains($m->render(), 'mode: sea'));
+    }
+
+    public function test_badges_do_not_promise_insurance_or_round_the_clock_support(): void
+    {
+        ContentOverride::create(['name' => 'site', 'data' => ['trustBadges' => [['label' => 'Cargo insurance', 'icon' => 'shield'], ['label' => 'Support 24/7', 'icon' => 'headset'], ['label' => 'My badge', 'icon' => 'award']]]]);
+        (require database_path('migrations/2026_12_24_000002_correct_saved_trust_badges.php'))->up();
+        Content::flush();
+        $this->assertSame(['Documents checked early', 'Phone & WhatsApp support', 'My badge'], array_column(content('site.trustBadges'), 'label'));
+
+        ContentOverride::query()->delete();
+        Content::flush();
+        $this->get('/about')->assertOk()->assertSee('Documents checked early')->assertDontSee('Cargo insurance')->assertDontSee('24/7');
+    }
+
     public function test_saved_admin_edits_lose_the_prices_but_keep_everything_else(): void
     {
         Storage::fake('local');

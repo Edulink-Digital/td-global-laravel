@@ -87,7 +87,7 @@ class ButtonsAndForms extends ContentPage
                     Section::make('Your shipment')->columns(2)->schema($this->group('quoteForm', [
                         'shipmentLegend' => 'Group title', 'directionLabel' => 'Import or export: label',
                         'importOption' => 'Import option', 'exportOption' => 'Export option',
-                        'modeLabel' => 'Shipping method: label', 'airOption' => 'Air option', 'roadOption' => 'Road option', 'railOption' => 'Rail option',
+                        'modeLabel' => 'Shipping method: label', 'seaOption' => 'Sea option', 'airOption' => 'Air option', 'roadOption' => 'Road option', 'railOption' => 'Rail option',
                         'originLabel' => 'From: label', 'originPlaceholder' => 'From: example', 'destinationLabel' => 'To: label', 'destinationPlaceholder' => 'To: example',
                         'containerLabel' => 'Container size: label', 'containerUnsure' => 'Container size: not sure option', 'weightLabel' => 'Weight: label', 'weightPlaceholder' => 'Weight: example',
                         'goodsLabel' => 'Goods: label', 'goodsHint' => 'Goods: help text', 'detailsLabel' => 'Extra details: label',

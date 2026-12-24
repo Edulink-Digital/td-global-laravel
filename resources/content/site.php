@@ -185,11 +185,11 @@ return [
             'icon' => 'radar',
         ],
         [
-            'label' => 'Support 24/7',
+            'label' => 'Phone & WhatsApp support',
             'icon' => 'headset',
         ],
         [
-            'label' => 'Cargo insurance',
+            'label' => 'Documents checked early',
             'icon' => 'shield',
         ],
         [
