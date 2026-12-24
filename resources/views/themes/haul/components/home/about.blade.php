@@ -28,7 +28,7 @@
                 @foreach ($facts as [$label, $value])
                     <div class="px-4 py-5 sm:px-6 {{ $loop->first ? '' : 'border-l border-white/10' }}">
                         <p class="text-sm text-on-dark-muted">{{ $label }}</p>
-                        <p class="mt-1 font-display text-lg font-bold leading-tight text-amber sm:text-xl">{{ $value }}</p>
+                        <p class="mt-1 font-display text-base font-bold leading-tight text-amber sm:text-lg">{{ $value }}</p>
                     </div>
                 @endforeach
             </figcaption>

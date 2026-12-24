@@ -11,7 +11,7 @@
         <x-json-ld :data="\App\Support\Seo::breadcrumbs(array_map(fn ($c, $i) => ['name' => $c['label'], 'path' => $i === $lastIndex ? $path : ($c['href'] ?? $path)], $crumbs, array_keys($crumbs)))" />
     @endif
     <div class="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-        <h1 class="max-w-4xl text-pretty font-display text-5xl font-bold leading-[1.02] sm:text-6xl">{{ $title }}</h1>
+        <h1 class="max-w-4xl text-pretty font-display text-4xl font-bold leading-[1.08] sm:text-5xl">{{ $title }}</h1>
         @if ($intro)
             <div class="mt-5 max-w-2xl text-pretty text-lg text-on-dark lg:text-xl">{{ $intro }}</div>
         @endif

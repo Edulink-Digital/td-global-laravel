@@ -11,7 +11,7 @@
     $phone = site('contact.phone');
     $phoneHref = site('contact.phoneHref');
     $email = site('contact.email');
-    $link = 'relative inline-flex h-16 items-center whitespace-nowrap px-4 font-display text-lg font-semibold text-white transition-colors duration-(--duration-hover) hover:bg-asphalt-2 hover:text-amber';
+    $link = 'relative inline-flex h-16 items-center whitespace-nowrap px-4 font-display text-base font-semibold text-white transition-colors duration-(--duration-hover) hover:bg-asphalt-2 hover:text-amber';
     $on = 'text-amber after:absolute after:inset-x-4 after:top-0 after:h-1 after:bg-amber';
 @endphp
 <div class="bg-white">
@@ -22,17 +22,17 @@
                 <li class="flex items-center gap-3">
                     <span class="grid size-12 place-items-center rounded-control bg-steel text-asphalt"><x-lucide name="phone" class="size-5" /></span>
                     <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Call us</span>
-                        @if ($phoneHref)<a href="tel:{{ $phoneHref }}" class="font-display text-xl font-semibold text-asphalt hover:text-navy-700">{{ $phone }}</a>@else<span class="font-display text-xl font-semibold text-asphalt">{{ $phone }}</span>@endif
+                        @if ($phoneHref)<a href="tel:{{ $phoneHref }}" class="font-display text-lg font-semibold text-asphalt hover:text-navy-700">{{ $phone }}</a>@else<span class="font-display text-lg font-semibold text-asphalt">{{ $phone }}</span>@endif
                     </span>
                 </li>
             @endif
             <li class="flex items-center gap-3">
                 <span class="grid size-12 place-items-center rounded-control bg-steel text-asphalt"><x-lucide name="mail" class="size-5" /></span>
-                <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Email us</span><a href="mailto:{{ $email }}" class="font-display text-xl font-semibold text-asphalt hover:text-navy-700">{{ $email }}</a></span>
+                <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Email us</span><a href="mailto:{{ $email }}" class="font-display text-lg font-semibold text-asphalt hover:text-navy-700">{{ $email }}</a></span>
             </li>
             <li class="flex items-center gap-3">
                 <span class="grid size-12 place-items-center rounded-control bg-steel text-asphalt"><x-lucide name="package-search" class="size-5" /></span>
-                <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Your shipment</span><a href="/track" class="font-display text-xl font-semibold text-asphalt hover:text-navy-700">Track it now</a></span>
+                <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Your shipment</span><a href="/track" class="font-display text-lg font-semibold text-asphalt hover:text-navy-700">Track it now</a></span>
             </li>
         </ul>
     </div>
@@ -64,7 +64,7 @@
             </ul>
         </nav>
 
-        <a href="/" class="flex items-center font-display text-xl font-semibold text-white lg:hidden">{{ site('shortName') }}</a>
+        <a href="/" class="flex items-center font-display text-lg font-semibold text-white lg:hidden">{{ site('shortName') }}</a>
 
         <div class="flex items-stretch">
             <div data-collapsible-search class="hidden items-center lg:flex">
@@ -83,7 +83,7 @@
                     <span class="sr-only">{{ label('a11y.searchButton') }}</span>
                 </button>
             </div>
-            <a href="/quote" class="haul-cut hidden items-center gap-2 bg-amber pl-10 pr-7 font-display text-lg font-semibold text-asphalt transition-colors hover:bg-white sm:inline-flex">
+            <a href="/quote" class="haul-cut hidden items-center gap-2 bg-amber pl-10 pr-7 font-display text-base font-semibold text-asphalt transition-colors hover:bg-white sm:inline-flex">
                 {{ label('buttons.getQuote') }}<x-lucide name="arrow-right" class="arrow-nudge size-5" />
             </a>
             <button type="button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-menu" class="inline-flex w-14 items-center justify-center text-white lg:hidden">
@@ -104,7 +104,7 @@
             <ul class="grid">
                 @foreach (array_merge($primaryNav, $companyNav) as $item)
                     @php($active = nav_active($item['href']))
-                    <li><a href="{{ safe_url($item['href']) }}" @if ($active) aria-current="page" @endif class="flex min-h-12 items-center border-b border-line px-1 font-display text-xl font-semibold {{ $active ? 'bg-steel text-asphalt' : 'text-asphalt' }}">{{ $item['label'] }}</a></li>
+                    <li><a href="{{ safe_url($item['href']) }}" @if ($active) aria-current="page" @endif class="flex min-h-12 items-center border-b border-line px-1 font-display text-lg font-semibold {{ $active ? 'bg-steel text-asphalt' : 'text-asphalt' }}">{{ $item['label'] }}</a></li>
                 @endforeach
             </ul>
             <div class="mt-4 grid gap-2 sm:grid-cols-2">

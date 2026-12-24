@@ -13,9 +13,9 @@
             <li aria-hidden="true" class="haul-road absolute left-8 top-8 hidden h-1 w-[calc(100%-4rem)] lg:block"></li>
             @foreach ($steps as $i => $step)
                 <li class="relative flex gap-6 lg:block">
-                    <span class="relative grid size-16 shrink-0 place-items-center rounded-full bg-amber font-display text-3xl font-bold text-asphalt">{{ $i + 1 }}</span>
+                    <span class="relative grid size-16 shrink-0 place-items-center rounded-full bg-amber font-display text-2xl font-bold text-asphalt">{{ $i + 1 }}</span>
                     <div>
-                        <h3 class="font-display text-2xl font-bold lg:mt-6">{{ $step['title'] }}</h3>
+                        <h3 class="font-display text-xl font-bold lg:mt-6">{{ $step['title'] }}</h3>
                         <p class="mt-2 text-on-dark">{{ $step['body'] }}</p>
                     </div>
                 </li>

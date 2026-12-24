@@ -13,7 +13,7 @@
     <ul data-reveal-group class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         @foreach ($facts as $f)
             <li class="flex items-center gap-4">
-                <span class="whitespace-nowrap font-display text-5xl font-bold leading-none tabular-nums">{{ $f['value'] }}</span>
+                <span class="whitespace-nowrap font-display text-4xl font-bold leading-none tabular-nums">{{ $f['value'] }}</span>
                 <span class="max-w-[11rem] font-semibold leading-snug">{{ $f['label'] }}</span>
             </li>
         @endforeach

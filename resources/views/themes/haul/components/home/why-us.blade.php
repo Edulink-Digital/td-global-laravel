@@ -14,7 +14,7 @@
                         <x-lucide :name="$icons[$item['icon']] ?? 'check'" class="size-7" />
                     </span>
                     <div>
-                        <h3 class="font-display text-2xl font-bold text-asphalt">{{ $item['title'] }}</h3>
+                        <h3 class="font-display text-xl font-bold text-asphalt">{{ $item['title'] }}</h3>
                         <p class="mt-1 text-muted">{{ $item['body'] }}</p>
                     </div>
                 </li>

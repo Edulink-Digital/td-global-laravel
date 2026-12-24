@@ -5,16 +5,16 @@
     (resources/js/haul.js). Without script the first slide shows.
 --}}
 @php($slides = content('home.slides'))
-<section aria-roledescription="carousel" aria-label="Highlights" data-haul-slider class="on-dark relative isolate h-[min(88svh,46rem)] min-h-[36rem] overflow-hidden bg-asphalt text-white">
+<section aria-roledescription="carousel" aria-label="Highlights" data-haul-slider class="on-dark relative isolate h-[min(88svh,46rem)] min-h-[44rem] sm:min-h-[40rem] overflow-hidden bg-asphalt text-white">
     <h1 class="sr-only">{{ page_text('home.heading') }}</h1>
     @foreach ($slides as $i => $slide)
         <div data-slide @if ($i === 0) data-active @endif role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count($slides) }}" class="haul-slide absolute inset-0">
             <div class="absolute inset-0 -z-10 overflow-hidden"><x-photo :name="$slide['photos'][0]" sizes="100vw" :decorative="true" :priority="$i === 0" /></div>
             <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_38_46/0.92)_0%,rgb(31_38_46/0.75)_45%,rgb(31_38_46/0.2)_100%)]"></div>
-            <div class="mx-auto flex h-full max-w-7xl flex-col justify-center px-4 pb-24 sm:px-6 lg:px-8">
+            <div class="mx-auto flex h-full max-w-7xl flex-col justify-center px-4 pb-44 sm:px-6 sm:pb-48 lg:px-8">
                 <div class="max-w-2xl">
-                    <p class="haul-rise flex items-center gap-3 font-display text-xl font-semibold text-amber"><span aria-hidden="true" class="haul-rule"></span>{{ $slide['eyebrow'] }}</p>
-                    <h2 class="haul-rise mt-5 font-display text-[clamp(2.75rem,6.4vw,5.25rem)] font-bold leading-[0.98]">{{ $slide['title'] }}</h2>
+                    <p class="haul-rise flex items-center gap-3 font-display text-lg font-semibold text-amber"><span aria-hidden="true" class="haul-rule"></span>{{ $slide['eyebrow'] }}</p>
+                    <h2 class="haul-rise mt-5 font-display text-balance text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.05]">{{ $slide['title'] }}</h2>
                     <div class="haul-rise">
                         <p class="mt-6 max-w-xl text-lg text-on-dark sm:text-xl">{{ $slide['body'] }}</p>
                         <div class="mt-9 flex flex-wrap gap-3">

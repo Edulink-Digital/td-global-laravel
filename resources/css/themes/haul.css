@@ -1,13 +1,13 @@
 /*
  * Theme 2, "Haulage" (App\Support\Theme). A corporate trucking look: asphalt chrome, road-line amber for actions,
- * Barlow (a typeface drawn from highway signs) for everything, small 2px corners. Only applies inside body.theme-haul,
+ * Barlow (a typeface drawn from highway signs) for everything, at its normal width (the condensed cut made headings look stretched), small 2px corners. Only applies inside body.theme-haul,
  * so the original theme is untouched. Pages the theme does not redraw are recoloured through the tokens below.
  *
  * Contrast checked: ink #222a33 on white 14.6:1; muted #56606b on white 6.2:1, on steel 5.6:1; asphalt text on amber
  * 8.9:1; white on asphalt 15:1; amber on asphalt 8.9:1; links and focus are asphalt (15:1 on white).
  */
 .theme-haul {
-  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
 
   --color-asphalt: #1f262e;

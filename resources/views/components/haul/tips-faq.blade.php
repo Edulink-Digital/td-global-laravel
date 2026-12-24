@@ -19,7 +19,7 @@
                 <div data-reveal-group class="mt-10 grid gap-3">
                     @foreach ($faq as $i => $q)
                         <details class="group bg-white" @if ($i === 0) open @endif>
-                            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-display text-xl font-bold text-asphalt group-open:bg-asphalt group-open:text-white [&::-webkit-details-marker]:hidden">
+                            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-display text-lg font-bold text-asphalt group-open:bg-asphalt group-open:text-white [&::-webkit-details-marker]:hidden">
                                 {{ $q['question'] }}
                                 <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-control bg-amber text-asphalt transition-transform group-open:rotate-45"><x-lucide name="plus" class="size-5" /></span>
                             </summary>
@@ -27,7 +27,7 @@
                         </details>
                     @endforeach
                 </div>
-                <a href="/clearing-agent-gelephu#faq-heading" class="mt-8 inline-flex items-center gap-2 font-display text-lg font-semibold text-asphalt">More questions and answers<x-lucide name="arrow-right" class="arrow-nudge size-4" /></a>
+                <a href="/clearing-agent-gelephu#faq-heading" class="mt-8 inline-flex items-center gap-2 font-display text-base font-semibold text-asphalt">More questions and answers<x-lucide name="arrow-right" class="arrow-nudge size-4" /></a>
             </div>
         @endif
     </div>

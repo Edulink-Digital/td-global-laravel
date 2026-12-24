@@ -13,9 +13,9 @@
                 <li class="group relative flex gap-5 p-7 lg:p-9 {{ $it['tone'] }}">
                     <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-control {{ $it['iconTone'] }}"><x-lucide :name="$it['icon']" class="size-7" /></span>
                     <div>
-                        <h2 class="font-display text-2xl font-bold">{{ $it['title'] }}</h2>
+                        <h2 class="font-display text-xl font-bold">{{ $it['title'] }}</h2>
                         <p class="mt-2">{{ $it['body'] }}</p>
-                        <a href="{{ $it['href'] }}" class="mt-4 inline-flex items-center gap-2 font-display text-lg font-semibold after:absolute after:inset-0 {{ $it['linkTone'] }}">{{ $it['link'] }}<x-lucide name="arrow-right" class="arrow-nudge size-4" /></a>
+                        <a href="{{ $it['href'] }}" class="mt-4 inline-flex items-center gap-2 font-display text-base font-semibold after:absolute after:inset-0 {{ $it['linkTone'] }}">{{ $it['link'] }}<x-lucide name="arrow-right" class="arrow-nudge size-4" /></a>
                     </div>
                 </li>
             @endforeach

@@ -65,7 +65,7 @@
                 </ul>
             </div>
             <div class="rounded-card bg-asphalt-2 p-6 sm:p-8">
-                <{{ $panelHeading }} class="font-display text-2xl font-semibold text-white">{{ page_text('contactPanel.formTitle') }}</{{ $panelHeading }}>
+                <{{ $panelHeading }} class="font-display text-xl font-semibold text-white">{{ page_text('contactPanel.formTitle') }}</{{ $panelHeading }}>
                 <p class="mt-1 mb-6 text-on-dark-muted">{{ page_text('contactPanel.formNote') }}</p>
                 @include('forms.contact', ['tone' => 'dark'])
             </div>

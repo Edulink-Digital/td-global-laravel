@@ -11,10 +11,10 @@
                 <li class="flex flex-col bg-steel">
                     <div class="on-dark bg-asphalt px-8 py-8 text-white">
                         <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-display text-3xl font-bold">{{ $size['name'] }}</h3>
+                            <h3 class="font-display text-2xl font-bold">{{ $size['name'] }}</h3>
                             <x-lucide name="container" class="size-9 text-amber" />
                         </div>
-                        <p class="mt-4 font-display text-5xl font-bold text-amber tabular-nums"><span class="text-2xl text-on-dark">From </span>{{ \App\Support\Rates::nu((int) $from) }}</p>
+                        <p class="mt-4 font-display text-4xl font-bold text-amber tabular-nums"><span class="text-2xl text-on-dark">From </span>{{ \App\Support\Rates::nu((int) $from) }}</p>
                         <p class="mt-1 text-on-dark">Full package, Kolkata to Gelephu</p>
                     </div>
                     <table class="w-full flex-1 text-left">
@@ -22,7 +22,7 @@
                         <thead><tr class="text-muted"><th scope="col" class="px-8 pb-2 pt-6 font-semibold">Cargo weight</th><th scope="col" class="px-8 pb-2 pt-6 text-right font-semibold">Price</th></tr></thead>
                         <tbody>
                             @foreach ($size['bands'] as $band)
-                                <tr class="odd:bg-white"><td class="px-8 py-4 font-semibold text-asphalt">{{ $band['label'] }}</td><td class="px-8 py-4 text-right font-display text-xl font-bold text-asphalt tabular-nums">{{ \App\Support\Rates::nu((int) $band['price']) }}</td></tr>
+                                <tr class="odd:bg-white"><td class="px-8 py-4 font-semibold text-asphalt">{{ $band['label'] }}</td><td class="px-8 py-4 text-right font-display text-lg font-bold text-asphalt tabular-nums">{{ \App\Support\Rates::nu((int) $band['price']) }}</td></tr>
                             @endforeach
                         </tbody>
                     </table>

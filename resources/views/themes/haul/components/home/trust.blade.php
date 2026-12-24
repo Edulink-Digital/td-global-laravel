@@ -18,7 +18,7 @@
                         <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-control bg-amber text-asphalt">
                             <x-lucide :name="$icons[$b['icon']] ?? 'check'" class="size-5" />
                         </span>
-                        <span class="font-display text-xl font-semibold">{{ $b['label'] }}</span>
+                        <span class="font-display text-lg font-semibold">{{ $b['label'] }}</span>
                     </li>
                 @endforeach
             </ul>

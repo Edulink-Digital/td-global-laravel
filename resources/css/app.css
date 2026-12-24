@@ -7,8 +7,7 @@
 /* Theme 2 (Haulage) fonts and styles; they only apply inside body.theme-haul. */
 @import "@fontsource/barlow/400.css";
 @import "@fontsource/barlow/600.css";
-@import "@fontsource/barlow-condensed/600.css";
-@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow/700.css";
 @import "tailwindcss";
 @source "../views";
 @source "../js";
