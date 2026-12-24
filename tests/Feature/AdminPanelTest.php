@@ -31,7 +31,7 @@ class AdminPanelTest extends TestCase
 
     private const PAGES = [SiteSettings::class, Menus::class, HomePage::class, PricingPage::class, ServicesPage::class, ArticlesPage::class, FaqPage::class, ProcessPage::class, PhotosPage::class, PageText::class, ButtonsAndForms::class];
 
-    private const PUBLIC = ['/', '/about', '/services', '/services/import-clearance', '/blog', '/blog/invoice-and-packing-list-must-match', '/pricing', '/calculator', '/contact', '/quote', '/clearing-agent-gelephu', '/credits', '/search?q=clearance'];
+    private const PUBLIC = ['/', '/about', '/services', '/services/import-clearance', '/blog', '/blog/invoice-and-packing-list-must-match', '/pricing', '/contact', '/quote', '/clearing-agent-gelephu', '/credits', '/search?q=clearance'];
 
     private function admin(): User
     {
@@ -273,14 +273,14 @@ class AdminPanelTest extends TestCase
         $l = $labels->get('data');
         $l['labels']['a11y']['skip'] = 'Jump to the content';
         $l['labels']['a11y']['searchPlaceholder'] = 'Find…';
-        $l['labels']['calculatorForm']['packagePrice'] = 'Starting fee';
+        $l['labels']['transportForm']['title'] = 'Moving goods';
         $labels->set('data', $l)->call('save')->assertHasNoFormErrors();
 
         $this->get('/credits')->assertSee('Image credits')->assertSee('Pema Dorji');
         $this->get('/')->assertSee('Copyright '.date('Y').' TD Global Clearing &amp; Logistics Pte. Ltd.', false)->assertSee('Jump to the content')->assertSee('placeholder="Find…"', false);
         $this->get('/no-such-page')->assertNotFound()->assertSee('Nothing here');
         $this->get('/search?q=clearance')->assertSee('matches for clearance');
-        $this->get('/calculator')->assertSee('Starting fee');
+        $this->get('/quote')->assertSee('Moving goods');
     }
 
     public function test_the_user_guide_is_in_the_admin_for_admins_only(): void

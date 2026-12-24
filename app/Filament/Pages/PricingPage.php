@@ -18,15 +18,15 @@ class PricingPage extends ContentPage
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $navigationLabel = 'Pricing & calculator';
+    protected static ?string $navigationLabel = 'Container package & rates';
 
-    protected static ?string $title = 'Rates & cost calculators';
+    protected static ?string $title = 'Container package, rates & transport estimate';
 
     protected static ?string $slug = 'pricing';
 
     protected static ?string $previewUrl = '/pricing';
 
-    protected static ?string $intro = 'The container rates on the Home and Pricing pages. The cost calculator uses the same numbers. The transport estimate on the Calculator page uses the numbers in the Transport sections.';
+    protected static ?string $intro = 'Container prices are for staff only and never appear on the website. The container names, weights and package details do, on the Home and What’s included pages. The transport estimate on the Get Quote page uses the numbers in the Transport sections.';
 
     protected static function files(): array
     {
@@ -41,7 +41,7 @@ class PricingPage extends ContentPage
         $places = array_combine(content('transport.places'), content('transport.places'));
 
         return [
-            Section::make('Container rates')->schema([
+            Section::make('Container rates')->description('Prices here are your own reference for writing quotes. Visitors never see them.')->schema([
                 Repeater::make('containers.sizes')->hiddenLabel()->collapsible()->addActionLabel('Add a container size')
                     ->itemLabel(fn (array $state) => $state['name'] ?? 'Container')
                     ->columns(2)->schema([

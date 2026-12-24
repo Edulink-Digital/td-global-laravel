@@ -113,7 +113,7 @@
             <p class="mx-auto mt-4 max-w-2xl text-lg text-on-dark-muted">{{ page_text('agent.ctaText') }}</p>
             <div class="mt-8 flex flex-wrap justify-center gap-3">
                 <x-button-link href="/quote">{{ label('buttons.requestQuote') }}</x-button-link>
-                <x-button-link href="/calculator" variant="outline-light">{{ label('buttons.estimateCost') }}</x-button-link>
+                <x-button-link href="/pricing" variant="outline-light">{{ label('buttons.seeIncluded') }}</x-button-link>
             </div>
         </x-container>
     </section>

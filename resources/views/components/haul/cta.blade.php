@@ -1,4 +1,4 @@
-{{-- Theme 2 call to action: the calculator offer over a dock photo, with the amber price block on the right. --}}
+{{-- Theme 2 call to action: the quote offer over a dock photo, with the buttons on the right. --}}
 <section aria-labelledby="calc-heading" class="on-dark relative isolate overflow-hidden bg-asphalt text-white">
     <div aria-hidden="true" class="absolute inset-0 -z-10"><x-photo name="heroDock" sizes="100vw" :decorative="true" /></div>
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-asphalt/85"></div>
@@ -7,8 +7,8 @@
             <x-slot:intro><p>{{ content('home.sections.calculator.intro') }}</p></x-slot:intro>
         </x-section-heading>
         <div data-reveal class="flex flex-wrap gap-3 lg:justify-end">
-            <x-button-link href="/calculator">{{ content('home.sections.calculator.button') }}<x-lucide name="calculator" class="size-5" /></x-button-link>
-            <x-button-link href="/quote" variant="outline-light">{{ label('buttons.exactQuote') }}</x-button-link>
+            <x-button-link href="/quote">{{ content('home.sections.calculator.button') }}<x-lucide name="arrow-right" class="arrow-nudge size-5" /></x-button-link>
+            <x-button-link href="/contact" variant="outline-light">{{ label('buttons.contactUs') }}</x-button-link>
         </div>
     </div>
 </section>

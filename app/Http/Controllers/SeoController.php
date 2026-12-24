@@ -23,7 +23,7 @@ class SeoController extends Controller
     {
         $urls = [
             ['/', 1], ['/clearing-agent-gelephu', 0.9], ['/services', 0.9], ['/contact', 0.8], ['/quote', 0.8],
-            ['/pricing', 0.7], ['/about', 0.7], ['/calculator', 0.6], ['/blog', 0.6],
+            ['/pricing', 0.7], ['/about', 0.7], ['/blog', 0.6],
         ];
         foreach (Content::services() as $s) {
             $urls[] = ["/services/{$s['slug']}", 0.8];

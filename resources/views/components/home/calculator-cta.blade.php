@@ -6,6 +6,6 @@
         <x-section-heading id="calc-heading" :eyebrow="content('home.sections.calculator.eyebrow')" :title="content('home.sections.calculator.title')">
             <x-slot:intro><p>{{ content('home.sections.calculator.intro') }}</p></x-slot:intro>
         </x-section-heading>
-        <x-button-link href="/calculator" variant="primary" class="mt-8">{{ content('home.sections.calculator.button') }}</x-button-link>
+        <x-button-link href="/quote" variant="primary" class="mt-8">{{ content('home.sections.calculator.button') }}</x-button-link>
     </x-container>
 </section>

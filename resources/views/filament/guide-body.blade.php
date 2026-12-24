@@ -75,18 +75,17 @@
                 <tr><td>Home page section headings</td><td>Home page</td><td>Section headings tab</td></tr>
                 <tr><td>Why choose us, document tips, trust badges, partners</td><td>Home page</td><td>Why choose us, Partners &amp; badges tabs</td></tr>
                 <tr><td>Team members and testimonials</td><td>Home page</td><td>Team, Testimonials tabs</td></tr>
-                <tr><td>Heading and intro of the About, Services, Pricing, Calculator, Contact, Quote and Blog pages</td><td>Page text</td><td>One tab per page</td></tr>
+                <tr><td>Heading and intro of the About, Services, What’s included, Contact, Quote and Blog pages</td><td>Page text</td><td>One tab per page</td></tr>
                 <tr><td>Registration certificates section on About</td><td>Page text</td><td>About tab</td></tr>
                 <tr><td>Footer sentence, copyright line</td><td>Page text</td><td>Footer tab</td></tr>
                 <tr><td>Photo credits page, "page not found" page, search results wording</td><td>Page text</td><td>Photo credits, Page not found &amp; search tabs</td></tr>
-                <tr><td>Container rates</td><td>Pricing &amp; calculator</td><td></td></tr>
-                <tr><td>Calculator fees and discount</td><td>Pricing &amp; calculator</td><td>Cost calculator box</td></tr>
+                <tr><td>Container rates (staff only, never on the website) and package details</td><td>Container package &amp; rates</td><td></td></tr>
                 <tr><td>Each service and its page</td><td>Services</td><td></td></tr>
                 <tr><td>Blog articles</td><td>Blog articles</td><td></td></tr>
                 <tr><td>Questions and answers on the clearing agent page</td><td>Questions &amp; answers</td><td></td></tr>
                 <tr><td>The four "how it works" steps</td><td>How it works (steps)</td><td></td></tr>
                 <tr><td>Button text such as "Request a free quote" or "Learn more"</td><td>Buttons &amp; forms</td><td>Buttons &amp; links tab</td></tr>
-                <tr><td>Labels and messages on the contact form, quote form and calculator</td><td>Buttons &amp; forms</td><td>Contact form, Quote form, Calculator, Messages tabs</td></tr>
+                <tr><td>Labels and messages on the contact form, quote form and transport estimate</td><td>Buttons &amp; forms</td><td>Contact form, Quote form, Transport estimate, Messages tabs</td></tr>
                 <tr><td>Text read by screen readers, the search box hint</td><td>Buttons &amp; forms</td><td>Hidden text tab</td></tr>
                 <tr><td>Any photo on the website</td><td>Photos</td><td></td></tr>
             </tbody>
@@ -146,10 +145,10 @@
     <article>
         <h3>Change the container rates</h3>
         <ol class="steps">
-            <li>Open <strong>Pricing &amp; calculator</strong>.</li>
+            <li>Open <strong>Container package &amp; rates</strong>. The prices are your own reference for writing quotes; visitors never see them.</li>
             <li>In <em>Container rates</em>, edit each weight band: the weight as shown, the heaviest tonnage it covers (<em>Up to</em>) and the price as a plain figure (for example <code>154000</code>). Keep the bands lightest first.</li>
             <li>In <em>Package details</em>, edit what is included, what is not, the terms and the documents needed.</li>
-            <li>Save, then try the calculator on the website. It uses the same numbers.</li>
+            <li>Save. The package details appear on the What’s included page.</li>
         </ol>
     </article>
 
@@ -184,7 +183,7 @@
         <h3>Change a button or form label</h3>
         <ol class="steps">
             <li>Open <strong>Buttons &amp; forms</strong>.</li>
-            <li>Pick the tab: <em>Buttons &amp; links</em> for text like "Learn more", <em>Contact form</em>, <em>Quote form</em> or <em>Calculator</em> for field labels, <em>Messages</em> for what visitors read after sending.</li>
+            <li>Pick the tab: <em>Buttons &amp; links</em> for text like "Learn more", <em>Contact form</em>, <em>Quote form</em> or <em>Transport estimate</em> for field labels, <em>Messages</em> for what visitors read after sending.</li>
             <li>In <em>Messages</em>, <code>{name}</code> and <code>{email}</code> insert what the visitor typed.</li>
         </ol>
     </article>

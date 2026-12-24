@@ -6,7 +6,7 @@ return [
     'slides' => [
         ['eyebrow' => 'Efficient, reliable and on-time customs clearance', 'title' => 'Streamlined customs clearance solutions', 'body' => 'We handle declarations, duties and documentation so your cargo keeps moving — at the border, the dry port or the airport.', 'cta' => ['label' => 'Get a free quote', 'href' => '/quote'], 'photos' => ['heroRoad', 'heroAir', 'heroDock']],
         ['eyebrow' => 'Import & export', 'title' => 'Paperwork checked before your cargo arrives', 'body' => 'We review your documents ahead of arrival, so problems are fixed early — not while your truck waits at the border.', 'cta' => ['label' => 'Explore our services', 'href' => '/services'], 'photos' => ['heroDocs1', 'heroDocs2', 'heroDocs3']],
-        ['eyebrow' => 'Clear pricing', 'title' => 'Know your container cost up front', 'body' => 'See the full-package price for a 20 ft or 40 ft container from Kolkata to Gelephu, then confirm it with a broker.', 'cta' => ['label' => 'Calculate your cost', 'href' => '/calculator'], 'photos' => ['heroCost1', 'heroCost2', 'heroCost3']],
+        ['eyebrow' => 'Free quote', 'title' => 'One clear price for your container', 'body' => 'Tell us the container size and what is inside. A broker replies with one full-package price.', 'cta' => ['label' => 'Get Quote', 'href' => '/quote'], 'photos' => ['heroCost1', 'heroCost2', 'heroCost3']],
     ],
     'sections' => [
         'about' => [
@@ -32,15 +32,15 @@ return [
         'team' => ['eyebrow' => 'Our team', 'title' => 'Meet our team'],
         'partners' => ['title' => 'Our partners'],
         'calculator' => [
-            'eyebrow' => 'Calculate cost',
-            'title' => 'Cost calculator',
-            'intro' => 'Pick your container size and cargo weight to see the full-package price from Kolkata to Gelephu.',
-            'button' => 'Calculate container cost',
+            'eyebrow' => 'Free quote',
+            'title' => 'Get a price for your shipment',
+            'intro' => 'Tell us what you are moving, where from and where to. A broker replies by email with a clear price.',
+            'button' => 'Get Quote',
         ],
         'pricing' => [
-            'eyebrow' => 'Pricing',
-            'title' => 'Container rates, full package',
-            'note' => 'Proposed rates by container weight, Kolkata to Gelephu. Your broker confirms the final price in your quote.',
+            'eyebrow' => 'Full package',
+            'title' => 'Container transport and clearance',
+            'note' => 'Transport, clearance and our service charges in one price. Choose your container and we will send you a quote.',
         ],
         'testimonials' => ['title' => 'What our clients say'],
         'trust' => ['title' => 'Your trusted customs clearance partner worldwide', 'button' => 'Make a custom request'],

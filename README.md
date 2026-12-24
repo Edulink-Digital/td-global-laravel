@@ -8,7 +8,7 @@ A complete rebuild of the Next.js site ([`Edulink-Trading-Website`](https://gith
 
 ## What it does
 
-**Public site:** home, services (and a page per service), pricing, cost calculator, quote and contact forms, about (with certificates viewer), blog, the Gelephu Mindfulness City landing page, search, photo credits, a 404 page, `robots.txt` and `sitemap.xml`.
+**Public site:** home, services (and a page per service), what's included, quote (with a transport estimate) and contact forms, about (with certificates viewer), blog, the Gelephu Mindfulness City landing page, search, photo credits, a 404 page, `robots.txt` and `sitemap.xml`.
 
 **Tracking:**
 - `/track` — the **tracking number alone** shows the stages, dates and the notes staff chose to show. Nothing about the client. Rate limited per visitor.
@@ -25,7 +25,7 @@ A complete rebuild of the Next.js site ([`Edulink-Trading-Website`](https://gith
 
 **Staff workspace:** a sidebar workspace (Shipments, New request, Clients, and for super admins Team and Telegram). Find a shipment from anywhere (press `/`, type a tracking number or just its 6-character code), search, sort and filter by stage, change a shipment's stage straight from the list, export CSV, assign shipments to team members, and switch to compact rows. A light or dark theme follows the device and can be changed in the account menu. On phones the filters fold away and shipment pages have a jump bar.
 
-**Website admin (`/admin`, super admins only):** a Filament panel for editing the public site without touching code: company and contact details, menus and footer links, the home page (banner, section headings, why-us, team, testimonials, partners, badges), pricing packs and calculator rates, the wording of every page (About, Services, Pricing, Contact, Quote, Blog, Clearing agent, service pages and the footer, in *Page text*; button text, form labels and form messages and screen-reader text in *Buttons & forms*; photo credits, the 404 and search pages and the footer in *Page text*), services, blog articles, FAQs, the "how it works" steps, and every photo (upload your own). Sign in with the same username and password as `/staff`; other staff get a 403. A *User guide* page inside the admin explains every task (source: `resources/views/filament/guide-body.blade.php`). Edits are saved in the `content_overrides` table on top of the defaults in `resources/content`, each page has "Back to the original text", and the tracking system is not part of it.
+**Website admin (`/admin`, super admins only):** a Filament panel for editing the public site without touching code: company and contact details, menus and footer links, the home page (banner, section headings, why-us, team, testimonials, partners, badges), container package and rates (prices are staff only), the wording of every page (About, Services, Pricing, Contact, Quote, Blog, Clearing agent, service pages and the footer, in *Page text*; button text, form labels and form messages and screen-reader text in *Buttons & forms*; photo credits, the 404 and search pages and the footer in *Page text*), services, blog articles, FAQs, the "how it works" steps, and every photo (upload your own). Sign in with the same username and password as `/staff`; other staff get a 403. A *User guide* page inside the admin explains every task (source: `resources/views/filament/guide-body.blade.php`). Edits are saved in the `content_overrides` table on top of the defaults in `resources/content`, each page has "Back to the original text", and the tracking system is not part of it.
 
 **Notifications:** email (plain text) and Telegram to clients, per client preference; Telegram bot commands `/start`, `/status`, `/stop`, `/chatid`.
 
@@ -52,10 +52,10 @@ See **[docs/DEPLOY.md](docs/DEPLOY.md)** (cPanel shared hosting, step by step, i
 
 | To change… | Edit |
 |---|---|
-| Company details, phone, email, services, plans, team, FAQs, articles, calculator rates, photos | **`/admin`** (super admins). The shipped defaults are in `resources/content/*.php`; `[IN BRACKETS]` values are placeholders and hide themselves. Admin pages: `app/Filament/Pages`; how edits are layered: `app/Support/Content.php` |
+| Company details, phone, email, services, plans, team, FAQs, articles, container rates (staff only, never shown publicly), photos | **`/admin`** (super admins). The shipped defaults are in `resources/content/*.php`; `[IN BRACKETS]` values are placeholders and hide themselves. Admin pages: `app/Filament/Pages`; how edits are layered: `app/Support/Content.php` |
 | Colours, spacing, motion timings | `resources/css/app.css` (`@theme`) |
 | Page layouts | `resources/views` (`components/home/*` are the home sections) |
-| Header menus, carousels, scroll reveal, calculator, forms | `resources/js` |
+| Header menus, carousels, scroll reveal, transport estimate, forms | `resources/js` |
 | Tracking logic | `app/Http/Controllers/TrackController.php`, `app/Services/Notify.php`, `app/Support/Messages.php` |
 | Staff screens | `app/Http/Controllers/Staff`, `resources/views/staff` |
 | Telegram bot | `app/Http/Controllers/TelegramWebhookController.php`, `app/Services/Telegram.php` |

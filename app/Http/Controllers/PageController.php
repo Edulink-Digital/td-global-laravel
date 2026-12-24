@@ -36,12 +36,17 @@ class PageController extends Controller
     public function quote(Request $request)
     {
         $plan = $request->query('plan');
-        $selected = collect(\App\Support\Rates::packages())->firstWhere('name', $plan)['name'] ?? null;
+        $selected = in_array($plan, \App\Support\Rates::packages(), true) ? $plan : null;
+        $size = collect(content('containers.sizes'))->firstWhere('key', $request->query('container'));
+        $prefill = $size ? ['container' => $size['name']] : [];
 
         // From the transport estimate: rebuilt from known names, so nothing typed into the address is shown.
         [$load, $from, $to, $kg] = array_map(fn ($k) => is_string($v = $request->query($k)) ? $v : '', ['load', 'from', 'to', 'kg']);
-        $selected ??= \App\Support\Transport::planLabel($load, $from, $to, (float) $kg);
+        if ($trip = \App\Support\Transport::planLabel($load, $from, $to, (float) $kg)) {
+            $selected ??= $trip;
+            $prefill += ['origin' => $from, 'destination' => $to, 'weight' => (string) round((float) $kg / 1000, 3)];
+        }
 
-        return view('pages.quote', ['selected' => $selected]);
+        return view('pages.quote', ['selected' => $selected, 'prefill' => $prefill]);
     }
 }

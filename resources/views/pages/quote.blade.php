@@ -5,12 +5,12 @@
 ])
 
 @section('content')
-    <x-page-header :title="page_text('quote.title')" path="/quote" :crumbs="[['label' => 'Request a quote']]">
+    <x-page-header :title="page_text('quote.title')" path="/quote" :crumbs="[['label' => 'Get Quote']]">
         <x-slot:intro><p>{{ page_text('quote.intro') }}</p></x-slot:intro>
     </x-page-header>
     <x-container class="grid gap-12 py-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-16 lg:py-24">
         <div>
-            @include('forms.quote', ['plan' => $selected])
+            @include('forms.quote', ['plan' => $selected, 'prefill' => $prefill])
         </div>
 
         {{-- Beside the form: what happens after sending it, and another way to reach us. --}}
@@ -44,4 +44,13 @@
             </section>
         </aside>
     </x-container>
+
+    {{-- The rough transport estimate (moved here from the old calculator page; #transport links still land on it). --}}
+    <section id="transport" aria-labelledby="transport-heading" class="scroll-mt-28 bg-sand py-16 lg:py-24">
+        <x-container>
+            <h2 id="transport-heading" class="font-display text-3xl font-semibold text-navy-900">{{ label('transportForm.title') }}</h2>
+            <p class="mt-3 mb-10 max-w-2xl text-muted">{{ label('transportForm.intro') }}</p>
+            @include('pages.transport-form')
+        </x-container>
+    </section>
 @endsection

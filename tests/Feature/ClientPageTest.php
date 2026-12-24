@@ -122,7 +122,7 @@ class ClientPageTest extends TestCase
             $this->assertMatchesRegularExpression('#<h1[^>]*>'.preg_quote($title, '#').'</h1>#', $html, "{$url} has its own title");
             $this->assertStringContainsString('Staff workspace', $html);
             $this->assertStringNotContainsString('Request a quote', $html, 'no public footer');
-            $this->assertStringNotContainsString('Cost calculator', $html, 'no public menu');
+            $this->assertStringNotContainsString('Get Quote', $html, 'no public menu');
             $this->assertStringNotContainsString('on-dark bg-navy-900 text-white">', $html, 'no big banner');
         }
     }
@@ -130,7 +130,7 @@ class ClientPageTest extends TestCase
     public function test_the_sign_in_page_is_a_plain_card(): void
     {
         $html = $this->get('/staff/login')->assertOk()->assertSee('Staff sign in')->getContent();
-        $this->assertStringNotContainsString('Cost calculator', $html);
+        $this->assertStringNotContainsString('Get Quote', $html);
         $this->assertStringNotContainsString('Request a quote', $html);
         $this->assertStringNotContainsString('Staff workspace', $html, 'no sidebar before sign-in');
     }

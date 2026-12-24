@@ -37,17 +37,6 @@ class Seo
         return 'Clearing Agent in Gelephu Mindfulness City | '.self::titleBrand();
     }
 
-    private static function planPriceRange(): ?string
-    {
-        $nums = array_column(Rates::packages(), 'price');
-        if (! $nums) {
-            return null;
-        }
-        $fmt = fn (int $n) => 'Nu. '.number_format($n);
-
-        return $fmt(min($nums)).' - '.$fmt(max($nums));
-    }
-
     /** The business itself: a local clearing agent. Referenced from every other node by @id. */
     public static function organization(): array
     {
@@ -89,7 +78,6 @@ class Seo
                 ['@type' => 'Country', 'name' => 'Bhutan'],
             ],
             'knowsAbout' => array_column(Content::services(), 'title'),
-            'priceRange' => self::planPriceRange(),
             'foundingDate' => $legal['incorporated'],
             'identifier' => ['@type' => 'PropertyValue', 'propertyID' => 'UEN', 'value' => $legal['uen']],
         ];

@@ -1,6 +1,7 @@
 <?php
 
 // Container rates (full package, Kolkata to Gelephu), from the company's proposal. Prices are in Ngultrum.
+// The prices are for staff reference only (admin > Container package): no public page may show them.
 // A weight belongs to the first band whose `upTo` (metric tonnes) it does not exceed.
 
 return [
@@ -28,10 +29,10 @@ return [
     ],
     'detentionPerNight' => 5000,
     'included' => [
-        'Transportation from Kolkata to the Gelephu MDP area or the designated unloading area in Gelephu',
-        'Kolkata clearance, and India and Bhutan customs clearance',
-        'Port and customs handling at Kolkata',
-        'Gelephu customs clearance (Bhutan)',
+        'Transportation from the port to the agreed unloading area',
+        'Port clearance and transit customs clearance',
+        'Port and customs handling',
+        'Customs clearance at the destination',
         'Our service charges',
     ],
     'excluded' => [
@@ -42,12 +43,12 @@ return [
         'Approvals for restricted items and any other approvals required',
         'Insurance of goods',
         'Indian customs charges',
-        'Transportation beyond Gelephu Town / MDP',
+        'Transportation beyond the agreed unloading area',
     ],
     'terms' => [
         'Port and shipping-line charges, where applicable, are charged at actuals.',
         'Empty-container plot charges, where applicable, are charged at actuals.',
-        'Vehicle detention is charged at Nu. 5,000 per night.',
+        'Vehicle detention is charged per night if the vehicle is held.',
         'Transportation rates are based on current diesel prices and may be revised if diesel prices change significantly.',
     ],
     'documents' => [

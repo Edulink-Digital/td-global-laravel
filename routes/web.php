@@ -17,7 +17,7 @@ Route::view('/clearing-agent-gelephu', 'pages.clearing-agent-gelephu')->name('cl
 Route::get('/search', [PageController::class, 'search'])->name('search');
 Route::view('/credits', 'pages.credits')->name('credits');
 Route::view('/about', 'pages.about')->name('about');
-Route::view('/calculator', 'pages.calculator')->name('calculator');
+Route::redirect('/calculator', '/quote', 301); // the old cost calculator; quotes replaced it
 Route::view('/blog', 'blog.index')->name('blog');
 Route::get('/blog/{slug}', [PageController::class, 'article'])->name('blog.show');
 Route::view('/pricing', 'pages.pricing')->name('pricing');

@@ -35,7 +35,7 @@ class Ui
     private const CARD_LINK = 'group relative transition-[translate,box-shadow,border-color] duration-(--duration-enter) ease-out-quart '
         .'hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift focus-within:-translate-y-1 focus-within:border-brand/40 focus-within:shadow-lift spot-card';
 
-    /** Dark call-out panels on the brand blue (quote steps, sample tracking, calculator result, contact). */
+    /** Dark call-out panels on the brand blue (quote steps, sample tracking, transport estimate, contact). */
     private const PANEL = 'on-dark rounded-card bg-brand-dark p-6 text-white sm:p-8';
 
     /** Filter chips (stage filters on the staff Shipments page): on = the chosen one, off = another choice, empty = a choice with nothing in it. */

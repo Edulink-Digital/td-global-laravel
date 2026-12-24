@@ -33,7 +33,7 @@ return [
     ],
     [
         'question' => 'How much does clearing cost?',
-        'answer' => 'Full-package rates for a container from Kolkata to Gelephu start at Nu. 1,54,000 for a 20 ft container and Nu. 2,00,000 for a 40 ft container, depending on weight. Some charges, such as Bhutan Customs service charges, Indian customs charges and insurance, are extra. Use the cost calculator or request a free quote.',
+        'answer' => 'It depends on the container size, the cargo weight and where the goods are going. Tell us about your shipment and a broker will email you a clear price, free of charge. Some charges, such as Bhutan Customs service charges, Indian customs charges and insurance, are extra.',
     ],
     [
         'question' => 'How do I get started?',

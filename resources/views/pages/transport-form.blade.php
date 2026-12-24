@@ -60,6 +60,6 @@
         <p data-distance hidden class="mt-4 text-on-dark-muted">{{ label('transportForm.distance') }}: <span data-km class="text-white"></span> km</p>
         <p data-border hidden class="mt-3 text-sm text-gold">{{ label('transportForm.border') }}</p>
         <p class="mt-6 border-t border-line-dark pt-6 text-sm text-on-dark-muted">{{ label('transportForm.disclaimer') }}</p>
-        <x-button-link href="/quote" variant="gold" class="mt-6 w-full" data-quote>{{ label('transportForm.button') }}</x-button-link>
+        <x-button-link href="/quote#quote-form" variant="gold" class="mt-6 w-full" data-quote>{{ label('transportForm.button') }}</x-button-link>
     </div>
 </div>

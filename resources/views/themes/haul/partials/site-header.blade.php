@@ -1,6 +1,6 @@
 {{--
     Theme 2 header in two tiers: logo with phone, email and office details on white; under it an asphalt menu bar
-    with search and an amber "Get a quote" block cut on the diagonal. The bar sticks to the top when scrolling.
+    with search and an amber "Track shipment" block cut on the diagonal. The bar sticks to the top when scrolling.
     The data-* hooks are the ones resources/js/header.js drives (Company menu, mobile menu, search).
 --}}
 @php
@@ -29,10 +29,6 @@
             <li class="flex items-center gap-3">
                 <span class="grid size-12 place-items-center rounded-control bg-steel text-asphalt"><x-lucide name="mail" class="size-5" /></span>
                 <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Email us</span><a href="mailto:{{ $email }}" class="font-display text-lg font-semibold text-asphalt hover:text-navy-700">{{ $email }}</a></span>
-            </li>
-            <li class="flex items-center gap-3">
-                <span class="grid size-12 place-items-center rounded-control bg-steel text-asphalt"><x-lucide name="package-search" class="size-5" /></span>
-                <span class="leading-tight"><span class="block text-[0.9375rem] text-muted">Your shipment</span><a href="/track" class="font-display text-lg font-semibold text-asphalt hover:text-navy-700">Track it now</a></span>
             </li>
         </ul>
     </div>
@@ -83,8 +79,8 @@
                     <span class="sr-only">{{ label('a11y.searchButton') }}</span>
                 </button>
             </div>
-            <a href="/quote" class="haul-cut hidden items-center gap-2 bg-amber pl-10 pr-7 font-display text-base font-semibold text-asphalt transition-colors hover:bg-white sm:inline-flex">
-                {{ label('buttons.getQuote') }}<x-lucide name="arrow-right" class="arrow-nudge size-5" />
+            <a href="/track" class="haul-cut hidden items-center gap-2 bg-amber pl-10 pr-7 font-display text-base font-semibold text-asphalt transition-colors hover:bg-white sm:inline-flex">
+                {{ label('buttons.trackShipment') }}<x-lucide name="arrow-right" class="arrow-nudge size-5" />
             </a>
             <button type="button" data-mobile-toggle aria-expanded="false" aria-controls="mobile-menu" class="inline-flex w-14 items-center justify-center text-white lg:hidden">
                 <span data-icon-open><x-lucide name="menu" class="size-6" /></span>
@@ -109,7 +105,7 @@
             </ul>
             <div class="mt-4 grid gap-2 sm:grid-cols-2">
                 <x-button-link href="/quote">{{ label('buttons.getQuote') }}</x-button-link>
-                <x-button-link href="/track" variant="outline">Track shipment</x-button-link>
+                <x-button-link href="/track" variant="outline">{{ label('buttons.trackShipment') }}</x-button-link>
             </div>
         </nav>
     </div>

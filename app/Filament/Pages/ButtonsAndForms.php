@@ -24,7 +24,7 @@ class ButtonsAndForms extends ContentPage
 
     protected static ?string $previewUrl = '/quote';
 
-    protected static ?string $intro = 'The text on buttons and links, the labels on the contact, quote and calculator forms, and the messages visitors see after sending.';
+    protected static ?string $intro = 'The text on buttons and links, the labels on the contact and quote forms and the transport estimate, and the messages visitors see after sending.';
 
     protected static function files(): array
     {
@@ -53,7 +53,6 @@ class ButtonsAndForms extends ContentPage
                     Section::make('Buttons and links used across the website')->columns(2)->schema($this->group('buttons', [
                         'requestQuote' => 'Request a quote (main button)',
                         'getQuote' => 'Get a quote (service pages)',
-                        'exactQuote' => 'Get an exact quote (calculator)',
                         'contactUs' => 'Contact us',
                         'call' => 'Call button',
                         'learnMore' => 'Learn more (service cards)',
@@ -61,8 +60,8 @@ class ButtonsAndForms extends ContentPage
                         'allArticles' => 'All articles',
                         'moreAboutUs' => 'More about us',
                         'agentLink' => 'Link to the Gelephu Mindfulness City clearing-agent page',
-                        'estimateCost' => 'Estimate the cost',
-                        'calculateCost' => 'Calculate cost (home page)',
+                        'trackShipment' => 'Track shipment (top menu)',
+                        'seeIncluded' => 'See what is included',
                         'whatsapp' => 'WhatsApp link',
                         'directions' => 'Get directions',
                         'backToTop' => 'Back to top',
@@ -82,27 +81,18 @@ class ButtonsAndForms extends ContentPage
                         'detailsLegend' => 'Group title', 'planLabel' => 'Label before the chosen plan',
                         'nameLabel' => 'Name: label', 'namePlaceholder' => 'Name: example',
                         'emailLabel' => 'Email: label', 'emailPlaceholder' => 'Email: example',
+                        'phoneLabel' => 'Phone: label', 'phonePlaceholder' => 'Phone: example',
                         'companyLabel' => 'Company: label', 'companyPlaceholder' => 'Company: example',
                     ])),
                     Section::make('Your shipment')->columns(2)->schema($this->group('quoteForm', [
                         'shipmentLegend' => 'Group title', 'directionLabel' => 'Import or export: label',
                         'importOption' => 'Import option', 'exportOption' => 'Export option',
                         'modeLabel' => 'Shipping method: label', 'airOption' => 'Air option', 'roadOption' => 'Road option', 'railOption' => 'Rail option',
+                        'originLabel' => 'From: label', 'originPlaceholder' => 'From: example', 'destinationLabel' => 'To: label', 'destinationPlaceholder' => 'To: example',
+                        'containerLabel' => 'Container size: label', 'containerUnsure' => 'Container size: not sure option', 'weightLabel' => 'Weight: label', 'weightPlaceholder' => 'Weight: example',
                         'goodsLabel' => 'Goods: label', 'goodsHint' => 'Goods: help text', 'detailsLabel' => 'Extra details: label',
                         'submit' => 'Send button',
                     ])),
-                ]),
-                Tab::make('Calculator')->icon('heroicon-o-calculator')->schema([
-                    Section::make('Cost calculator')->columns(2)->schema($this->group('calculatorForm', [
-                        'title' => 'Heading', 'intro' => 'Text under the heading',
-                        'sizeLegend' => 'Container size: title',
-                        'weightLabel' => 'Weight: label', 'weightHint' => 'Weight: help text', 'weightError' => 'Weight: error message',
-                        'nightsLabel' => 'Detention nights: label', 'nightsHint' => 'Detention nights: help text', 'nightsError' => 'Detention nights: error message',
-                        'packagePrice' => 'Breakdown: package price', 'detention' => 'Breakdown: detention',
-                        'estimateTitle' => 'Result box: title', 'estimateCaption' => 'Result box: caption',
-                        'overResult' => 'Result box: weight above the rates', 'badResult' => 'Result box: when the numbers are not valid',
-                        'disclaimer' => 'Result box: small print', 'includedLink' => 'Result box: link to what is included',
-                    ], ['nightsHint', 'disclaimer'], ['nightsHint' => 'Use {rate} for the detention charge per night.'])),
                 ]),
                 Tab::make('Transport estimate')->icon('heroicon-o-truck')->schema([
                     Section::make('Transport and small bags estimate')->columns(2)->schema($this->group('transportForm', [

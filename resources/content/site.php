@@ -86,12 +86,12 @@ return [
             'href' => '/services',
         ],
         [
-            'label' => 'Pricing',
+            'label' => 'What’s included',
             'href' => '/pricing',
         ],
         [
-            'label' => 'Cost calculator',
-            'href' => '/calculator',
+            'label' => 'Get Quote',
+            'href' => '/quote',
         ],
         [
             'label' => 'Blog',
@@ -119,7 +119,7 @@ return [
             'href' => '/services',
         ],
         [
-            'label' => 'Request a quote',
+            'label' => 'Get Quote',
             'href' => '/quote',
         ],
         [
@@ -127,7 +127,7 @@ return [
             'href' => '/track',
         ],
         [
-            'label' => 'Pricing',
+            'label' => 'What’s included',
             'href' => '/pricing',
         ],
     ],

@@ -1,7 +1,7 @@
 <?php
 
-// The rough transport estimate on /calculator. Rates are blank until the company enters them in admin
-// (Pricing & calculator); a blank rate shows "contact us" instead of a figure.
+// The rough transport estimate on /quote. Rates are blank until the company enters them in admin
+// (Container package & rates); a blank rate shows "contact us" instead of a figure.
 // Road distances: DoST "Road Network of Bhutan", December 2023 (docs/superpowers/specs/2026-12-13-road-distances.md).
 
 return [

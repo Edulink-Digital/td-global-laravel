@@ -2,7 +2,7 @@
 
 // The wording of the pages (titles, intros, section headings, search-result text), editable in the admin panel.
 // {curly} words are filled in by the site: {name}, {shortName}, {area}, {region}, {phone}, {email}, {address},
-// {uen}, {jurisdiction}, {registry}, {date}; and on some pages {price}, {service}.
+// {uen}, {jurisdiction}, {registry}, {date}; and on some pages {service}.
 
 return [
     'about' => [
@@ -24,16 +24,10 @@ return [
         'intro' => 'Everything you need to get goods across the border, handled by our clearing agents in Gelephu Mindfulness City.',
     ],
     'pricing' => [
-        'metaTitle' => 'Container Clearing & Transport Rates, Kolkata to Gelephu (Nu.)',
-        'metaDescription' => 'Full-package 20 ft and 40 ft container rates from {price}: Kolkata clearance, transport to Gelephu and Bhutan customs clearance.',
-        'title' => 'Container rates and pricing',
-        'intro' => 'Full-package rates for 20 ft and 40 ft containers from Kolkata to Gelephu.',
-    ],
-    'calculator' => [
-        'metaTitle' => 'Container Clearing Cost Calculator',
-        'metaDescription' => 'Estimate the full-package cost of a 20 ft or 40 ft container from Kolkata to Gelephu, including customs clearance and transport.',
-        'title' => 'Cost calculator',
-        'intro' => 'A rough cost for transport and small bags, or for a full container from Kolkata.',
+        'metaTitle' => 'Container Clearing & Transport: What’s Included',
+        'metaDescription' => 'What our full package covers for a 20 ft or 40 ft container: port clearance, transport and Bhutan customs clearance. Get a free quote.',
+        'title' => 'What’s included in the full package',
+        'intro' => 'What we cover for a 20 ft or 40 ft container, what is extra, and the documents we need.',
     ],
     'contact' => [
         'metaTitle' => 'Contact a Clearing Agent in Gelephu Mindfulness City',
@@ -44,7 +38,7 @@ return [
     'quote' => [
         'metaTitle' => 'Get a Clearing Quote in Gelephu Mindfulness City',
         'metaDescription' => 'Tell us about your import or export and get a free customs clearing quote from a clearing agent in Gelephu Mindfulness City.',
-        'title' => 'Request a free quote',
+        'title' => 'Get a free quote',
         'intro' => 'Tell us about your shipment. A broker will reply with a quote by email.',
         'nextTitle' => 'What happens next',
         'steps' => [

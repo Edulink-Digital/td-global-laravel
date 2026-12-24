@@ -1,9 +1,9 @@
-{{-- Theme 2: three task blocks that overlap the foot of the hero: track, quote, cost. --}}
+{{-- Theme 2: three task blocks that overlap the foot of the hero: track, quote, what is included. --}}
 @php
     $items = [
         ['icon' => 'package-search', 'title' => 'Track a shipment', 'body' => 'Enter your tracking number and see where your clearance stands.', 'href' => '/track', 'link' => 'Track now', 'tone' => 'bg-asphalt-2 text-white on-dark', 'iconTone' => 'bg-amber text-asphalt', 'linkTone' => 'text-amber'],
-        ['icon' => 'file-text', 'title' => 'Request a quote', 'body' => 'Tell us about your cargo and a broker replies with a price.', 'href' => '/quote', 'link' => label('buttons.getQuote'), 'tone' => 'bg-amber text-asphalt', 'iconTone' => 'bg-asphalt text-amber', 'linkTone' => 'text-asphalt'],
-        ['icon' => 'calculator', 'title' => 'Work out the cost', 'body' => 'Pick a 20 ft or 40 ft container and its weight to see the full package price.', 'href' => '/calculator', 'link' => label('buttons.estimateCost'), 'tone' => 'bg-asphalt text-white on-dark', 'iconTone' => 'bg-amber text-asphalt', 'linkTone' => 'text-amber'],
+        ['icon' => 'file-text', 'title' => 'Get a quote', 'body' => 'Tell us about your cargo and a broker replies with a price.', 'href' => '/quote', 'link' => label('buttons.getQuote'), 'tone' => 'bg-amber text-asphalt', 'iconTone' => 'bg-asphalt text-amber', 'linkTone' => 'text-asphalt'],
+        ['icon' => 'file-check-2', 'title' => 'See what’s included', 'body' => 'What the full container package covers, and the documents we need from you.', 'href' => '/pricing', 'link' => label('buttons.seeIncluded'), 'tone' => 'bg-asphalt text-white on-dark', 'iconTone' => 'bg-amber text-asphalt', 'linkTone' => 'text-amber'],
     ];
 @endphp
 <section aria-label="Quick tasks" class="relative z-10 -mt-24 sm:-mt-28">

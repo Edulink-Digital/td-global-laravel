@@ -45,7 +45,7 @@ class FormController extends Controller
         if ($blocked = $this->guard($request)) {
             return $this->formResponse($request, 'quote', 'forms.quote', $blocked, ['plan' => $request->input('plan') ?: null]);
         }
-        $values = $this->fields($request, ['name', 'email', 'company', 'direction', 'mode', 'goods', 'details', 'plan']);
+        $values = $this->fields($request, ['name', 'email', 'phone', 'company', 'direction', 'mode', 'origin', 'destination', 'container', 'weight', 'goods', 'details', 'plan']);
         $errors = [];
         $this->required($values, $errors, 'name', 'enterName');
         $this->email($values, $errors);
@@ -107,7 +107,7 @@ class FormController extends Controller
     }
 
     /** How much of each field is kept: longer text is cut, so one message cannot be a megabyte long. */
-    private const MAX = ['name' => 120, 'email' => 254, 'company' => 120, 'goods' => 300, 'details' => 3000, 'message' => 5000, 'plan' => 100, 'direction' => 20, 'mode' => 20];
+    private const MAX = ['name' => 120, 'email' => 254, 'phone' => 40, 'origin' => 120, 'destination' => 120, 'container' => 60, 'weight' => 40, 'company' => 120, 'goods' => 300, 'details' => 3000, 'message' => 5000, 'plan' => 100, 'direction' => 20, 'mode' => 20];
 
     protected function fields(Request $request, array $names): array
     {

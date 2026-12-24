@@ -6,23 +6,15 @@
         <p class="mt-3 text-muted">{{ content('home.sections.pricing.note') }}</p>
         <ul data-reveal-group class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
             @foreach (content('containers.sizes') as $size)
-                <li class="overflow-hidden {{ ui('card') }}">
-                    <{{ $sizeHeading }} class="border-b border-line bg-sand px-6 py-4 font-display text-xl font-semibold text-navy-900">{{ $size['name'] }}</{{ $sizeHeading }}>
-                    <ul>
-                        @foreach ($size['bands'] as $band)
-                            @php($name = $size['name'].', '.$band['label'])
-                            <li class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-b border-line px-6 py-4 last:border-b-0 sm:grid-cols-[1fr_auto_auto]">
-                                <span class="font-semibold text-navy-900">{{ $band['label'] }}</span>
-                                <span class="text-right font-display text-xl font-semibold tabular-nums text-navy-900">{{ \App\Support\Rates::nu((int) $band['price']) }}</span>
-                                <a href="/quote?plan={{ rawurlencode($name) }}" class="col-span-2 inline-flex min-h-11 items-center gap-1.5 justify-self-start text-sm font-semibold uppercase tracking-[0.08em] text-brand hover:text-brand-dark sm:col-span-1 sm:justify-self-end">
-                                    {{ label('buttons.getQuote') }}<span class="sr-only"> for {{ $name }}</span><x-lucide name="arrow-right" class="arrow-nudge size-4" />
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
+                @php($max = \App\Support\Rates::maxWeight($size))
+                <li class="flex flex-wrap items-center justify-between gap-6 border border-line p-6 sm:p-8 {{ ui('card') }}">
+                    <div>
+                        <{{ $sizeHeading }} class="font-display text-2xl font-semibold text-navy-900">{{ $size['name'] }}</{{ $sizeHeading }}>
+                        @if ($max)<p class="mt-1 text-muted">Up to {{ $max }} tonnes of cargo</p>@endif
+                    </div>
+                    <x-button-link href="/quote?container={{ rawurlencode($size['key']) }}">{{ label('buttons.getQuote') }}<span class="sr-only"> for a {{ $size['name'] }}</span></x-button-link>
                 </li>
             @endforeach
         </ul>
-        <p class="mt-6 text-muted">Vehicle detention: {{ \App\Support\Rates::nu((int) content('containers.detentionPerNight')) }} per night. <a href="/pricing#included" class="font-semibold text-brand hover:text-brand-dark">What the full package includes</a></p>
     </x-container>
 </section>

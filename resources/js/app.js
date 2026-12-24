@@ -4,7 +4,7 @@ import { initPageExtras } from './page-extras';
 import { initHeader } from './header';
 import { initForms } from './forms';
 import { initMenus } from './menus';
-import { initCalculator, initCertificates, initTransport } from './calculator';
+import { initCertificates, initTransport } from './estimate';
 import { initHaulSlider } from './haul';
 import { initHeroCarousel } from './carousels';
 
@@ -13,7 +13,6 @@ function boot() {
     initHeroCarousel();
     initForms();
     initMenus();
-    initCalculator();
     initTransport();
     initHaulSlider();
     initCertificates();

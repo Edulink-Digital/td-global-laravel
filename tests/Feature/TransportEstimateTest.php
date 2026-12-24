@@ -69,9 +69,9 @@ class TransportEstimateTest extends TestCase
         $this->assertNull(Transport::estimate('boat', 'Thimphu', 'Gelephu', 500));
     }
 
-    public function test_calculator_page_offers_the_places_and_routes(): void
+    public function test_quote_page_offers_the_places_and_routes(): void
     {
-        $this->get('/calculator')->assertOk()
+        $this->get('/quote')->assertOk()
             ->assertSee('data-transport', false)
             ->assertSee('Trashi Yangtse')
             ->assertSee('Siliguri');
