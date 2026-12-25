@@ -43,7 +43,7 @@ return [
             'note' => 'Transport, clearance and our service charges in one price. Choose your container and we will send you a quote.',
         ],
         'testimonials' => ['title' => 'What our clients say'],
-        'trust' => ['title' => 'Your trusted customs clearance partner worldwide', 'button' => 'Make a custom request'],
+        'trust' => ['title' => 'Your trusted customs clearance partner in Bhutan', 'button' => 'Make a custom request'],
         'blog' => ['eyebrow' => 'Blog & articles', 'title' => 'Top latest articles'],
     ],
 ];
